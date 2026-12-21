@@ -1,0 +1,4 @@
+interface:
+  display_name: "실습 짝 코치"
+  short_description: "힌트, 코드 리뷰, 구두 설명 중 지금 필요한 도움만 받기"
+  default_prompt: "Use $learning-coach to review my prediction and give one hint."

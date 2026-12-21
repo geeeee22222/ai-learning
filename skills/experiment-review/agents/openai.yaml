@@ -1,0 +1,4 @@
+interface:
+  display_name: "실험 비교 검토"
+  short_description: "두 실행에서 달라진 조건과 결과로 주장할 수 있는 범위 확인"
+  default_prompt: "Use $experiment-review to check if my experiments are comparable."
