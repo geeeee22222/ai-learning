@@ -1,0 +1,409 @@
+{
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "train_clear_count": 1215,
+  "real_test_counts": {
+    "real_clear": 100,
+    "real_turbid": 80,
+    "real_lowlight": 80,
+    "real_particles": 80,
+    "real_limited": 80
+  },
+  "train_seconds": {
+    "clear_baseline": 441.7,
+    "aug_robust": 511.3
+  },
+  "real_evaluation": {
+    "clear_baseline": {
+      "real_clear": {
+        "miou_all": 66.65,
+        "miou_fg": 64.06,
+        "pixel_acc": 84.76,
+        "class_iou": {
+          "BW": 84.74,
+          "HD": 77.94,
+          "PF": 25.23,
+          "WR": 76.55,
+          "RO": 61.05,
+          "RI": 77.39,
+          "FV": 72.81,
+          "SR": 57.45
+        }
+      },
+      "real_turbid": {
+        "miou_all": 57.49,
+        "miou_fg": 53.54,
+        "pixel_acc": 82.89,
+        "class_iou": {
+          "BW": 85.13,
+          "HD": 75.31,
+          "PF": 9.89,
+          "WR": 81.16,
+          "RO": 37.65,
+          "RI": 49.31,
+          "FV": 78.32,
+          "SR": 43.18
+        }
+      },
+      "real_lowlight": {
+        "miou_all": 56.66,
+        "miou_fg": 52.29,
+        "pixel_acc": 83.45,
+        "class_iou": {
+          "BW": 87.19,
+          "HD": 60.1,
+          "PF": 5.29,
+          "WR": 70.49,
+          "RO": 64.39,
+          "RI": 52.98,
+          "FV": 66.08,
+          "SR": 46.72
+        }
+      },
+      "real_particles": {
+        "miou_all": 54.53,
+        "miou_fg": 50.0,
+        "pixel_acc": 85.27,
+        "class_iou": {
+          "BW": 86.2,
+          "HD": 77.38,
+          "PF": 0.01,
+          "WR": 62.58,
+          "RO": 49.77,
+          "RI": 54.6,
+          "FV": 63.59,
+          "SR": 42.07
+        }
+      },
+      "real_limited": {
+        "miou_all": 56.76,
+        "miou_fg": 51.81,
+        "pixel_acc": 89.37,
+        "class_iou": {
+          "BW": 91.41,
+          "HD": 64.53,
+          "PF": 0.0,
+          "WR": 66.39,
+          "RO": 50.58,
+          "RI": 35.01,
+          "FV": 75.56,
+          "SR": 70.57
+        }
+      }
+    },
+    "aug_robust": {
+      "real_clear": {
+        "miou_all": 67.1,
+        "miou_fg": 64.41,
+        "pixel_acc": 84.18,
+        "class_iou": {
+          "BW": 85.92,
+          "HD": 77.08,
+          "PF": 26.55,
+          "WR": 78.67,
+          "RO": 67.95,
+          "RI": 76.09,
+          "FV": 70.68,
+          "SR": 53.87
+        }
+      },
+      "real_turbid": {
+        "miou_all": 60.4,
+        "miou_fg": 56.96,
+        "pixel_acc": 84.13,
+        "class_iou": {
+          "BW": 84.54,
+          "HD": 73.95,
+          "PF": 2.23,
+          "WR": 82.69,
+          "RO": 57.84,
+          "RI": 58.82,
+          "FV": 78.18,
+          "SR": 44.97
+        }
+      },
+      "real_lowlight": {
+        "miou_all": 56.57,
+        "miou_fg": 52.37,
+        "pixel_acc": 82.82,
+        "class_iou": {
+          "BW": 86.0,
+          "HD": 59.26,
+          "PF": 4.5,
+          "WR": 71.81,
+          "RO": 70.71,
+          "RI": 47.49,
+          "FV": 65.17,
+          "SR": 47.63
+        }
+      },
+      "real_particles": {
+        "miou_all": 57.86,
+        "miou_fg": 53.85,
+        "pixel_acc": 86.45,
+        "class_iou": {
+          "BW": 85.96,
+          "HD": 77.26,
+          "PF": 0.0,
+          "WR": 68.46,
+          "RO": 56.32,
+          "RI": 60.07,
+          "FV": 69.42,
+          "SR": 45.4
+        }
+      },
+      "real_limited": {
+        "miou_all": 61.07,
+        "miou_fg": 56.77,
+        "pixel_acc": 89.62,
+        "class_iou": {
+          "BW": 91.14,
+          "HD": 68.28,
+          "PF": 0.0,
+          "WR": 67.05,
+          "RO": 69.84,
+          "RI": 46.48,
+          "FV": 74.49,
+          "SR": 71.25
+        }
+      }
+    }
+  },
+  "synth_evaluation": {
+    "clear_baseline": {
+      "clear": {
+        "miou_all": 66.65,
+        "miou_fg": 64.06,
+        "pixel_acc": 84.76,
+        "class_iou": {
+          "BW": 84.74,
+          "HD": 77.94,
+          "PF": 25.23,
+          "WR": 76.55,
+          "RO": 61.05,
+          "RI": 77.39,
+          "FV": 72.81,
+          "SR": 57.45
+        }
+      },
+      "algal_green": {
+        "miou_all": 57.01,
+        "miou_fg": 53.66,
+        "pixel_acc": 79.71,
+        "class_iou": {
+          "BW": 80.46,
+          "HD": 63.24,
+          "PF": 30.18,
+          "WR": 66.59,
+          "RO": 36.79,
+          "RI": 70.5,
+          "FV": 58.96,
+          "SR": 49.35
+        }
+      },
+      "red_tide": {
+        "miou_all": 41.19,
+        "miou_fg": 39.43,
+        "pixel_acc": 59.95,
+        "class_iou": {
+          "BW": 53.51,
+          "HD": 53.18,
+          "PF": 13.02,
+          "WR": 35.75,
+          "RO": 53.82,
+          "RI": 43.95,
+          "FV": 47.2,
+          "SR": 29.08
+        }
+      },
+      "muddy_sediment": {
+        "miou_all": 10.82,
+        "miou_fg": 8.76,
+        "pixel_acc": 28.66,
+        "class_iou": {
+          "BW": 25.27,
+          "HD": 3.65,
+          "PF": 0.95,
+          "WR": 25.24,
+          "RO": 7.2,
+          "RI": 4.12,
+          "FV": 15.31,
+          "SR": 4.82
+        }
+      },
+      "deep_dark": {
+        "miou_all": 7.95,
+        "miou_fg": 5.41,
+        "pixel_acc": 26.23,
+        "class_iou": {
+          "BW": 25.71,
+          "HD": 5.48,
+          "PF": 1.96,
+          "WR": 16.67,
+          "RO": 4.25,
+          "RI": 0.99,
+          "FV": 3.0,
+          "SR": 5.53
+        }
+      }
+    },
+    "aug_robust": {
+      "clear": {
+        "miou_all": 67.1,
+        "miou_fg": 64.41,
+        "pixel_acc": 84.18,
+        "class_iou": {
+          "BW": 85.92,
+          "HD": 77.08,
+          "PF": 26.55,
+          "WR": 78.67,
+          "RO": 67.95,
+          "RI": 76.09,
+          "FV": 70.68,
+          "SR": 53.87
+        }
+      },
+      "algal_green": {
+        "miou_all": 63.04,
+        "miou_fg": 59.84,
+        "pixel_acc": 82.34,
+        "class_iou": {
+          "BW": 85.38,
+          "HD": 73.82,
+          "PF": 12.2,
+          "WR": 80.21,
+          "RO": 59.42,
+          "RI": 72.58,
+          "FV": 67.92,
+          "SR": 52.76
+        }
+      },
+      "red_tide": {
+        "miou_all": 61.77,
+        "miou_fg": 58.59,
+        "pixel_acc": 81.66,
+        "class_iou": {
+          "BW": 84.07,
+          "HD": 68.58,
+          "PF": 8.98,
+          "WR": 78.61,
+          "RO": 66.88,
+          "RI": 72.68,
+          "FV": 65.8,
+          "SR": 48.59
+        }
+      },
+      "muddy_sediment": {
+        "miou_all": 55.78,
+        "miou_fg": 52.18,
+        "pixel_acc": 80.38,
+        "class_iou": {
+          "BW": 80.96,
+          "HD": 59.37,
+          "PF": 0.36,
+          "WR": 73.93,
+          "RO": 50.89,
+          "RI": 72.45,
+          "FV": 58.76,
+          "SR": 49.5
+        }
+      },
+      "deep_dark": {
+        "miou_all": 48.56,
+        "miou_fg": 44.95,
+        "pixel_acc": 76.87,
+        "class_iou": {
+          "BW": 73.85,
+          "HD": 55.1,
+          "PF": 6.73,
+          "WR": 57.39,
+          "RO": 27.15,
+          "RI": 69.86,
+          "FV": 48.51,
+          "SR": 49.93
+        }
+      }
+    }
+  },
+  "samples": {
+    "real_clear": [
+      {
+        "tag": "real_clear_0",
+        "stem": "f_r_1407_",
+        "size": "960x540",
+        "base_iou": 98.1,
+        "robust_iou": 98.0
+      },
+      {
+        "tag": "real_clear_1",
+        "stem": "f_r_2015_",
+        "size": "960x540",
+        "base_iou": 93.5,
+        "robust_iou": 93.0
+      }
+    ],
+    "real_turbid": [
+      {
+        "tag": "real_turbid_0",
+        "stem": "n_l_57_",
+        "size": "640x480",
+        "base_iou": 45.7,
+        "robust_iou": 89.9
+      },
+      {
+        "tag": "real_turbid_1",
+        "stem": "f_r_532_",
+        "size": "640x480",
+        "base_iou": 13.5,
+        "robust_iou": 62.6
+      }
+    ],
+    "real_lowlight": [
+      {
+        "tag": "real_lowlight_0",
+        "stem": "d_r_541_",
+        "size": "1152x720",
+        "base_iou": 45.9,
+        "robust_iou": 94.3
+      },
+      {
+        "tag": "real_lowlight_1",
+        "stem": "w_r_193_",
+        "size": "640x480",
+        "base_iou": 25.3,
+        "robust_iou": 79.7
+      }
+    ],
+    "real_particles": [
+      {
+        "tag": "real_particles_0",
+        "stem": "n_l_21_",
+        "size": "960x540",
+        "base_iou": 18.2,
+        "robust_iou": 69.2
+      },
+      {
+        "tag": "real_particles_1",
+        "stem": "f_r_1877_",
+        "size": "640x480",
+        "base_iou": 47.2,
+        "robust_iou": 93.7
+      }
+    ],
+    "real_limited": [
+      {
+        "tag": "real_limited_0",
+        "stem": "d_r_384_",
+        "size": "1152x720",
+        "base_iou": 26.3,
+        "robust_iou": 87.9
+      },
+      {
+        "tag": "real_limited_1",
+        "stem": "d_r_675_",
+        "size": "1152x720",
+        "base_iou": 42.5,
+        "robust_iou": 87.3
+      }
+    ]
+  }
+}
