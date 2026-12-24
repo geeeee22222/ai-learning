@@ -1,0 +1,138 @@
+{
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "real_human_templates": {
+    "train": 2500,
+    "test": 1000
+  },
+  "train_frames": 100000,
+  "test_frames": 10000,
+  "total_points_millions": 14.1,
+  "train_seconds": 689.3,
+  "ms_per_frame": 2.21,
+  "fps": 453.3,
+  "overall": {
+    "dbscan": {
+      "precision": 51.12,
+      "recall": 76.08,
+      "f1": 61.15,
+      "ghost_suppression": 40.62,
+      "false_brake_rate": 94.98
+    },
+    "mirror_filter": {
+      "precision": 78.68,
+      "recall": 74.6,
+      "f1": 76.59,
+      "ghost_suppression": 83.66,
+      "false_brake_rate": 54.62
+    },
+    "ghostnet_4d_pro": {
+      "precision": 99.75,
+      "recall": 99.75,
+      "f1": 99.75,
+      "ghost_suppression": 99.9,
+      "false_brake_rate": 0.12
+    }
+  },
+  "per_scenario": {
+    "wide_single": {
+      "label": "개방 단일벽 야드",
+      "n_frames": 2492,
+      "dbscan": {
+        "precision": 56.47,
+        "recall": 78.26,
+        "f1": 65.6,
+        "ghost_suppression": 31.11,
+        "false_brake_rate": 86.4
+      },
+      "mirror_filter": {
+        "precision": 95.55,
+        "recall": 70.72,
+        "f1": 81.28,
+        "ghost_suppression": 96.33,
+        "false_brake_rate": 9.39
+      },
+      "ghostnet_4d_pro": {
+        "precision": 99.89,
+        "recall": 99.91,
+        "f1": 99.9,
+        "ghost_suppression": 99.92,
+        "false_brake_rate": 0.04
+      }
+    },
+    "standard_aisle": {
+      "label": "표준 컨테이너 통로",
+      "n_frames": 2444,
+      "dbscan": {
+        "precision": 50.65,
+        "recall": 77.53,
+        "f1": 61.27,
+        "ghost_suppression": 32.33,
+        "false_brake_rate": 94.84
+      },
+      "mirror_filter": {
+        "precision": 81.73,
+        "recall": 77.26,
+        "f1": 79.43,
+        "ghost_suppression": 84.67,
+        "false_brake_rate": 51.27
+      },
+      "ghostnet_4d_pro": {
+        "precision": 99.83,
+        "recall": 99.82,
+        "f1": 99.82,
+        "ghost_suppression": 99.9,
+        "false_brake_rate": 0.08
+      }
+    },
+    "narrow_steel": {
+      "label": "협소 양면 철제 통로",
+      "n_frames": 2555,
+      "dbscan": {
+        "precision": 47.26,
+        "recall": 76.62,
+        "f1": 58.46,
+        "ghost_suppression": 38.23,
+        "false_brake_rate": 99.65
+      },
+      "mirror_filter": {
+        "precision": 69.51,
+        "recall": 76.62,
+        "f1": 72.89,
+        "ghost_suppression": 75.89,
+        "false_brake_rate": 87.08
+      },
+      "ghostnet_4d_pro": {
+        "precision": 99.72,
+        "recall": 99.74,
+        "f1": 99.73,
+        "ghost_suppression": 99.9,
+        "false_brake_rate": 0.08
+      }
+    },
+    "fog_crowded": {
+      "label": "해무·복합 혼잡 야드",
+      "n_frames": 2509,
+      "dbscan": {
+        "precision": 52.6,
+        "recall": 72.91,
+        "f1": 61.11,
+        "ghost_suppression": 52.48,
+        "false_brake_rate": 98.88
+      },
+      "mirror_filter": {
+        "precision": 78.23,
+        "recall": 72.88,
+        "f1": 75.46,
+        "ghost_suppression": 85.51,
+        "false_brake_rate": 69.75
+      },
+      "ghostnet_4d_pro": {
+        "precision": 99.63,
+        "recall": 99.61,
+        "f1": 99.62,
+        "ghost_suppression": 99.88,
+        "false_brake_rate": 0.28
+      }
+    }
+  }
+}

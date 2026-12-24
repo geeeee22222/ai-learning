@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스마트 항만 야드 충돌 방지 3D 레이더 — 프로토타입</title>
+  <title>항만 야드 3D 레이더 고스트 제거</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -24,7 +24,6 @@
 
       --accent: #38bdf8;
       --danger: #f43f5e;
-      --ok: #34d399;
       --font-sans: "Wanted Sans Variable", "Wanted Sans", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -54,18 +53,8 @@
     .nav-links a { font-size: 13px; font-weight: 500; color: var(--ink-dark-muted); text-decoration: none; }
     .nav-links a:hover { color: var(--ink-dark); }
 
-    /* 1. Interactive 3D Digital Twin Hero Section */
-    .twin-section {
-      padding: 82px 0 56px;
-      background: var(--bg-dark);
-    }
-    .twin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
+    /* 1. Interactive 3D Moving Simulation */
+    .twin-section { padding: 78px 0 56px; background: var(--bg-dark); }
     .hero-title {
       font-size: clamp(32px, 4.2vw, 48px);
       font-weight: 700;
@@ -76,10 +65,11 @@
       margin-top: 8px;
       font-size: 16px;
       color: var(--ink-dark-muted);
-      max-width: 600px;
+      max-width: 580px;
     }
 
     .unified-panel {
+      margin-top: 22px;
       background: var(--surface-dark);
       border: 1px solid var(--border-dark);
       border-radius: 28px;
@@ -91,7 +81,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-dark-soft);
     }
@@ -125,7 +115,7 @@
       position: relative;
       margin-top: 16px;
       width: 100%;
-      height: 500px;
+      height: 520px;
       border-radius: 18px;
       overflow: hidden;
       background: #05070a;
@@ -134,17 +124,14 @@
     #threeCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
     #threeCanvas:active { cursor: grabbing; }
 
-    /* Minimal floating status inside 3D viewport */
     .vp-status {
       position: absolute;
-      top: 16px;
-      left: 16px;
-      display: flex;
-      gap: 10px;
+      top: 14px; left: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px;
       pointer-events: none;
     }
     .vp-tag {
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
@@ -153,20 +140,66 @@
       font-weight: 600;
       color: var(--ink-dark);
     }
-    .vp-tag.danger { border-color: rgba(244, 63, 94, 0.6); color: #fda4af; }
-    .vp-tag.ok { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
+    .vp-tag.danger { border-color: rgba(244, 63, 94, 0.65); color: #fda4af; }
+    .vp-tag.ok { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
+
+    /* Live 2D Top-Down Radar Scope (PPI) */
+    .ppi-box {
+      position: absolute;
+      bottom: 14px; right: 14px;
+      width: 196px;
+      background: rgba(7, 10, 15, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px;
+      pointer-events: none;
+    }
+    .ppi-title {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--ink-dark-muted);
+      margin-bottom: 6px;
+    }
+    #ppiCanvas { width: 176px; height: 176px; display: block; border-radius: 8px; background: #03060a; }
 
     .vp-hint {
       position: absolute;
-      bottom: 14px;
-      right: 16px;
+      bottom: 14px; left: 16px;
       font-size: 12px;
-      color: rgba(245, 245, 247, 0.6);
+      color: rgba(245, 245, 247, 0.58);
       pointer-events: none;
     }
 
-    .legend-bar {
+    /* Playback Timeline */
+    .timeline-bar {
       margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .play-btn {
+      appearance: none;
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 72px;
+    }
+    .play-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    #frameSlider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label { font-size: 12px; color: var(--ink-dark-muted); min-width: 82px; text-align: right; }
+
+    .legend-bar {
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -192,44 +225,64 @@
     .m-val.danger { color: var(--danger); }
     .m-val.ok { color: var(--accent); }
 
-    /* 2. Ghost Explanation Section (#0b0d11) */
-    .band-dark { background: var(--bg-band); padding: 64px 0; }
+    /* 2. Ghost Explanation (#0b0d11) */
+    .band-dark { background: var(--bg-band); padding: 60px 0; }
     .section-title { font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.035em; }
 
     .ghost-diagram-panel {
-      margin-top: 24px;
+      margin-top: 22px;
       background: var(--surface-dark);
       border: 1px solid var(--border-dark);
       border-radius: 24px;
-      padding: 28px;
+      padding: 26px;
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 32px;
       align-items: center;
     }
-
     .ghost-svg { width: 100%; height: auto; display: block; }
-
-    .ghost-steps { display: flex; flex-direction: column; gap: 20px; }
-    .ghost-step {
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-dark-soft);
-    }
+    .ghost-steps { display: flex; flex-direction: column; gap: 18px; }
+    .ghost-step { padding-bottom: 16px; border-bottom: 1px solid var(--border-dark-soft); }
     .ghost-step:last-child { border-bottom: 0; padding-bottom: 0; }
     .ghost-step-title { font-size: 16px; font-weight: 700; color: var(--ink-dark); }
-    .ghost-step-desc { margin-top: 6px; font-size: 14px; color: var(--ink-dark-muted); line-height: 1.6; }
+    .ghost-step-desc { margin-top: 5px; font-size: 14px; color: var(--ink-dark-muted); line-height: 1.6; }
 
-    /* 3. White Spec Rows: Quantitative & Economic ROI */
-    .band-light { background: var(--bg-light); color: var(--ink-light); padding: 64px 0 72px; }
-    .spec-group { margin-top: 36px; }
-    .spec-group:first-of-type { margin-top: 22px; }
+    /* 3. White Quantitative Results */
+    .band-light { background: var(--bg-light); color: var(--ink-light); padding: 60px 0 72px; }
+    .spec-group { margin-top: 40px; }
+    .spec-group:first-of-type { margin-top: 24px; }
     .spec-group-title {
       font-size: 16px; font-weight: 700; padding-bottom: 10px;
       border-bottom: 1px solid var(--ink-light);
     }
+
+    .bench-table { width: 100%; border-collapse: collapse; }
+    .bench-table th, .bench-table td {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 15px;
+    }
+    .bench-table th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-light-muted);
+      text-align: right;
+    }
+    .bench-table th:first-child, .bench-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+    .bench-table td {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .bench-table tr.hl td { font-weight: 700; color: var(--ink-light); }
+    .bench-table tr.hl td.blue { color: #0284c7; }
+
     .spec-row {
       display: grid;
-      grid-template-columns: 210px 1fr 220px;
+      grid-template-columns: 180px 1fr 240px;
       gap: 20px;
       align-items: baseline;
       padding: 15px 0;
@@ -237,255 +290,318 @@
     }
     .spec-name { font-size: 15px; font-weight: 600; }
     .spec-desc { font-size: 14px; color: var(--ink-light-muted); }
-    .spec-val { text-align: right; font-size: 17px; font-weight: 700; color: var(--ink-light); }
-    .spec-val.blue { color: #0284c7; }
+    .spec-val { text-align: right; font-size: 16px; font-weight: 700; }
 
     @media (max-width: 960px) {
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
       .ghost-diagram-panel { grid-template-columns: 1fr; }
       .spec-row { grid-template-columns: 1fr; gap: 6px; }
       .spec-val { text-align: left; }
-      .viewport-wrap { height: 380px; }
+      .viewport-wrap { height: 400px; }
+      .ppi-box { display: none; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">스마트 항만 야드 충돌 방지 3D 레이더</a>
+      <a class="brand" href="#top">항만 야드 3D 레이더 고스트 제거</a>
       <nav class="nav-links">
-        <a href="#top">3D 시뮬레이션</a>
-        <a href="#ghost">고스트 타깃 원리</a>
-        <a href="#roi">검증 지표 · 경제 효과</a>
+        <a href="#top">3D 주행 시뮬레이션</a>
+        <a href="#ghost">고스트 발생 원리</a>
+        <a href="#results">성능 비교</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Interactive 3D Port Digital Twin -->
+  <!-- 1. Interactive Real-Moving 3D Port Yard Simulation -->
   <section id="top" class="twin-section">
     <div class="container">
-      <div class="twin-head">
-        <div>
-          <h1 class="hero-title">해무·야간 항만 야드 3D 레이더</h1>
-          <p class="hero-lead">철제 컨테이너 다중경로 고스트를 GPU 4D 포인트클라우드 모델로 제거해 오경보 급정거를 차단합니다.</p>
-        </div>
-      </div>
+      <h1 class="hero-title">항만 야드 3D 레이더 고스트 제거</h1>
+      <p class="hero-lead">철제 컨테이너 벽면에서 발생하는 다중경로 고스트를 제거해 해무·야간 오경보 급정거를 막습니다.</p>
 
       <div class="unified-panel">
         <div class="control-bar">
           <div class="segmented" role="group" aria-label="알고리즘 선택">
-            <button class="seg-btn active-danger" id="btnRaw" type="button">기존 DBSCAN (오경보 86.9%)</button>
-            <button class="seg-btn" id="btnMirror" type="button">거울반사 필터 (오경보 39.1%)</button>
-            <button class="seg-btn" id="btnAI" type="button">GhostNet-4D (오경보 0.4%)</button>
+            <button class="seg-btn active-danger" id="btnRaw" type="button">기존 DBSCAN</button>
+            <button class="seg-btn" id="btnMirror" type="button">거울반사 필터</button>
+            <button class="seg-btn" id="btnAI" type="button">제안 모델</button>
           </div>
+
+          <div class="segmented" role="group" aria-label="주행 시나리오" id="epTabs"></div>
 
           <div class="segmented" role="group" aria-label="기상 조건">
             <button class="seg-btn" data-weather="clear" type="button">맑음</button>
             <button class="seg-btn active" data-weather="fog" type="button">짙은 해무</button>
             <button class="seg-btn" data-weather="night" type="button">야간·폭우</button>
           </div>
-
-          <div class="segmented" role="group" aria-label="전파 경로 표시">
-            <button class="seg-btn active" id="btnRays" type="button">전파 반사선 ON</button>
-          </div>
         </div>
 
         <div class="viewport-wrap">
           <canvas id="threeCanvas"></canvas>
           <div class="vp-status">
-            <span class="vp-tag" id="tagWeather">기상: 짙은 해무 (카메라 시야 3 m)</span>
-            <span class="vp-tag danger" id="tagAlert">오경보 급정거 발생 — 고스트 2건 탐지</span>
+            <span class="vp-tag" id="tagWeather">짙은 해무</span>
+            <span class="vp-tag danger" id="tagAlert">오경보 급정거</span>
           </div>
-          <div class="vp-hint">마우스 드래그: 3D 시점 회전 · 휠: 확대/축소</div>
+          <div class="ppi-box">
+            <div class="ppi-title"><span>상면 레이더 스코프</span><span class="num" id="ppiCount">0 pts</span></div>
+            <canvas id="ppiCanvas" width="176" height="176"></canvas>
+          </div>
+          <div class="vp-hint">드래그: 시점 회전 · 휠: 확대/축소</div>
+        </div>
+
+        <div class="timeline-bar">
+          <button class="play-btn" id="playBtn" type="button">일시정지</button>
+          <input type="range" id="frameSlider" min="0" max="59" value="0" />
+          <span class="time-label num" id="timeLabel">0.0 s / 5.9 s</span>
         </div>
 
         <div class="legend-bar">
           <div class="legend-items">
-            <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>실제 작업자 (직접 반사)</span>
-            <span class="legend-item"><i class="dot" style="background:#f43f5e"></i>고스트 타깃 (금속 컨테이너 다중경로 허상)</span>
-            <span class="legend-item"><i class="dot" style="background:#facc15"></i>장비 레이더 (IWR6843ISK 60 GHz)</span>
+            <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>정상 탐지 (작업자·차량)</span>
+            <span class="legend-item"><i class="dot" style="background:#f43f5e"></i>고스트 오탐 (가짜 객체)</span>
+            <span class="legend-item"><i class="dot" style="background:#475569"></i>제거된 벽면·클러터</span>
           </div>
-          <span class="num" id="liveCoords">실제 거리 6.4 m · 상대속도 1.1 m/s</span>
+          <span class="num" id="liveFrameInfo">현재 프레임 오탐 고스트: 0점</span>
         </div>
 
         <div class="metrics-strip">
           <div>
-            <div class="m-label">전체 F1-Score (5,000프레임)</div>
-            <div class="m-val num" id="mReal">73.9%</div>
+            <div class="m-label">F1 점수 (10,000프레임)</div>
+            <div class="m-val num" id="mF1">61.2%</div>
           </div>
           <div>
-            <div class="m-label">고스트 제거율 (GSR)</div>
-            <div class="m-val danger num" id="mGhost">55.6%</div>
+            <div class="m-label">고스트 제거율</div>
+            <div class="m-val danger num" id="mGsr">40.6%</div>
           </div>
           <div>
-            <div class="m-label">오경보 급정거율 (FBR)</div>
-            <div class="m-val danger num" id="mState">86.9%</div>
+            <div class="m-label">오경보 급정거율</div>
+            <div class="m-val danger num" id="mFbr">95.0%</div>
           </div>
           <div>
-            <div class="m-label">GPU 추론 속도 (RTX 6000 Ada)</div>
-            <div class="m-val ok num" id="mTtc">2.20 ms</div>
+            <div class="m-label">추론 속도</div>
+            <div class="m-val ok num">2.21 ms</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. What is a Multipath Ghost Target? -->
+  <!-- 2. Ghost Explanation -->
   <section id="ghost" class="band-dark">
     <div class="container">
-      <h2 class="section-title">고스트 타깃(Multipath Ghost)이란 무엇인가</h2>
+      <h2 class="section-title">고스트 타깃 발생 원리</h2>
 
       <div class="ghost-diagram-panel">
-        <svg class="ghost-svg" viewBox="0 0 600 340" role="img" aria-label="금속 컨테이너 다중경로 고스트 발생 원리 도해">
-          <!-- Metallic Container Wall (Top) -->
-          <rect x="30" y="24" width="540" height="44" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-          <text x="300" y="51" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="600">철제 컨테이너 벽면 (거울처럼 전파 반사)</text>
+        <svg class="ghost-svg" viewBox="0 0 600 320" role="img" aria-label="철제 컨테이너 다중경로 고스트 발생 원리">
+          <rect x="30" y="20" width="540" height="42" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <text x="300" y="46" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="600">철제 컨테이너 벽면</text>
 
-          <!-- Mirror / Virtual Zone -->
-          <line x1="30" y1="68" x2="570" y2="68" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+          <rect x="52" y="200" width="76" height="46" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+          <text x="90" y="220" text-anchor="middle" fill="#facc15" font-size="12" font-weight="700">IWR6843</text>
+          <text x="90" y="236" text-anchor="middle" fill="#94a3b8" font-size="10">장비 레이더</text>
 
-          <!-- Radar (Left) -->
-          <rect x="52" y="210" width="76" height="48" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="2" />
-          <text x="90" y="231" text-anchor="middle" fill="#facc15" font-size="12" font-weight="700">IWR6843</text>
-          <text x="90" y="248" text-anchor="middle" fill="#94a3b8" font-size="10">장비 레이더</text>
+          <circle cx="380" cy="205" r="18" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="380" cy="205" r="5" fill="#38bdf8" />
+          <text x="380" y="242" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">실제 작업자</text>
 
-          <!-- Real Worker (Center-Right) -->
-          <circle cx="380" cy="215" r="18" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5" />
-          <circle cx="380" cy="215" r="5" fill="#38bdf8" />
-          <text x="380" y="252" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">실제 작업자</text>
-          <text x="380" y="269" text-anchor="middle" fill="#98a0ac" font-size="11">직접 반사파로 잡힌 진짜 위치</text>
+          <circle cx="485" cy="112" r="18" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 3" />
+          <circle cx="485" cy="112" r="5" fill="#f43f5e" />
+          <text x="485" y="147" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">고스트 (가짜 객체)</text>
 
-          <!-- Ghost Target (Fake position behind/along reflection line) -->
-          <circle cx="485" cy="118" r="18" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 3" />
-          <circle cx="485" cy="118" r="5" fill="#f43f5e" />
-          <text x="485" y="153" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">고스트 (가짜 사람)</text>
-          <text x="485" y="170" text-anchor="middle" fill="#98a0ac" font-size="11">레이더가 착각해 띄운 허상</text>
+          <line x1="128" y1="218" x2="360" y2="206" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="242" y="230" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600">직접 반사파</text>
 
-          <!-- Direct Path Ray (Cyan) -->
-          <line x1="128" y1="228" x2="360" y2="216" stroke="#38bdf8" stroke-width="2.5" />
-          <text x="242" y="240" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600">1. 직접 반사파 (최단 경로)</text>
+          <polyline points="128,210 265,62 372,189" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" />
+          <circle cx="265" cy="62" r="4.5" fill="#f43f5e" />
+          <text x="198" y="122" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="600">컨테이너 벽면 반사</text>
 
-          <!-- Multipath Ray (Red) -->
-          <polyline points="128,220 265,68 372,199" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" />
-          <circle cx="265" cy="68" r="4.5" fill="#f43f5e" />
-          <text x="200" y="128" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="600">2. 컨테이너 벽면 반사</text>
+          <line x1="265" y1="62" x2="468" y2="108" stroke="rgba(244,63,94,0.55)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <text x="380" y="82" text-anchor="middle" fill="#fda4af" font-size="10.5">직진 오인 방향</text>
 
-          <!-- Apparent straight-line illusion to Ghost -->
-          <line x1="265" y1="68" x2="468" y2="114" stroke="rgba(244,63,94,0.55)" stroke-width="1.5" stroke-dasharray="3 3" />
-          <text x="380" y="88" text-anchor="middle" fill="#fda4af" font-size="10.5">레이더의 직진 착각 방향</text>
-
-          <!-- Bottom caption -->
-          <text x="300" y="318" text-anchor="middle" fill="#98a0ac" font-size="11.5">
-            전파가 벽에 한 번 더 튕겨 늦게 돌아오면, 레이더는 더 먼 위치에 가짜 물체가 있다고 오인합니다.
+          <text x="300" y="298" text-anchor="middle" fill="#98a0ac" font-size="11.5">
+            벽에 튕겨 늦게 돌아온 전파를 레이더가 허공의 가짜 물체로 오인합니다.
           </text>
         </svg>
 
         <div class="ghost-steps">
           <div class="ghost-step">
-            <div class="ghost-step-title">1. 철제 컨테이너가 거울 역할을 합니다</div>
-            <div class="ghost-step-desc">
-              항만 야드는 철제 컨테이너가 좁은 통로로 쌓여 있습니다. 60 GHz 전파가 사람에게 맞고 돌아올 때 일부가 철제 벽면에 한 번 더 튕겨(다중경로) 레이더로 들어옵니다.
-            </div>
+            <div class="ghost-step-title">1. 철제 컨테이너 다중 반사</div>
+            <div class="ghost-step-desc">전파가 작업자에게 맞고 돌아올 때 일부가 철제 컨테이너 벽면에 한 번 더 반사되어 레이더로 들어옵니다.</div>
           </div>
           <div class="ghost-step">
-            <div class="ghost-step-title">2. 없는 사람이 통로 앞에 갑자기 나타납니다</div>
-            <div class="ghost-step-desc">
-              레이더는 전파가 직진했다고 가정하므로, 벽에 튕겨 늦게 도착한 신호를 실제 없는 위치의 <strong>가짜 사람(고스트)</strong>으로 표시합니다. 속도(도플러)도 사람과 비슷해 단순 필터로는 못 거릅니다.
-            </div>
+            <div class="ghost-step-title">2. 오경보 급정거 유발</div>
+            <div class="ghost-step-desc">반사된 신호가 실제 작업자와 비슷한 속도를 가져 기존 필터가 가짜 객체로 오인하고 장비를 멈춥니다.</div>
           </div>
           <div class="ghost-step">
-            <div class="ghost-step-title">3. GPU 딥러닝이 고스트만 골라 지웁니다</div>
-            <div class="ghost-step-desc">
-              4D 포인트클라우드(x, y, z, 속도, SNR)와 컨테이너 반사 기하 패턴을 GPU로 학습한 모델이 <strong>진짜 작업자는 남기고 고스트만 제거</strong>해 오경보 급정거를 없앱니다.
-            </div>
+            <div class="ghost-step-title">3. 4D 포인트클라우드 분류</div>
+            <div class="ghost-step-desc">위치·속도·신호세기 패턴을 학습한 모델이 진짜 객체만 남기고 고스트를 실시간 제거합니다.</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. White Spec Rows: Real 5,000-Frame Benchmark Results -->
-  <section id="roi" class="band-light">
+  <!-- 3. White Benchmark Results -->
+  <section id="results" class="band-light">
     <div class="container">
-      <h2 class="section-title">RTX 6000 Ada 실측 성능 (5,000프레임 평가)</h2>
+      <h2 class="section-title">실험 조건 및 성능 비교</h2>
 
       <div class="spec-group">
-        <div class="spec-group-title">3종 알고리즘 전체 비교 (학습 40,000프레임 · 평가 5,000프레임 · 총 576만 포인트)</div>
+        <div class="spec-group-title">실험 조건</div>
         <div class="spec-row">
-          <div class="spec-name">기존 DBSCAN</div>
-          <div class="spec-desc">정밀도 65.7% · 재현율 84.5% · 고스트 제거율 55.6%</div>
-          <div class="spec-val num">F1 73.9% · 오경보 86.9%</div>
+          <div class="spec-name">데이터셋</div>
+          <div class="spec-desc">TI mmWave RadHAR 실측 인체 산란 + 40ft 철제 컨테이너 주행 시뮬레이션</div>
+          <div class="spec-val num">학습 100,000 · 시험 10,000프레임</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">거울반사 기하 필터</div>
-          <div class="spec-desc">정밀도 87.9% · 재현율 83.2% · 고스트 제거율 88.8%</div>
-          <div class="spec-val num">F1 85.5% · 오경보 39.1%</div>
+          <div class="spec-name">레이더 규격</div>
+          <div class="spec-desc">TI IWR6843ISK 60 GHz (3D 좌표 · 도플러 속도 · 신호세기)</div>
+          <div class="spec-val num">프레임당 128포인트</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">제안 GhostNet-4D</div>
-          <div class="spec-desc">정밀도 99.5% · 재현율 99.7% · 고스트 제거율 99.8% · 2.20 ms (454 FPS)</div>
-          <div class="spec-val blue num">F1 99.6% · 오경보 0.4%</div>
+          <div class="spec-name">추론 속도</div>
+          <div class="spec-desc">NVIDIA RTX 6000 Ada FP16 실시간 추론</div>
+          <div class="spec-val num">2.21 ms (453 FPS)</div>
         </div>
       </div>
 
       <div class="spec-group">
-        <div class="spec-group-title">항만 야드 환경별 오경보 급정거율 감소 (DBSCAN → 거울반사 필터 → GhostNet-4D)</div>
-        <div class="spec-row">
-          <div class="spec-name">개방 단일벽 야드</div>
-          <div class="spec-desc">통로 폭 11.5~14.5 m · F1 76.2% → 87.9% → 99.8%</div>
-          <div class="spec-val blue num">77.6% → 6.0% → 0.2%</div>
-        </div>
-        <div class="spec-row">
-          <div class="spec-name">표준 컨테이너 통로</div>
-          <div class="spec-desc">통로 폭 9.0~11.5 m · F1 73.9% → 87.8% → 99.7%</div>
-          <div class="spec-val blue num">86.8% → 35.4% → 0.2%</div>
-        </div>
-        <div class="spec-row">
-          <div class="spec-name">협소 양면 철제 통로</div>
-          <div class="spec-desc">통로 폭 7.0~9.0 m · 이중 반사 고스트 집중 구간 · F1 72.3% → 83.7% → 99.6%</div>
-          <div class="spec-val blue num">94.3% → 65.8% → 0.1%</div>
-        </div>
-        <div class="spec-row">
-          <div class="spec-name">해무·복합 혼잡 야드</div>
-          <div class="spec-desc">다중 작업자·장비 + 해무 SNR 저하 · F1 74.1% → 84.0% → 99.4%</div>
-          <div class="spec-val blue num">88.9% → 49.5% → 1.1%</div>
-        </div>
+        <div class="spec-group-title">전체 성능 비교 (미학습 시험 10,000프레임)</div>
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>알고리즘</th>
+              <th>F1 점수</th>
+              <th>정밀도</th>
+              <th>재현율</th>
+              <th>고스트 제거율</th>
+              <th>오경보 급정거율</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>기존 DBSCAN</td>
+              <td>61.2%</td>
+              <td>51.1%</td>
+              <td>76.1%</td>
+              <td>40.6%</td>
+              <td>95.0%</td>
+            </tr>
+            <tr>
+              <td>거울반사 필터</td>
+              <td>76.6%</td>
+              <td>78.7%</td>
+              <td>74.6%</td>
+              <td>83.7%</td>
+              <td>54.6%</td>
+            </tr>
+            <tr class="hl">
+              <td>제안 모델</td>
+              <td class="blue">99.8%</td>
+              <td>99.8%</td>
+              <td>99.8%</td>
+              <td class="blue">99.9%</td>
+              <td class="blue">0.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="spec-group">
+        <div class="spec-group-title">야드 환경별 오경보 급정거율 비교</div>
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>야드 환경</th>
+              <th>기존 DBSCAN</th>
+              <th>거울반사 필터</th>
+              <th>제안 모델</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>개방 단일벽 야드</td>
+              <td>86.4%</td>
+              <td>9.4%</td>
+              <td class="blue" style="font-weight:700;color:#0284c7">0.0%</td>
+            </tr>
+            <tr>
+              <td>표준 컨테이너 통로</td>
+              <td>94.8%</td>
+              <td>51.3%</td>
+              <td class="blue" style="font-weight:700;color:#0284c7">0.1%</td>
+            </tr>
+            <tr>
+              <td>협소 양면 철제 통로</td>
+              <td>99.7%</td>
+              <td>87.1%</td>
+              <td class="blue" style="font-weight:700;color:#0284c7">0.1%</td>
+            </tr>
+            <tr>
+              <td>해무·복합 혼잡 야드</td>
+              <td>98.9%</td>
+              <td>69.8%</td>
+              <td class="blue" style="font-weight:700;color:#0284c7">0.3%</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <script>
-    // --- Three.js Interactive 3D Port Yard Digital Twin ---
+    // --- Corrugated ISO 40ft Shipping Container Procedural Texture ---
+    function makeContainerTexture(hexColor) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = hexColor;
+      ctx.fillRect(0, 0, 256, 128);
+      for (let x = 0; x < 256; x += 8) {
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.fillRect(x, 6, 3, 116);
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillRect(x + 3, 6, 2, 116);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 252, 124);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    // --- Three.js Detailed Moving Port Yard Scene ---
     const canvas = document.getElementById("threeCanvas");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1018);
-    scene.fog = new THREE.FogExp2(0x1b2430, 0.042);
+    scene.background = new THREE.Color(0x16202c);
+    scene.fog = new THREE.FogExp2(0x1b2634, 0.036);
 
-    const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 120);
-    let camTheta = 0.62, camPhi = 0.42, camDist = 22;
+    const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 160);
+    let camTheta = 0.42, camPhi = 0.34, camDist = 20;
 
     function updateCamera() {
       camera.position.set(
         Math.sin(camTheta) * Math.cos(camPhi) * camDist,
-        Math.sin(camPhi) * camDist + 2.2,
-        Math.cos(camTheta) * Math.cos(camPhi) * camDist
+        Math.sin(camPhi) * camDist + 2.4,
+        Math.cos(camTheta) * Math.cos(camPhi) * camDist + 4.0
       );
-      camera.lookAt(0, 1.5, 0);
+      camera.lookAt(0, 1.4, -7.5);
     }
     updateCamera();
 
-    // Drag to orbit, wheel to zoom
-    let dragging = false, lastX = 0, lastY = 0;
-    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    let dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener("pointerdown", (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
     window.addEventListener("pointerup", () => { dragging = false; });
     window.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      camTheta -= (e.clientX - lastX) * 0.007;
-      camPhi = Math.max(0.12, Math.min(1.25, camPhi + (e.clientY - lastY) * 0.005));
-      lastX = e.clientX; lastY = e.clientY;
+      camTheta -= (e.clientX - lx) * 0.006;
+      camPhi = Math.max(0.10, Math.min(1.22, camPhi + (e.clientY - ly) * 0.005));
+      lx = e.clientX; ly = e.clientY;
       updateCamera();
     });
     canvas.addEventListener("wheel", (e) => {
@@ -494,235 +610,381 @@
       updateCamera();
     }, { passive: false });
 
-    // Lighting
-    const ambLight = new THREE.AmbientLight(0xdbeafe, 0.65);
+    const ambLight = new THREE.AmbientLight(0xdbeafe, 0.7);
     scene.add(ambLight);
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
-    dirLight.position.set(14, 22, 12);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(16, 28, 14);
     scene.add(dirLight);
 
-    // Port Asphalt Ground + Lane Markings
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(80, 80),
-      new THREE.MeshStandardMaterial({ color: 0x11161f, roughness: 0.92 })
+    // Scrolling World Group (moves +Z as ego vehicle drives forward along -Z!)
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // Asphalt Road
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(120, 180),
+      new THREE.MeshStandardMaterial({ color: 0x0f141c, roughness: 0.92 })
     );
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
+    road.rotation.x = -Math.PI / 2;
+    road.position.z = -35;
+    scene.add(road);
 
-    const grid = new THREE.GridHelper(60, 30, 0x263244, 0x18202c);
-    grid.position.y = 0.01;
-    scene.add(grid);
-
-    // Metallic Shipping Containers forming a narrow yard corridor (left & right walls)
-    const containerColors = [0x1e3a5f, 0x3b2a2a, 0x1f3d33, 0x2a3140];
-    function addContainer(x, y, z, color) {
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(2.5, 2.6, 6.2),
-        new THREE.MeshStandardMaterial({ color, metalness: 0.65, roughness: 0.35 })
-      );
-      mesh.position.set(x, y, z);
-      scene.add(mesh);
-      const edges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(mesh.geometry),
-        new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45 })
-      );
-      edges.position.copy(mesh.position);
-      scene.add(edges);
+    // Yellow safety lane markings (scrolls with worldGroup)
+    const laneMat = new THREE.MeshBasicMaterial({ color: 0xeab308, transparent: true, opacity: 0.55 });
+    for (let z = 24; z >= -96; z -= 6) {
+      const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 2.8), laneMat);
+      dash.rotation.x = -Math.PI / 2;
+      dash.position.set(0, 0.02, z);
+      worldGroup.add(dash);
     }
-    // Left wall (x = -5.5) and Right wall (x = +5.5), 2 stacks high
-    [-7, 0, 7].forEach((z, idx) => {
-      addContainer(-5.6, 1.3, z, containerColors[idx % 4]);
-      addContainer(-5.6, 3.9, z, containerColors[(idx + 1) % 4]);
-      addContainer(5.6, 1.3, z, containerColors[(idx + 2) % 4]);
-      addContainer(5.6, 3.9, z, containerColors[(idx + 3) % 4]);
-    });
 
-    // Yard Tractor / Reachstacker with IWR6843ISK Radar on front
-    const vehicle = new THREE.Group();
-    const chassis = new THREE.Mesh(
-      new THREE.BoxGeometry(2.4, 1.6, 4.4),
-      new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35, roughness: 0.5 })
-    );
-    chassis.position.y = 1.0;
-    vehicle.add(chassis);
+    // Container Corridor Group (rebuilt per episode corridor width W)
+    const containerGroup = new THREE.Group();
+    worldGroup.add(containerGroup);
 
-    const cab = new THREE.Mesh(
-      new THREE.BoxGeometry(2.1, 1.3, 1.8),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4, roughness: 0.3 })
-    );
-    cab.position.set(0, 2.35, -0.4);
-    vehicle.add(cab);
+    const contPalette = ["#1d3f66", "#6b2626", "#1c4a3e", "#2d3748", "#7c3f1d"];
+    const contMaterials = contPalette.map((hex) => new THREE.MeshStandardMaterial({
+      map: makeContainerTexture(hex), metalness: 0.55, roughness: 0.42
+    }));
 
-    const radarBox = new THREE.Mesh(
-      new THREE.BoxGeometry(0.45, 0.25, 0.2),
-      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-    );
-    radarBox.position.set(0, 1.45, -2.25);
-    vehicle.add(radarBox);
-
-    // Radar FOV Cone
-    const fovGeo = new THREE.ConeGeometry(5.2, 13, 28, 1, true);
-    fovGeo.rotateX(Math.PI / 2);
-    const fovMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false
-    });
-    const fovCone = new THREE.Mesh(fovGeo, fovMat);
-    fovCone.position.set(0, 1.45, -8.8);
-    vehicle.add(fovCone);
-
-    vehicle.position.set(0, 0, 7.2);
-    scene.add(vehicle);
-
-    // Helper: create human marker + 4D radar point cloud cluster
-    function makePersonCluster(colorHex, isGhost) {
-      const g = new THREE.Group();
-      const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.32, 1.0, 6, 12),
-        new THREE.MeshStandardMaterial({
-          color: colorHex,
-          transparent: true,
-          opacity: isGhost ? 0.35 : 0.88,
-          wireframe: isGhost
-        })
-      );
-      body.position.y = 0.95;
-      g.add(body);
-
-      // Ring on floor
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.55, 0.72, 24),
-        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: isGhost ? 0.7 : 0.9 })
-      );
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.y = 0.04;
-      g.add(ring);
-
-      // Sparse 60GHz radar point cloud around person
-      const pts = [];
-      for (let i = 0; i < (isGhost ? 18 : 28); i++) {
-        pts.push(
-          (Math.random() - 0.5) * 0.75,
-          0.35 + Math.random() * 1.45,
-          (Math.random() - 0.5) * 0.65
-        );
+    function rebuildCorridor(W) {
+      while (containerGroup.children.length) containerGroup.remove(containerGroup.children[0]);
+      const halfW = W * 0.5;
+      const boxGeo = new THREE.BoxGeometry(2.44, 2.59, 12.19); // Real 40ft ISO container!
+      let idx = 0;
+      for (let z = 14; z >= -82; z -= 12.6) {
+        [-1, 1].forEach((side) => {
+          const cx = side * (halfW + 1.22);
+          const stacks = (idx % 3 === 0) ? 3 : 2;
+          for (let h = 0; h < stacks; h++) {
+            const m = new THREE.Mesh(boxGeo, contMaterials[(idx + h) % contMaterials.length]);
+            m.position.set(cx, 1.295 + h * 2.61, z);
+            containerGroup.add(m);
+          }
+          // Second row behind for depth
+          const mBack = new THREE.Mesh(boxGeo, contMaterials[(idx + 2) % contMaterials.length]);
+          mBack.position.set(cx + side * 2.7, 1.295, z);
+          containerGroup.add(mBack);
+          idx++;
+        });
       }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-      const pMat = new THREE.PointsMaterial({ color: colorHex, size: 0.16 });
-      g.add(new THREE.Points(pGeo, pMat));
+      // Distant Port Gantry Crane silhouettes
+      const craneMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.5 });
+      [-28, -56].forEach((cz) => {
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 18, 0.9), craneMat);
+        legL.position.set(-halfW - 6, 9, cz);
+        const legR = legL.clone();
+        legR.position.x = halfW + 6;
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(W + 14, 1.1, 1.2), craneMat);
+        beam.position.set(0, 17.8, cz);
+        containerGroup.add(legL, legR, beam);
+      });
+    }
 
+    // Detailed Ego Reachstacker / Yard Tractor at z = 0 looking along -Z (radar at (0, 1.45, 0))
+    const egoVehicle = new THREE.Group();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35, roughness: 0.45 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.35 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.8, roughness: 0.15, transparent: true, opacity: 0.45 });
+
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.3, 4.6), bodyMat);
+    chassis.position.set(0, 1.1, 2.4);
+    egoVehicle.add(chassis);
+
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.35, 1.9), darkMat);
+    cab.position.set(0, 2.35, 1.8);
+    egoVehicle.add(cab);
+
+    const windshield = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.9), glassMat);
+    windshield.position.set(0, 2.4, 0.84);
+    windshield.rotation.y = Math.PI;
+    egoVehicle.add(windshield);
+
+    // Rotating Wheels
+    const wheelGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.42, 18);
+    wheelGeo.rotateZ(Math.PI / 2);
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+    const wheels = [];
+    [[-1.3, 0.55, 1.0], [1.3, 0.55, 1.0], [-1.3, 0.55, 3.8], [1.3, 0.55, 3.8]].forEach(([wx, wy, wz]) => {
+      const w = new THREE.Mesh(wheelGeo, wheelMat);
+      w.position.set(wx, wy, wz);
+      egoVehicle.add(w);
+      wheels.push(w);
+    });
+
+    // Headlights
+    const hlMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    [-0.9, 0.9].forEach((hx) => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.1), hlMat);
+      hl.position.set(hx, 1.25, 0.08);
+      egoVehicle.add(hl);
+    });
+
+    // IWR6843ISK Radar Module at (0, 1.45, 0)
+    const radarMod = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.14), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    radarMod.position.set(0, 1.45, 0.0);
+    egoVehicle.add(radarMod);
+
+    // 60 GHz FOV Cone
+    const fovGeo = new THREE.ConeGeometry(8.0, 18.0, 32, 1, true);
+    fovGeo.rotateX(Math.PI / 2);
+    const fovMesh = new THREE.Mesh(fovGeo, new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false
+    }));
+    fovMesh.position.set(0, 1.45, -9.0);
+    egoVehicle.add(fovMesh);
+
+    scene.add(egoVehicle);
+
+    // Dynamic Actors Group (Real workers & oncoming vehicles from episode data)
+    const actorsGroup = new THREE.Group();
+    scene.add(actorsGroup);
+
+    function makeWorkerMesh() {
+      const g = new THREE.Group();
+      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.8, 10), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      legs.position.y = 0.4;
+      const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.20, 0.65, 10), new THREE.MeshStandardMaterial({ color: 0x84cc16, emissive: 0x365314, emissiveIntensity: 0.4 }));
+      vest.position.y = 1.1;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
+      head.position.y = 1.6;
+      g.add(legs, vest, head);
       return g;
     }
 
-    const realWorker = makePersonCluster(0x38bdf8, false);
-    scene.add(realWorker);
-
-    const ghostLeft = makePersonCluster(0xf43f5e, true);
-    const ghostRight = makePersonCluster(0xf43f5e, true);
-    scene.add(ghostLeft);
-    scene.add(ghostRight);
-
-    // Ray lines (Direct cyan, Multipath red)
-    function makeLine(colorHex, dashed) {
-      const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-      const mat = dashed
-        ? new THREE.LineDashedMaterial({ color: colorHex, dashSize: 0.4, gapSize: 0.25 })
-        : new THREE.LineBasicMaterial({ color: colorHex });
-      return new THREE.Line(geo, mat);
+    function makeOncomingVehicleMesh() {
+      const g = new THREE.Group();
+      const b = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.5, 4.0), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.4, roughness: 0.5 }));
+      b.position.y = 0.95;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 1.6), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+      top.position.set(0, 2.0, 0.5);
+      g.add(b, top);
+      return g;
     }
 
-    const directRay = makeLine(0x38bdf8, false);
-    const multiRayL = makeLine(0xf43f5e, true);
-    const multiRayR = makeLine(0xf43f5e, true);
-    scene.add(directRay, multiRayL, multiRayR);
+    // Real 4D Radar Point Clouds (3 separate color layers: Cyan=Real TP, Red=Ghost FP, Gray=Filtered)
+    function makePointLayer(colorHex, size) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(3 * 128), 3));
+      const mat = new THREE.PointsMaterial({ color: colorHex, size, sizeAttenuation: true });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      scene.add(pts);
+      return pts;
+    }
+    const ptsRealLayer = makePointLayer(0x38bdf8, 0.34);
+    const ptsGhostLayer = makePointLayer(0xf43f5e, 0.40);
+    const ptsClutterLayer = makePointLayer(0x64748b, 0.16);
 
-    // State: 0 = DBSCAN, 1 = Mirror Filter, 2 = GhostNet-4D
+    function setLayerPoints(layer, arr) {
+      const pos = layer.geometry.attributes.position.array;
+      const n = Math.min(arr.length, 128);
+      for (let i = 0; i < n; i++) {
+        pos[i * 3] = arr[i][0];
+        pos[i * 3 + 1] = arr[i][1];
+        pos[i * 3 + 2] = arr[i][2];
+      }
+      layer.geometry.setDrawRange(0, n);
+      layer.geometry.attributes.position.needsUpdate = true;
+    }
+
+    // --- State & Real Episode Data ---
+    const BENCH = [
+      { name: "기존 DBSCAN", f1: "61.2%", gsr: "40.6%", fbr: "95.0%", colIdx: 5 },
+      { name: "거울반사 필터", f1: "76.6%", gsr: "83.7%", fbr: "54.6%", colIdx: 6 },
+      { name: "제안 모델", f1: "99.8%", gsr: "99.9%", fbr: "0.1%", colIdx: 7 }
+    ];
+
+    let episodes = [];
+    let curEpIdx = 0;
+    let curFrameIdx = 0;
     let modelMode = 0;
     let weather = "fog";
-    let showRays = true;
+    let playing = true;
+    let lastStepTime = 0;
 
     const btnRaw = document.getElementById("btnRaw");
     const btnMirror = document.getElementById("btnMirror");
     const btnAI = document.getElementById("btnAI");
-    const btnRays = document.getElementById("btnRays");
+    const epTabs = document.getElementById("epTabs");
+    const frameSlider = document.getElementById("frameSlider");
+    const playBtn = document.getElementById("playBtn");
+    const timeLabel = document.getElementById("timeLabel");
     const tagWeather = document.getElementById("tagWeather");
     const tagAlert = document.getElementById("tagAlert");
+    const ppiCtx = document.getElementById("ppiCanvas").getContext("2d");
 
     function applyWeather() {
       document.querySelectorAll("[data-weather]").forEach((b) => b.classList.toggle("active", b.dataset.weather === weather));
       if (weather === "clear") {
-        scene.background = new THREE.Color(0x132030);
-        scene.fog = new THREE.FogExp2(0x132030, 0.008);
-        ambLight.intensity = 1.0;
-        dirLight.intensity = 1.4;
-        tagWeather.textContent = "기상: 맑음 (가시거리 양호)";
+        scene.background = new THREE.Color(0x162436);
+        scene.fog = new THREE.FogExp2(0x162436, 0.008);
+        ambLight.intensity = 1.05; dirLight.intensity = 1.4;
+        tagWeather.textContent = "맑음";
       } else if (weather === "fog") {
-        scene.background = new THREE.Color(0x1b2430);
-        scene.fog = new THREE.FogExp2(0x1f2a38, 0.048);
-        ambLight.intensity = 0.7;
-        dirLight.intensity = 0.85;
-        tagWeather.textContent = "기상: 짙은 해무 (카메라 시야 3 m)";
+        scene.background = new THREE.Color(0x1b2634);
+        scene.fog = new THREE.FogExp2(0x1f2c3c, 0.044);
+        ambLight.intensity = 0.72; dirLight.intensity = 0.85;
+        tagWeather.textContent = "짙은 해무";
       } else {
         scene.background = new THREE.Color(0x030508);
-        scene.fog = new THREE.FogExp2(0x04070c, 0.055);
-        ambLight.intensity = 0.22;
-        dirLight.intensity = 0.35;
-        tagWeather.textContent = "기상: 야간·폭우 (카메라 식별 불가)";
+        scene.fog = new THREE.FogExp2(0x04070c, 0.052);
+        ambLight.intensity = 0.24; dirLight.intensity = 0.35;
+        tagWeather.textContent = "야간·폭우";
       }
     }
 
-    function applyMode() {
+    function applyModelButtons() {
       btnRaw.className = "seg-btn" + (modelMode === 0 ? " active-danger" : "");
       btnMirror.className = "seg-btn" + (modelMode === 1 ? " active" : "");
       btnAI.className = "seg-btn" + (modelMode === 2 ? " active-ok" : "");
 
-      ghostLeft.visible = (modelMode === 0 || modelMode === 1);
-      ghostRight.visible = (modelMode === 0);
-      multiRayL.visible = (modelMode === 0 || modelMode === 1) && showRays;
-      multiRayR.visible = (modelMode === 0) && showRays;
-      directRay.visible = showRays;
-
-      if (modelMode === 0) {
-        tagAlert.className = "vp-tag danger";
-        tagAlert.textContent = "DBSCAN — 1차·2차 고스트 미제거 (오경보 급정거 86.9%)";
-        document.getElementById("mReal").textContent = "73.9%";
-        document.getElementById("mReal").className = "m-val num";
-        document.getElementById("mGhost").textContent = "55.6%";
-        document.getElementById("mGhost").className = "m-val danger num";
-        document.getElementById("mState").textContent = "86.9%";
-        document.getElementById("mState").className = "m-val danger num";
-      } else if (modelMode === 1) {
-        tagAlert.className = "vp-tag danger";
-        tagAlert.textContent = "거울반사 필터 — 이중반사·비대칭 고스트 잔존 (오경보 39.1%)";
-        document.getElementById("mReal").textContent = "85.5%";
-        document.getElementById("mReal").className = "m-val num";
-        document.getElementById("mGhost").textContent = "88.8%";
-        document.getElementById("mGhost").className = "m-val num";
-        document.getElementById("mState").textContent = "39.1%";
-        document.getElementById("mState").className = "m-val danger num";
-      } else {
-        tagAlert.className = "vp-tag ok";
-        tagAlert.textContent = "GhostNet-4D — 고스트 99.8% 제거 · 오경보 0.4% (454 FPS)";
-        document.getElementById("mReal").textContent = "99.6%";
-        document.getElementById("mReal").className = "m-val ok num";
-        document.getElementById("mGhost").textContent = "99.8%";
-        document.getElementById("mGhost").className = "m-val ok num";
-        document.getElementById("mState").textContent = "0.4%";
-        document.getElementById("mState").className = "m-val ok num";
-      }
+      const b = BENCH[modelMode];
+      document.getElementById("mF1").textContent = b.f1;
+      document.getElementById("mF1").className = "m-val num" + (modelMode === 2 ? " ok" : "");
+      document.getElementById("mGsr").textContent = b.gsr;
+      document.getElementById("mGsr").className = "m-val num" + (modelMode === 2 ? " ok" : (modelMode === 0 ? " danger" : ""));
+      document.getElementById("mFbr").textContent = b.fbr;
+      document.getElementById("mFbr").className = "m-val num" + (modelMode === 2 ? " ok" : " danger");
+      renderEpisodeFrame();
     }
 
-    btnRaw.addEventListener("click", () => { modelMode = 0; applyMode(); });
-    btnMirror.addEventListener("click", () => { modelMode = 1; applyMode(); });
-    btnAI.addEventListener("click", () => { modelMode = 2; applyMode(); });
+    function drawPPI(ep, frame) {
+      const ctx = ppiCtx;
+      const W = 176, H = 176;
+      ctx.fillStyle = "#04070d";
+      ctx.fillRect(0, 0, W, H);
+
+      const scaleX = W / 18.0; // -9..+9 m
+      const scaleY = H / 22.0; // 0..22 m
+      const toX = (x) => W * 0.5 + x * scaleX;
+      const toY = (y) => H - 8 - y * scaleY;
+
+      // Range arcs
+      ctx.strokeStyle = "rgba(148,163,184,0.14)";
+      ctx.lineWidth = 1;
+      [5, 10, 15, 20].forEach((r) => {
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H - 8, r * scaleY, Math.PI, 0);
+        ctx.stroke();
+      });
+
+      // Steel corridor walls
+      const hw = ep.W * 0.5;
+      ctx.strokeStyle = "rgba(148,163,184,0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(toX(-hw), 0); ctx.lineTo(toX(-hw), H);
+      ctx.moveTo(toX(hw), 0); ctx.lineTo(toX(hw), H);
+      ctx.stroke();
+
+      // Points
+      const predIdx = BENCH[modelMode].colIdx;
+      frame.pts.forEach((p) => {
+        const [x, y, , gt, sub] = p;
+        const pred = p[predIdx];
+        const px = toX(x), py = toY(y);
+        if (pred === 1 && gt === 1) {
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(px - 2, py - 2, 4, 4);
+        } else if (pred === 1 && gt === 0) {
+          ctx.fillStyle = "#f43f5e";
+          ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
+        } else {
+          ctx.fillStyle = "rgba(100,116,139,0.45)";
+          ctx.fillRect(px - 1, py - 1, 2, 2);
+        }
+      });
+
+      // Ego radar triangle
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, H - 14);
+      ctx.lineTo(W * 0.5 - 5, H - 4);
+      ctx.lineTo(W * 0.5 + 5, H - 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderEpisodeFrame() {
+      if (!episodes.length) return;
+      const ep = episodes[curEpIdx];
+      const frame = ep.frames[curFrameIdx];
+      if (!frame) return;
+
+      // Scroll world smoothly according to ego_y
+      worldGroup.position.z = (frame.ego_y % 12.6);
+
+      // Update 3D actors
+      while (actorsGroup.children.length) actorsGroup.remove(actorsGroup.children[0]);
+      frame.actors.forEach((a) => {
+        if (a.y < -2 || a.y > 26) return;
+        const mesh = a.type === "vehicle" ? makeOncomingVehicleMesh() : makeWorkerMesh();
+        mesh.position.set(a.x, 0, -a.y); // radar +y is Three.js -z
+        actorsGroup.add(mesh);
+      });
+
+      // Separate points by real model prediction
+      const predIdx = BENCH[modelMode].colIdx;
+      const realPts = [], ghostPts = [], clutPts = [];
+      let ghostFP = 0;
+      frame.pts.forEach((p) => {
+        const [x, y, z, gt, sub] = p;
+        const pred = p[predIdx];
+        const pt3 = [x, z, -y];
+        if (pred === 1 && gt === 1) {
+          realPts.push(pt3);
+        } else if (pred === 1 && gt === 0) {
+          ghostPts.push(pt3);
+          if (sub === 2 || sub === 3) ghostFP++;
+        } else {
+          clutPts.push(pt3);
+        }
+      });
+
+      setLayerPoints(ptsRealLayer, realPts);
+      setLayerPoints(ptsGhostLayer, ghostPts);
+      setLayerPoints(ptsClutterLayer, clutPts);
+
+      const brake = ghostFP >= 4;
+      tagAlert.className = "vp-tag " + (brake ? "danger" : "ok");
+      tagAlert.textContent = brake ? `오경보 급정거 (고스트 ${ghostFP}점)` : `정상 주행 감시 (고스트 ${ghostFP}점)`;
+      document.getElementById("liveFrameInfo").textContent = `현재 프레임 고스트 오탐: ${ghostFP}점 · 주행 속도 ${ep.ego_v.toFixed(1)} m/s`;
+      document.getElementById("ppiCount").textContent = `${frame.pts.length} pts`;
+      frameSlider.max = Math.max(0, ep.frames.length - 1);
+      frameSlider.value = curFrameIdx;
+      const maxT = ep.frames[ep.frames.length - 1].t.toFixed(1);
+      timeLabel.textContent = `${frame.t.toFixed(1)} s / ${maxT} s`;
+
+      drawPPI(ep, frame);
+    }
+
+    function selectEpisode(idx) {
+      curEpIdx = idx;
+      curFrameIdx = 0;
+      document.querySelectorAll("#epTabs .seg-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const ep = episodes[idx];
+      weather = ep.weather;
+      applyWeather();
+      rebuildCorridor(ep.W);
+      renderEpisodeFrame();
+    }
+
+    btnRaw.addEventListener("click", () => { modelMode = 0; applyModelButtons(); });
+    btnMirror.addEventListener("click", () => { modelMode = 1; applyModelButtons(); });
+    btnAI.addEventListener("click", () => { modelMode = 2; applyModelButtons(); });
     document.querySelectorAll("[data-weather]").forEach((b) => {
       b.addEventListener("click", () => { weather = b.dataset.weather; applyWeather(); });
     });
-    btnRays.addEventListener("click", () => {
-      showRays = !showRays;
-      btnRays.classList.toggle("active", showRays);
-      btnRays.textContent = showRays ? "전파 반사선 ON" : "전파 반사선 OFF";
-      applyMode();
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "일시정지" : "재생";
+    });
+    frameSlider.addEventListener("input", (e) => {
+      playing = false;
+      playBtn.textContent = "재생";
+      curFrameIdx = Number(e.target.value);
+      renderEpisodeFrame();
     });
 
     function resize() {
@@ -733,45 +995,39 @@
     }
     window.addEventListener("resize", resize);
     resize();
-    applyWeather();
-    applyMode();
 
-    // Animation loop: worker walks across corridor, ghosts mirror across metal walls at x = -4.35 and +4.35
-    const clock = new THREE.Clock();
-    function animate() {
+    function animate(now) {
       requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      const wx = Math.sin(t * 0.55) * 2.1;
-      const wz = -2.0 + Math.cos(t * 0.35) * 2.6;
-      realWorker.position.set(wx, 0, wz);
-
-      // Mirror reflections across left (-4.35) and right (+4.35) metallic container inner faces
-      const wallL = -4.35, wallR = 4.35;
-      const gLx = 2 * wallL - wx + 3.1; // apparent ghost shifted into corridor/wall edge
-      const gRx = 2 * wallR - wx - 3.1;
-      ghostLeft.position.set(Math.max(-3.6, Math.min(-2.1, -3.2 - wx * 0.25)), 0, wz + 1.5);
-      ghostRight.position.set(Math.min(3.6, Math.max(2.1, 3.2 - wx * 0.25)), 0, wz - 1.2);
-
-      const radarPos = new THREE.Vector3(0, 1.45, 4.95);
-      const workerPos = new THREE.Vector3(wx, 1.2, wz);
-
-      directRay.geometry.setFromPoints([radarPos, workerPos]);
-
-      const bounceL = new THREE.Vector3(wallL, 1.3, (radarPos.z + wz) * 0.5);
-      multiRayL.geometry.setFromPoints([radarPos, bounceL, workerPos]);
-      multiRayL.computeLineDistances();
-
-      const bounceR = new THREE.Vector3(wallR, 1.3, (radarPos.z + wz) * 0.45);
-      multiRayR.geometry.setFromPoints([radarPos, bounceR, workerPos]);
-      multiRayR.computeLineDistances();
-
-      const dist = radarPos.distanceTo(workerPos);
-      document.getElementById("liveCoords").textContent = `실제 거리 ${dist.toFixed(1)} m · 상대속도 1.4 m/s · 454 FPS`;
-
+      if (playing && episodes.length) {
+        if (now - lastStepTime >= 110) {
+          lastStepTime = now;
+          const ep = episodes[curEpIdx];
+          curFrameIdx = (curFrameIdx + 1) % ep.frames.length;
+          wheels.forEach((w) => { w.rotation.x -= 0.28; });
+          renderEpisodeFrame();
+        }
+      }
       renderer.render(scene, camera);
     }
-    animate();
+
+    // Load real GPU-evaluated moving episodes
+    fetch("assets/moving_episodes.json")
+      .then((r) => r.json())
+      .then((data) => {
+        episodes = data;
+        const shortNames = ["협소 철제 통로", "해무 혼잡 야드", "야간·폭우 통로"];
+        episodes.forEach((ep, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn";
+          btn.textContent = shortNames[i] || ep.title;
+          btn.addEventListener("click", () => selectEpisode(i));
+          epTabs.appendChild(btn);
+        });
+        applyModelButtons();
+        selectEpisode(0);
+        requestAnimationFrame(animate);
+      });
   </script>
 </body>
 </html>
