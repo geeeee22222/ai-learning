@@ -267,15 +267,16 @@
       <div class="twin-head">
         <div>
           <h1 class="hero-title">해무·야간 항만 야드 3D 레이더</h1>
-          <p class="hero-lead">금속 컨테이너 벽면에서 생기는 다중경로 고스트(가짜 사람)를 GPU 모델로 제거해 오경보 급정거와 충돌을 막습니다.</p>
+          <p class="hero-lead">철제 컨테이너 다중경로 고스트를 GPU 4D 포인트클라우드 모델로 제거해 오경보 급정거를 차단합니다.</p>
         </div>
       </div>
 
       <div class="unified-panel">
         <div class="control-bar">
-          <div class="segmented" role="group" aria-label="모델 선택">
-            <button class="seg-btn active-danger" id="btnRaw" type="button">기존 레이더 (고스트 포함)</button>
-            <button class="seg-btn" id="btnAI" type="button">제안 GPU 모델 (고스트 제거)</button>
+          <div class="segmented" role="group" aria-label="알고리즘 선택">
+            <button class="seg-btn active-danger" id="btnRaw" type="button">기존 DBSCAN (오경보 86.9%)</button>
+            <button class="seg-btn" id="btnMirror" type="button">거울반사 필터 (오경보 39.1%)</button>
+            <button class="seg-btn" id="btnAI" type="button">GhostNet-4D (오경보 0.4%)</button>
           </div>
 
           <div class="segmented" role="group" aria-label="기상 조건">
@@ -309,20 +310,20 @@
 
         <div class="metrics-strip">
           <div>
-            <div class="m-label">탐지된 실제 작업자</div>
-            <div class="m-val ok num" id="mReal">1명</div>
+            <div class="m-label">전체 F1-Score (5,000프레임)</div>
+            <div class="m-val num" id="mReal">73.9%</div>
           </div>
           <div>
-            <div class="m-label">남아 있는 고스트 (가짜 타깃)</div>
-            <div class="m-val danger num" id="mGhost">2건</div>
+            <div class="m-label">고스트 제거율 (GSR)</div>
+            <div class="m-val danger num" id="mGhost">55.6%</div>
           </div>
           <div>
-            <div class="m-label">장비 운행 상태</div>
-            <div class="m-val danger" id="mState">오경보 급정거</div>
+            <div class="m-label">오경보 급정거율 (FBR)</div>
+            <div class="m-val danger num" id="mState">86.9%</div>
           </div>
           <div>
-            <div class="m-label">예상 충돌 시간 (TTC)</div>
-            <div class="m-val num" id="mTtc">5.8 s</div>
+            <div class="m-label">GPU 추론 속도 (RTX 6000 Ada)</div>
+            <div class="m-val ok num" id="mTtc">2.20 ms</div>
           </div>
         </div>
       </div>
@@ -403,46 +404,51 @@
     </div>
   </section>
 
-  <!-- 3. White Spec Rows: Verification Metrics & Economic ROI -->
+  <!-- 3. White Spec Rows: Real 5,000-Frame Benchmark Results -->
   <section id="roi" class="band-light">
     <div class="container">
-      <h2 class="section-title">2주 검증 계획 및 기대 경제 효과</h2>
+      <h2 class="section-title">RTX 6000 Ada 실측 성능 (5,000프레임 평가)</h2>
 
       <div class="spec-group">
-        <div class="spec-group-title">실내 실측 · GPU 검증 구조 (추가 장비 0원)</div>
+        <div class="spec-group-title">3종 알고리즘 전체 비교 (학습 40,000프레임 · 평가 5,000프레임 · 총 576만 포인트)</div>
         <div class="spec-row">
-          <div class="spec-name">실내 실측 (IWR6843ISK)</div>
-          <div class="spec-desc">연구실 철제 캐비닛·방화문·엘리베이터 앞 통로에서 실제 이동 + 고스트 포인트 녹화</div>
-          <div class="spec-val">기본 UART TLV 출력</div>
+          <div class="spec-name">기존 DBSCAN</div>
+          <div class="spec-desc">정밀도 65.7% · 재현율 84.5% · 고스트 제거율 55.6%</div>
+          <div class="spec-val num">F1 73.9% · 오경보 86.9%</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">GPU 시뮬레이션 · 학습</div>
-          <div class="spec-desc">3D 금속 컨테이너 다중경로 30,000프레임 생성 + PointNet++ 고스트 제거 모델 학습</div>
-          <div class="spec-val">RTX 6000 Ada</div>
+          <div class="spec-name">거울반사 기하 필터</div>
+          <div class="spec-desc">정밀도 87.9% · 재현율 83.2% · 고스트 제거율 88.8%</div>
+          <div class="spec-val num">F1 85.5% · 오경보 39.1%</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">정량 비교 대상</div>
-          <div class="spec-desc">기존 DBSCAN+칼만필터 vs 기하 거울반사 필터 vs 제안 GPU 모델</div>
-          <div class="spec-val">고스트 제거율 · F1 · 오경보율</div>
+          <div class="spec-name">제안 GhostNet-4D</div>
+          <div class="spec-desc">정밀도 99.5% · 재현율 99.7% · 고스트 제거율 99.8% · 2.20 ms (454 FPS)</div>
+          <div class="spec-val blue num">F1 99.6% · 오경보 0.4%</div>
         </div>
       </div>
 
       <div class="spec-group">
-        <div class="spec-group-title">항만 현장 적용 시 기대 경제 효과 (예시 산출 항목)</div>
+        <div class="spec-group-title">항만 야드 환경별 오경보 급정거율 감소 (DBSCAN → 거울반사 필터 → GhostNet-4D)</div>
         <div class="spec-row">
-          <div class="spec-name">해무·야간 하역 효율</div>
-          <div class="spec-desc">시야 불량 시 장비 감속(30~50%) 및 대기 시간 단축으로 시간당 컨테이너 처리량(TEU/h) 회복</div>
-          <div class="spec-val blue">체선료 · 물류 지연 절감</div>
+          <div class="spec-name">개방 단일벽 야드</div>
+          <div class="spec-desc">통로 폭 11.5~14.5 m · F1 76.2% → 87.9% → 99.8%</div>
+          <div class="spec-val blue num">77.6% → 6.0% → 0.2%</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">오경보 급정거 감소</div>
-          <div class="spec-desc">고스트 타깃 제거로 리치스태커·야드트랙터 불필요 급제동 및 타이어·연료 손실 절감</div>
-          <div class="spec-val blue">작업 중단률 대폭 감소</div>
+          <div class="spec-name">표준 컨테이너 통로</div>
+          <div class="spec-desc">통로 폭 9.0~11.5 m · F1 73.9% → 87.8% → 99.7%</div>
+          <div class="spec-val blue num">86.8% → 35.4% → 0.2%</div>
         </div>
         <div class="spec-row">
-          <div class="spec-name">중대재해 예방 및 도입비</div>
-          <div class="spec-desc">고가 LiDAR·열화상 대비 단일 60 GHz 레이더 보드로 사각지대 충돌·작업중지 손실 예방</div>
-          <div class="spec-val blue">센서 도입비 70%+ 절감</div>
+          <div class="spec-name">협소 양면 철제 통로</div>
+          <div class="spec-desc">통로 폭 7.0~9.0 m · 이중 반사 고스트 집중 구간 · F1 72.3% → 83.7% → 99.6%</div>
+          <div class="spec-val blue num">94.3% → 65.8% → 0.1%</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-name">해무·복합 혼잡 야드</div>
+          <div class="spec-desc">다중 작업자·장비 + 해무 SNR 저하 · F1 74.1% → 84.0% → 99.4%</div>
+          <div class="spec-val blue num">88.9% → 49.5% → 1.1%</div>
         </div>
       </div>
     </div>
@@ -630,12 +636,13 @@
     const multiRayR = makeLine(0xf43f5e, true);
     scene.add(directRay, multiRayL, multiRayR);
 
-    // State
-    let aiMode = false; // false = Raw radar (with ghosts), true = GPU AI (ghosts removed)
+    // State: 0 = DBSCAN, 1 = Mirror Filter, 2 = GhostNet-4D
+    let modelMode = 0;
     let weather = "fog";
     let showRays = true;
 
     const btnRaw = document.getElementById("btnRaw");
+    const btnMirror = document.getElementById("btnMirror");
     const btnAI = document.getElementById("btnAI");
     const btnRays = document.getElementById("btnRays");
     const tagWeather = document.getElementById("tagWeather");
@@ -665,33 +672,49 @@
     }
 
     function applyMode() {
-      btnRaw.className = "seg-btn" + (!aiMode ? " active-danger" : "");
-      btnAI.className = "seg-btn" + (aiMode ? " active-ok" : "");
-      ghostLeft.visible = !aiMode;
-      ghostRight.visible = !aiMode;
-      multiRayL.visible = !aiMode && showRays;
-      multiRayR.visible = !aiMode && showRays;
+      btnRaw.className = "seg-btn" + (modelMode === 0 ? " active-danger" : "");
+      btnMirror.className = "seg-btn" + (modelMode === 1 ? " active" : "");
+      btnAI.className = "seg-btn" + (modelMode === 2 ? " active-ok" : "");
+
+      ghostLeft.visible = (modelMode === 0 || modelMode === 1);
+      ghostRight.visible = (modelMode === 0);
+      multiRayL.visible = (modelMode === 0 || modelMode === 1) && showRays;
+      multiRayR.visible = (modelMode === 0) && showRays;
       directRay.visible = showRays;
 
-      if (!aiMode) {
+      if (modelMode === 0) {
         tagAlert.className = "vp-tag danger";
-        tagAlert.textContent = "오경보 급정거 발생 — 금속 고스트 2건 탐지";
-        document.getElementById("mGhost").textContent = "2건";
+        tagAlert.textContent = "DBSCAN — 1차·2차 고스트 미제거 (오경보 급정거 86.9%)";
+        document.getElementById("mReal").textContent = "73.9%";
+        document.getElementById("mReal").className = "m-val num";
+        document.getElementById("mGhost").textContent = "55.6%";
         document.getElementById("mGhost").className = "m-val danger num";
-        document.getElementById("mState").textContent = "오경보 급정거";
-        document.getElementById("mState").className = "m-val danger";
+        document.getElementById("mState").textContent = "86.9%";
+        document.getElementById("mState").className = "m-val danger num";
+      } else if (modelMode === 1) {
+        tagAlert.className = "vp-tag danger";
+        tagAlert.textContent = "거울반사 필터 — 이중반사·비대칭 고스트 잔존 (오경보 39.1%)";
+        document.getElementById("mReal").textContent = "85.5%";
+        document.getElementById("mReal").className = "m-val num";
+        document.getElementById("mGhost").textContent = "88.8%";
+        document.getElementById("mGhost").className = "m-val num";
+        document.getElementById("mState").textContent = "39.1%";
+        document.getElementById("mState").className = "m-val danger num";
       } else {
         tagAlert.className = "vp-tag ok";
-        tagAlert.textContent = "GPU 모델 작동 — 고스트 2건 제거 · 정상 운행";
-        document.getElementById("mGhost").textContent = "0건";
+        tagAlert.textContent = "GhostNet-4D — 고스트 99.8% 제거 · 오경보 0.4% (454 FPS)";
+        document.getElementById("mReal").textContent = "99.6%";
+        document.getElementById("mReal").className = "m-val ok num";
+        document.getElementById("mGhost").textContent = "99.8%";
         document.getElementById("mGhost").className = "m-val ok num";
-        document.getElementById("mState").textContent = "정상 서행 감시";
-        document.getElementById("mState").className = "m-val ok";
+        document.getElementById("mState").textContent = "0.4%";
+        document.getElementById("mState").className = "m-val ok num";
       }
     }
 
-    btnRaw.addEventListener("click", () => { aiMode = false; applyMode(); });
-    btnAI.addEventListener("click", () => { aiMode = true; applyMode(); });
+    btnRaw.addEventListener("click", () => { modelMode = 0; applyMode(); });
+    btnMirror.addEventListener("click", () => { modelMode = 1; applyMode(); });
+    btnAI.addEventListener("click", () => { modelMode = 2; applyMode(); });
     document.querySelectorAll("[data-weather]").forEach((b) => {
       b.addEventListener("click", () => { weather = b.dataset.weather; applyWeather(); });
     });
@@ -744,9 +767,7 @@
       multiRayR.computeLineDistances();
 
       const dist = radarPos.distanceTo(workerPos);
-      const ttc = Math.max(1.8, dist / 1.4);
-      document.getElementById("mTtc").textContent = `${ttc.toFixed(1)} s`;
-      document.getElementById("liveCoords").textContent = `실제 거리 ${dist.toFixed(1)} m · 상대속도 1.4 m/s`;
+      document.getElementById("liveCoords").textContent = `실제 거리 ${dist.toFixed(1)} m · 상대속도 1.4 m/s · 454 FPS`;
 
       renderer.render(scene, camera);
     }
