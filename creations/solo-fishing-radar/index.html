@@ -51,23 +51,35 @@
     nav a:hover { color: #fff; }
 
     .hero {
-      padding: 40px 28px 28px;
+      padding: 40px 28px 24px;
       background: radial-gradient(ellipse 75% 60% at 50% 0%, #0e243d 0%, #050d17 72%);
     }
     .container { max-width: 1320px; margin: 0 auto; }
     .hero-top {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
+      margin-bottom: 24px;
     }
     h1 {
-      font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em;
-      line-height: 1.18; color: #fff; margin-bottom: 10px;
+      font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.2; color: #fff; margin-bottom: 10px;
     }
-    .hero-sub { font-size: 15.5px; color: var(--muted); max-width: 600px; }
+    .hero-sub { font-size: 16px; color: #b8cde3; max-width: 640px; line-height: 1.55; }
     .hero-kpis { display: flex; gap: 28px; flex-wrap: wrap; }
-    .kpi { border-left: 2px solid rgba(34, 211, 238, 0.45); padding-left: 14px; }
+    .kpi { border-left: 2px solid rgba(34, 211, 238, 0.5); padding-left: 14px; }
     .kpi-k { font-size: 12px; color: var(--muted); }
     .kpi-v { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
     .kpi-s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
+
+    .why-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .why-item {
+      background: rgba(11, 24, 41, 0.72); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .why-t { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .why-d { font-size: 13px; color: var(--muted); line-height: 1.48; }
 
     /* Clean Stage Controls (ZERO button clutter) */
     .stage-sec { padding: 12px 28px 56px; background: var(--bg-dark); }
@@ -238,6 +250,7 @@
     @media (max-width: 1040px) {
       .sim-grid { grid-template-columns: 1fr; }
       .sea-row, .econ-row { grid-template-columns: repeat(2, 1fr); }
+      .why-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .sea-row, .econ-row { grid-template-columns: 1fr; }
@@ -259,28 +272,45 @@
   </header>
 
   <section class="hero">
-    <div class="container hero-top">
-      <div>
-        <h1>1인 조업 어선 레이더 안전 시스템</h1>
-        <p class="hero-sub">
-          지능형 CCTV를 대체하는 60 GHz 레이더 안전망 — 실제 TI mmWave 인체 데이터와 NOAA 실측 해양 파고 데이터로 100만 프레임을 학습해, 파도에 흔들리는 야간·해무 속에서도 8종 위험 상황을 즉시 판별합니다.
-        </p>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>홀로 조업하는 어선, 카메라 대신 레이더로 지킵니다</h1>
+          <p class="hero-sub">
+            밤이나 안개 속에서 선장이 갑판에 쓰러지거나 바다로 빠지면, 60 GHz 레이더가 1초 만에 감지해 가족과 해경에 자동 구조 신호를 보냅니다.
+          </p>
+        </div>
+        <div class="hero-kpis">
+          <div class="kpi">
+            <div class="kpi-k">사고 감지 정확도</div>
+            <div class="kpi-v num" id="kpi-f1">100.0%</div>
+            <div class="kpi-s num" id="kpi-f1-d">기존 CCTV 대비 +50.4%p</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">구조 알림 속도</div>
+            <div class="kpi-v num">1.1초</div>
+            <div class="kpi-s num">기존 CCTV 42.5초</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">통신 데이터 절감</div>
+            <div class="kpi-v num">99.99%</div>
+            <div class="kpi-s num">영상 900 MB/h → 0.04 MB/h</div>
+          </div>
+        </div>
       </div>
-      <div class="hero-kpis">
-        <div class="kpi">
-          <div class="kpi-k">사고 탐지 F1</div>
-          <div class="kpi-v num" id="kpi-f1">99.9%</div>
-          <div class="kpi-s num" id="kpi-f1-d">기존 CCTV 대비 +50%p</div>
+
+      <div class="why-strip">
+        <div class="why-item">
+          <div class="why-t">밤 · 안개 · 바닷물에도 시야가 안 가립니다</div>
+          <div class="why-d">카메라 렌즈는 어둡거나 물방울이 튀면 인식이 끊기지만, 60 GHz 전파 레이더는 악천후에도 그대로 감지합니다.</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-k">평균 감지 지연</div>
-          <div class="kpi-v num">1.1초</div>
-          <div class="kpi-s num">기존 CCTV 42.5초</div>
+        <div class="why-item">
+          <div class="why-t">24시간 영상 촬영 없이 사생활을 지킵니다</div>
+          <div class="why-d">얼굴이나 모습을 찍어 보내지 않고, 위치·높이·호흡 신호만 읽어 사고가 났을 때만 경보 문자를 보냅니다.</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-k">통신 데이터 절감</div>
-          <div class="kpi-v num">99.99%</div>
-          <div class="kpi-s num">900 MB/h → 0.04 MB/h</div>
+        <div class="why-item">
+          <div class="why-t">잠깐 쉬는 것과 진짜 쓰러진 것을 구분합니다</div>
+          <div class="why-d">기존 CCTV는 가만히 쉬기만 해도 오경보가 울리지만, 레이더는 파도 흔들림 속에서도 호흡과 자세를 읽어 정확히 가려냅니다.</div>
         </div>
       </div>
     </div>
