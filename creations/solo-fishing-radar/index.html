@@ -1150,7 +1150,7 @@
     });
 
     async function loadAll() {
-      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json"), fetch("assets/boat_episodes.json")]);
+      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json?v=5"), fetch("assets/boat_episodes.json?v=5")]);
       const M = await mRes.json();
       EPISODES = await eRes.json();
 
