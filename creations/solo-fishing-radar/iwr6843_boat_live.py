@@ -27,13 +27,13 @@ CLASS_NAMES = ["정상 작업", "정적 휴식", "갑판 낙상·실신", "해�
 
 
 class BoatSafetyNet4D(nn.Module):
-    def __init__(self, in_feats=6, dim=128, n_classes=4):
+    def __init__(self, in_feats=6, dim=160, n_classes=4):
         super().__init__()
         self.pt_mlp = nn.Sequential(
-            nn.Linear(in_feats, 64),
-            nn.LayerNorm(64),
+            nn.Linear(in_feats, 80),
+            nn.LayerNorm(80),
             nn.GELU(),
-            nn.Linear(64, dim),
+            nn.Linear(80, dim),
             nn.LayerNorm(dim),
             nn.GELU(),
         )

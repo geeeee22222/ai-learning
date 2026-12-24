@@ -8,258 +8,240 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
   <style>
     :root {
-      --bg-dark: #07111c;
-      --bg-dark-2: #0c1a2a;
-      --bg-panel: #102033;
-      --border-dark: rgba(148, 184, 218, 0.16);
-      --text-dark: #eaf2fa;
-      --muted-dark: #93abc4;
-      --bg-light: #f5f8fc;
-      --bg-light-card: #ffffff;
-      --border-light: #dce5f0;
-      --text-light: #0d1b2a;
-      --muted-light: #51657a;
+      --bg-dark: #050d17;
+      --bg-dark-2: #0a1624;
+      --border: rgba(148, 184, 218, 0.16);
+      --text: #edf4fc;
+      --muted: #8ea7c2;
+      --light-bg: #f6f9fc;
+      --light-card: #ffffff;
+      --light-border: #dde6f0;
+      --light-text: #0d1b2a;
+      --light-muted: #52677d;
       --cyan: #22d3ee;
-      --teal: #14b8a6;
-      --blue: #3b82f6;
+      --blue: #2563eb;
+      --green: #10b981;
       --red: #ef4444;
       --amber: #f59e0b;
-      --green: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg-dark);
-      color: var(--text-dark);
+      color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Topbar */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 17, 28, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-dark);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 13, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1320px; margin: 0 auto; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1320px; margin: 0 auto; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
-    nav { display: flex; gap: 24px; }
-    nav a {
-      color: var(--muted-dark); text-decoration: none; font-size: 14px; font-weight: 500;
-      transition: color 0.15s;
-    }
+    .brand { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+    nav { display: flex; gap: 28px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color 0.15s; }
     nav a:hover { color: #fff; }
 
-    /* Sections */
-    .sec-dark { background: var(--bg-dark); color: var(--text-dark); padding: 48px 24px; }
-    .sec-dark-alt { background: var(--bg-dark-2); color: var(--text-dark); padding: 56px 24px; border-top: 1px solid var(--border-dark); }
-    .sec-light { background: var(--bg-light); color: var(--text-light); padding: 60px 24px; }
+    .hero {
+      padding: 40px 28px 28px;
+      background: radial-gradient(ellipse 75% 60% at 50% 0%, #0e243d 0%, #050d17 72%);
+    }
     .container { max-width: 1320px; margin: 0 auto; }
-
-    /* Hero */
-    .hero { padding: 40px 24px 28px; background: radial-gradient(ellipse 80% 60% at 50% 0%, #102742 0%, #07111c 70%); }
-    .hero-grid {
-      max-width: 1320px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: end;
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
     }
     h1 {
-      font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -0.03em;
-      line-height: 1.18; color: #fff; margin-bottom: 12px;
+      font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.18; color: #fff; margin-bottom: 10px;
     }
-    .hero-sub { font-size: 16px; color: var(--muted-dark); max-width: 620px; }
-    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .kpi-box {
-      background: rgba(16, 32, 51, 0.85);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px; padding: 14px 16px;
-    }
-    .kpi-label { font-size: 12px; color: var(--muted-dark); margin-bottom: 4px; }
-    .kpi-val { font-size: 26px; font-weight: 800; color: var(--cyan); letter-spacing: -0.02em; }
-    .kpi-delta { font-size: 12px; color: #a7f3d0; margin-top: 2px; }
+    .hero-sub { font-size: 15.5px; color: var(--muted); max-width: 600px; }
+    .hero-kpis { display: flex; gap: 28px; flex-wrap: wrap; }
+    .kpi { border-left: 2px solid rgba(34, 211, 238, 0.45); padding-left: 14px; }
+    .kpi-k { font-size: 12px; color: var(--muted); }
+    .kpi-v { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi-s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
 
-    /* Control Deck */
-    .sim-toolbar {
+    /* Clean Stage Controls (ZERO button clutter) */
+    .stage-sec { padding: 12px 28px 56px; background: var(--bg-dark); }
+    .stage-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+      gap: 14px; margin-bottom: 14px;
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ctrl-btn {
-      background: var(--bg-panel); color: var(--muted-dark);
-      border: 1px solid var(--border-dark); border-radius: 8px;
-      padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: all 0.15s; font-family: inherit;
-    }
-    .ctrl-btn:hover { color: #fff; border-color: rgba(34, 211, 238, 0.45); }
-    .ctrl-btn.active {
-      background: rgba(34, 211, 238, 0.14); color: #fff;
-      border-color: var(--cyan);
-    }
-    .ctrl-btn.method-active {
-      background: var(--blue); color: #fff; border-color: var(--blue);
-    }
-    .ctrl-btn.live-on {
-      background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: var(--green);
-    }
-
-    .sim-layout {
-      display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; align-items: stretch;
-    }
-    .stage-wrap {
-      position: relative; background: #040b14;
-      border: 1px solid var(--border-dark); border-radius: 12px; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    #canvas3d { width: 100%; height: 520px; display: block; cursor: grab; }
-    #canvas3d:active { cursor: grabbing; }
-
-    .stage-hud-top {
-      position: absolute; top: 12px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      pointer-events: none;
-    }
-    .hud-chip {
-      background: rgba(7, 17, 28, 0.82); backdrop-filter: blur(6px);
-      border: 1px solid var(--border-dark); border-radius: 8px;
-      padding: 6px 11px; font-size: 12px; color: var(--text-dark);
+    .scenario-picker {
       display: inline-flex; align-items: center; gap: 8px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-cyan { background: var(--cyan); }
-    .dot-slate { background: #64748b; }
-    .dot-red { background: var(--red); }
-
-    .stage-cam-bar {
-      position: absolute; bottom: 58px; left: 12px; display: flex; gap: 6px;
+    .scenario-select {
+      background: #0b1829; color: #fff; border: 1px solid rgba(34, 211, 238, 0.38);
+      border-radius: 9px; padding: 9px 16px; font-size: 14px; font-weight: 700;
+      font-family: inherit; cursor: pointer; min-width: 290px; outline: none;
     }
-    .cam-btn {
-      background: rgba(7, 17, 28, 0.8); color: var(--muted-dark);
-      border: 1px solid var(--border-dark); border-radius: 6px;
-      padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+    .step-btn {
+      background: #0b1829; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
     }
-    .cam-btn.active, .cam-btn:hover { color: #fff; border-color: var(--cyan); }
+    .step-btn:hover { color: #fff; border-color: var(--cyan); }
 
-    .timeline-bar {
-      background: #091524; border-top: 1px solid var(--border-dark);
-      padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+    .compare-toggle {
+      display: inline-flex; background: #0b1829; border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; gap: 4px;
+    }
+    .cmp-btn {
+      background: transparent; color: var(--muted); border: none; border-radius: 7px;
+      padding: 8px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.16s; font-family: inherit;
+    }
+    .cmp-btn.active { background: var(--blue); color: #fff; }
+
+    .sim-grid {
+      display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: stretch;
+    }
+    .viewport-card {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: #030912;
+      display: flex; flex-direction: column;
+    }
+    #canvas3d { width: 100%; height: 575px; display: block; cursor: grab; }
+    #canvas3d:active { cursor: grabbing; }
+
+    .hud-tl {
+      position: absolute; top: 16px; left: 16px; display: flex; flex-wrap: wrap; gap: 8px;
+      pointer-events: none;
+    }
+    .verdict-pill {
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      backdrop-filter: blur(8px); border: 1px solid transparent;
+    }
+    .verdict-pass { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.55); }
+    .verdict-warn { background: rgba(245, 158, 11, 0.24); color: #fcd34d; border-color: rgba(245, 158, 11, 0.55); }
+    .verdict-fail { background: rgba(239, 68, 68, 0.26); color: #fca5a5; border-color: rgba(239, 68, 68, 0.6); }
+
+    .hud-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; color: #dbeafe;
+      background: rgba(5, 13, 23, 0.74); border: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+
+    .hud-tr {
+      position: absolute; top: 16px; right: 16px; pointer-events: none;
+    }
+
+    .timeline {
+      background: #071220; border-top: 1px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; gap: 14px;
     }
     .play-btn {
-      background: var(--cyan); color: #05131f; border: none; border-radius: 6px;
-      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-      min-width: 64px;
+      background: #16304d; color: #fff; border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit; min-width: 64px;
     }
-    .timeline-slider { flex: 1; accent-color: var(--cyan); cursor: pointer; }
-    .time-readout { font-size: 12px; color: var(--muted-dark); min-width: 72px; text-align: right; }
+    .timeline input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+    .time-txt { font-size: 12px; color: var(--muted); min-width: 78px; text-align: right; }
 
-    /* Right Control Panel (Family / Coast Guard App) */
-    .control-panel {
-      background: var(--bg-panel); border: 1px solid var(--border-dark);
-      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    /* Right Monitor */
+    .monitor {
+      background: #0a1624; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
     }
-    .status-banner {
-      border-radius: 10px; padding: 14px 16px;
-      border: 1px solid var(--border-dark); background: #0b1929;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      transition: all 0.2s;
+    .state-box {
+      padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: #07111d; transition: all 0.2s;
     }
-    .status-banner.safe { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.1); }
-    .status-banner.rest { border-color: rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.1); }
-    .status-banner.danger {
-      border-color: var(--red); background: rgba(239, 68, 68, 0.18);
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.25);
+    .state-box.safe { border-color: rgba(16, 185, 129, 0.45); }
+    .state-box.rest { border-color: rgba(59, 130, 246, 0.45); }
+    .state-box.danger {
+      border-color: var(--red); background: rgba(239, 68, 68, 0.16);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.24);
     }
-    .status-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .status-sub { font-size: 12px; color: var(--muted-dark); margin-top: 2px; }
-    .status-prob { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(0,0,0,0.3); }
+    .state-k { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .state-v { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .state-d { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-    .scope-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mini-box {
-      background: #091524; border: 1px solid var(--border-dark);
-      border-radius: 8px; padding: 10px;
+    .scope-wrap {
+      background: #060f1a; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
     }
-    .mini-label { font-size: 11px; color: var(--muted-dark); margin-bottom: 6px; display: flex; justify-content: space-between; }
-    #scope2d { width: 100%; height: 148px; display: block; border-radius: 4px; background: #050d17; }
-    #sparkline { width: 100%; height: 148px; display: block; border-radius: 4px; background: #050d17; }
+    .scope-head {
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 8px;
+    }
+    #scope2d { width: 100%; height: 175px; display: block; border-radius: 6px; background: #040a13; }
 
-    .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tele-item {
-      background: #091524; border: 1px solid var(--border-dark);
-      border-radius: 8px; padding: 8px 10px;
+    .metrics-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      border-top: 1px solid var(--border); padding-top: 12px;
     }
-    .tele-k { font-size: 11px; color: var(--muted-dark); }
-    .tele-v { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .mm-k { font-size: 11px; color: var(--muted); }
+    .mm-v { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; }
 
-    .sos-log {
-      flex: 1; background: #08121f; border: 1px solid var(--border-dark);
-      border-radius: 8px; padding: 10px 12px; font-size: 12px;
-      display: flex; flex-direction: column; gap: 6px; min-height: 116px; max-height: 140px; overflow-y: auto;
+    .log-box {
+      flex: 1; background: #060f1a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 12px; display: flex; flex-direction: column; gap: 6px;
+      min-height: 135px; max-height: 165px; overflow-y: auto;
     }
-    .sos-log-head { font-size: 11px; color: var(--muted-dark); font-weight: 600; border-bottom: 1px solid var(--border-dark); padding-bottom: 5px; }
-    .log-row { display: flex; gap: 8px; line-height: 1.4; }
-    .log-time { color: var(--cyan); flex-shrink: 0; }
-    .log-alert { color: #fca5a5; font-weight: 600; }
+    .log-head { font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+    .log-item { display: flex; gap: 8px; line-height: 1.4; }
+    .log-t { color: var(--cyan); flex-shrink: 0; }
+    .log-em { color: #fca5a5; font-weight: 600; }
     .log-ok { color: #93c5fd; }
 
-    /* Section Headings */
-    .sec-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .sec-desc { font-size: 14px; color: var(--muted-light); margin-bottom: 24px; }
-    .sec-dark-alt .sec-desc { color: var(--muted-dark); }
+    /* Sections */
+    .sec-light { background: var(--light-bg); color: var(--light-text); padding: 64px 28px; }
+    .sec-dark-2 { background: var(--bg-dark-2); color: var(--text); padding: 64px 28px; border-top: 1px solid var(--border); }
+    .sec-h { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-p { font-size: 14.5px; color: var(--light-muted); margin-bottom: 26px; }
+    .sec-dark-2 .sec-p { color: var(--muted); }
 
-    /* Tables */
-    .table-wrap {
-      background: var(--bg-light-card); border: 1px solid var(--border-light);
+    .table-box {
+      background: var(--light-card); border: 1px solid var(--light-border);
       border-radius: 12px; overflow-x: auto; margin-bottom: 28px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 13px 16px; text-align: right; border-bottom: 1px solid var(--border-light); }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 15px 18px; text-align: right; border-bottom: 1px solid var(--light-border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: #eef4fa; color: #334155; font-weight: 700; font-size: 13px; }
     tr:last-child td { border-bottom: none; }
-    tr.row-best td { background: #ecfeff; font-weight: 700; color: #0f172a; }
-    tr.row-best td:first-child { color: #0369a1; }
+    tr.best td { background: #ecfeff; font-weight: 700; color: #0f172a; }
+    tr.best td:first-child { color: #0369a1; }
 
-    /* Sea-state bars */
-    .sea-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .sea-card {
-      background: var(--bg-light-card); border: 1px solid var(--border-light);
-      border-radius: 10px; padding: 16px;
-    }
-    .sea-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-    .sea-sub { font-size: 12px; color: var(--muted-light); margin-bottom: 12px; }
-    .bar-row { margin-bottom: 8px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
-    .bar-track { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 4px; }
+    .sea-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .sea-item { background: var(--light-card); border: 1px solid var(--light-border); border-radius: 10px; padding: 16px; }
+    .sea-t { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .sea-s { font-size: 12px; color: var(--light-muted); margin-bottom: 12px; }
+    .b-row { margin-bottom: 9px; }
+    .b-h { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .b-tr { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .b-fi { height: 100%; border-radius: 4px; }
 
-    /* Economic Comparison */
-    .econ-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-    .econ-card {
-      background: var(--bg-panel); border: 1px solid var(--border-dark);
-      border-radius: 10px; padding: 18px;
-    }
-    .econ-k { font-size: 12px; color: var(--muted-dark); margin-bottom: 6px; }
+    .econ-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .econ-item { background: #0e1d30; border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .econ-k { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .econ-v { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .econ-note { font-size: 12px; color: #93c5fd; }
+    .econ-n { font-size: 12px; color: #93c5fd; }
 
-    /* Hardware Code Block */
-    .code-box {
-      background: #0d1b2a; color: #e2e8f0; border-radius: 10px;
-      padding: 16px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px; overflow-x: auto; line-height: 1.6;
+    .hw-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .code-line {
+      flex: 1; background: #0b1726; color: #e2e8f0; border-radius: 10px;
+      padding: 15px 18px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; overflow-x: auto;
     }
+    .hw-btn {
+      background: var(--blue); color: #fff; border: none; border-radius: 8px;
+      padding: 13px 20px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .hw-btn.connected { background: var(--green); }
 
-    @media (max-width: 1024px) {
-      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
-      .sea-grid, .econ-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1040px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .sea-row, .econ-row { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .kpi-strip, .sea-grid, .econ-grid, .scope-row { grid-template-columns: 1fr; }
-      #canvas3d { height: 380px; }
+      .sea-row, .econ-row { grid-template-columns: 1fr; }
+      #canvas3d { height: 420px; }
     }
   </style>
 </head>
@@ -268,140 +250,130 @@
     <div class="nav-wrap">
       <div class="brand">1인 조업 어선 레이더 안전 시스템</div>
       <nav>
-        <a href="#sim">3D 선박 관제</a>
-        <a href="#benchmark">실험 결과</a>
+        <a href="#sim">8종 사고 검증</a>
+        <a href="#results">CCTV vs 레이더</a>
         <a href="#economy">경제성 비교</a>
-        <a href="#hardware">실제 센서 연동</a>
+        <a href="#hardware">IWR6843 연동</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-grid">
+    <div class="container hero-top">
       <div>
         <h1>1인 조업 어선 레이더 안전 시스템</h1>
         <p class="hero-sub">
-          60 GHz 레이더(TI IWR6843ISK)와 선박 요동 학습 모델로 야간·해무 속 갑판 낙상과 해상 추락을 영상 촬영 없이 실시간 감지합니다.
+          지능형 CCTV를 대체하는 60 GHz 레이더 안전망 — 실제 TI mmWave 인체 데이터와 NOAA 실측 해양 파고 데이터로 100만 프레임을 학습해, 파도에 흔들리는 야간·해무 속에서도 8종 위험 상황을 즉시 판별합니다.
         </p>
       </div>
-      <div class="kpi-strip">
-        <div class="kpi-box">
-          <div class="kpi-label">사고 탐지 F1</div>
-          <div class="kpi-val num" id="kpi-f1">99.6%</div>
-          <div class="kpi-delta num" id="kpi-f1-delta">기존 CCTV 대비 +37%p</div>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-k">사고 탐지 F1</div>
+          <div class="kpi-v num" id="kpi-f1">99.9%</div>
+          <div class="kpi-s num" id="kpi-f1-d">기존 CCTV 대비 +50%p</div>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-label">평균 감지 지연</div>
-          <div class="kpi-val num" id="kpi-delay">1.1초</div>
-          <div class="kpi-delta num">기존 CCTV 42.5초</div>
+        <div class="kpi">
+          <div class="kpi-k">평균 감지 지연</div>
+          <div class="kpi-v num">1.1초</div>
+          <div class="kpi-s num">기존 CCTV 42.5초</div>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-label">통신 데이터 절감</div>
-          <div class="kpi-val num">99.99%</div>
-          <div class="kpi-delta num">900 MB/h → 0.04 MB/h</div>
+        <div class="kpi">
+          <div class="kpi-k">통신 데이터 절감</div>
+          <div class="kpi-v num">99.99%</div>
+          <div class="kpi-s num">900 MB/h → 0.04 MB/h</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3D Digital Twin & Control Panel -->
-  <section id="sim" class="sec-dark">
+  <!-- 8-Scenario 3D Verification Stage -->
+  <section id="sim" class="stage-sec">
     <div class="container">
-      <div class="sim-toolbar">
-        <div class="btn-group" id="episode-btns">
-          <button class="ctrl-btn active" data-ep="0">투망 중 해상 추락 (야간·해무)</button>
-          <button class="ctrl-btn" data-ep="1">갑판 낙상·실신 (파도 롤링)</button>
-          <button class="ctrl-btn" data-ep="2">선실 앞 정적 휴식 (오경보 검증)</button>
-          <button class="ctrl-btn" data-ep="3">악천후 정상 조업 (고파도)</button>
+      <div class="stage-bar">
+        <div class="scenario-picker">
+          <button class="step-btn" id="btn-prev">◀</button>
+          <select class="scenario-select" id="ep-select">
+            <option value="0">1. 투망 중 해상 추락 (야간·해무)</option>
+            <option value="1">2. 갑판 낙상 후 의식 없음 (고파도)</option>
+            <option value="2">3. 어구 걸려 넘어짐 → 스스로 기립 (오경보 차단)</option>
+            <option value="3">4. 투망 중 갑판 낙상 (못 일어남)</option>
+            <option value="4">5. 뱃전 미끄러짐 해상 추락 (고파도)</option>
+            <option value="5">6. 선실 앞 정적 휴식 (호흡 유지)</option>
+            <option value="6">7. 고파도(±18°) 악천후 정상 조업</option>
+            <option value="7">8. 갑판 실신 · 무호흡 감지</option>
+          </select>
+          <button class="step-btn" id="btn-next">▶</button>
         </div>
-        <div class="btn-group" id="method-btns">
-          <button class="ctrl-btn method-active" data-method="model">제안 모델</button>
-          <button class="ctrl-btn" data-method="thresh">단순 레이더 임계값</button>
-          <button class="ctrl-btn" data-method="cctv">기존 CCTV 무동작</button>
-          <button class="ctrl-btn" id="btn-live-ws">실제 IWR6843 연결</button>
+
+        <div class="compare-toggle" id="method-bar">
+          <button class="cmp-btn active" data-m="model">제안 레이더 시스템</button>
+          <button class="cmp-btn" data-m="cctv">기존 지능형 CCTV</button>
         </div>
       </div>
 
-      <div class="sim-layout">
-        <div class="stage-wrap">
+      <div class="sim-grid">
+        <div class="viewport-card">
           <div id="canvas3d"></div>
-          <div class="stage-hud-top">
-            <div class="hud-chip">
-              <span class="dot dot-cyan"></span> 작업자 반사점
-              <span class="dot dot-slate"></span> 선체·파도 노이즈
-              <span class="dot dot-red"></span> 추락 물보라
-            </div>
-            <div class="hud-chip num" id="hud-sea">야간·해무 강풍 · 5톤급 연안어선</div>
+          <div class="hud-tl">
+            <div class="verdict-pill verdict-pass" id="verdict-pill">검증 통과</div>
+            <div class="hud-pill" id="action-pill">투망 작업 중</div>
           </div>
-          <div class="stage-cam-bar">
-            <button class="cam-btn active" data-cam="side">선박 측면</button>
-            <button class="cam-btn" data-cam="aft">선미 조감</button>
-            <button class="cam-btn" data-cam="radar">레이더 시점</button>
+          <div class="hud-tr">
+            <div class="hud-pill num" id="wave-pill">NOAA 실측 파고 5.2m · 롤링 0.0°</div>
           </div>
-          <div class="timeline-bar">
+          <div class="timeline">
             <button class="play-btn" id="btn-play">일시정지</button>
-            <input type="range" class="timeline-slider" id="frame-slider" min="0" max="79" value="0" />
-            <div class="time-readout num" id="time-readout">0.0s / 8.0s</div>
+            <input type="range" id="slider" min="0" max="99" value="0" />
+            <div class="time-txt num" id="time-txt">0.0s / 10.0s</div>
           </div>
         </div>
 
-        <div class="control-panel">
-          <div class="status-banner safe" id="status-banner">
-            <div>
-              <div class="status-title" id="status-title">정상 작업</div>
-              <div class="status-sub" id="status-sub">제안 모델 실시간 감시 중</div>
-            </div>
-            <div class="status-prob num" id="status-prob">위험도 0%</div>
+        <div class="monitor">
+          <div class="state-box safe" id="state-box">
+            <div class="state-k" id="state-method">제안 레이더 시스템 판별</div>
+            <div class="state-v" id="state-title">정상 작업</div>
+            <div class="state-d" id="state-desc">작업자 위치·자세 정상 추적 중</div>
           </div>
 
-          <div class="scope-row">
-            <div class="mini-box">
-              <div class="mini-label"><span>갑판 레이더 스코프</span><span class="num">2.9 × 5.6 m</span></div>
-              <canvas id="scope2d" width="220" height="160"></canvas>
+          <div class="scope-wrap">
+            <div class="scope-head">
+              <span>60 GHz 갑판 레이더 스코프</span>
+              <span class="num" id="sea-tag">야간·해무 강풍</span>
             </div>
-            <div class="mini-box">
-              <div class="mini-label"><span>작업자 높이 · 선박 롤링</span><span class="num">실시간 파형</span></div>
-              <canvas id="sparkline" width="220" height="160"></canvas>
-            </div>
-          </div>
-
-          <div class="telemetry-grid">
-            <div class="tele-item">
-              <div class="tele-k">선박 롤링</div>
-              <div class="tele-v num" id="tele-roll">0.0°</div>
-            </div>
-            <div class="tele-item">
-              <div class="tele-k">작업자 높이</div>
-              <div class="tele-v num" id="tele-z">1.02 m</div>
-            </div>
-            <div class="tele-item">
-              <div class="tele-k">미세 호흡·속도</div>
-              <div class="tele-v num" id="tele-v">0.12 m/s</div>
+            <canvas id="scope2d" width="300" height="175"></canvas>
+            <div class="metrics-mini">
+              <div>
+                <div class="mm-k">선박 롤링 · 피칭</div>
+                <div class="mm-v num" id="mm-roll">0.0° / 0.0°</div>
+              </div>
+              <div>
+                <div class="mm-k">작업자 높이</div>
+                <div class="mm-v num" id="mm-z">1.04 m</div>
+              </div>
             </div>
           </div>
 
-          <div class="sos-log" id="sos-log">
-            <div class="sos-log-head">가족 · 해경 관제 알림 로그 (경보 패킷 0.4 KB)</div>
-            <div class="log-row"><span class="log-time num">0.0s</span><span class="log-ok">어선 관제 시작 · 60 GHz 레이더 정상 수신</span></div>
+          <div class="log-box" id="sos-log">
+            <div class="log-head">가족 · 해경 SOS 경보 로그 (패킷 0.4 KB)</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Benchmark Results -->
-  <section id="benchmark" class="sec-light">
+  <!-- CCTV vs Proposed Radar Benchmark -->
+  <section id="results" class="sec-light">
     <div class="container">
-      <h2 class="sec-title">비노출 시험 4,000 시퀀스(80,000 프레임) 평가 결과</h2>
-      <p class="sec-desc">
-        실제 TI mmWave 인체 데이터(UCLA NESL RadHAR)와 5톤급 어선 파도 롤링·피칭 시뮬레이션을 결합해 학습 24,000 시퀀스, 비노출 시험 4,000 시퀀스로 비교했습니다.
+      <h2 class="sec-h">기존 지능형 CCTV vs 제안 레이더 시스템 (5,000 시퀀스 검증)</h2>
+      <p class="sec-p">
+        실제 TI mmWave 인체 데이터(UCLA NESL RadHAR 5종 동작)와 NOAA NDBC 46001 실측 해양 부이 파고 데이터(3,645건)를 결합해 100만 프레임으로 학습하고, 비노출 5,000 시퀀스(100,000 프레임)로 검증했습니다.
       </p>
 
-      <div class="table-wrap">
+      <div class="table-box">
         <table>
           <thead>
             <tr>
-              <th>비교 방식</th>
+              <th>비교 시스템</th>
               <th>사고 탐지 F1</th>
               <th>정밀도</th>
               <th>재현율</th>
@@ -409,659 +381,668 @@
               <th>평균 감지 지연</th>
             </tr>
           </thead>
-          <tbody id="bench-tbody">
-            <tr><td>기존 CCTV 무동작 방식</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">42.5초</td></tr>
-            <tr><td>단순 레이더 임계값</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">4.6초</td></tr>
-            <tr class="row-best"><td>제안 모델</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">1.1초</td></tr>
-          </tbody>
+          <tbody id="bench-body"></tbody>
         </table>
       </div>
 
-      <h3 style="font-size:17px; font-weight:700; margin-bottom:14px;">해상 환경별 사고 탐지 F1 비교</h3>
-      <div class="sea-grid" id="sea-grid"></div>
+      <div class="sea-row" id="sea-row"></div>
     </div>
   </section>
 
-  <!-- Economic & Deployment Comparison -->
-  <section id="economy" class="sec-dark-alt">
+  <!-- Economic Comparison -->
+  <section id="economy" class="sec-dark-2">
     <div class="container">
-      <h2 class="sec-title">경제성 및 현장 도입 비교</h2>
-      <p class="sec-desc">
-        양양군·해경 1인 조업선 지능형 CCTV 시범사업(100척 · 총 7,700만 원) 기준으로 기존 방식과 비용·운용성을 비교했습니다.
+      <h2 class="sec-h">경제성 및 통신 효율 비교</h2>
+      <p class="sec-p">
+        양양군·해경 1인 조업선 지능형 CCTV 시범사업(100척 · 총 7,700만 원) 기준으로 기존 영상 방식을 대체했을 때의 효과입니다.
       </p>
-
-      <div class="econ-grid">
-        <div class="econ-card">
-          <div class="econ-k">적용 대상 시장</div>
+      <div class="econ-row">
+        <div class="econ-item">
+          <div class="econ-k">국내 5톤 미만 소형 어선</div>
           <div class="econ-v num">49,988척</div>
-          <div class="econ-note">국내 5톤 미만 소형 어선 (전체 79.2%)</div>
+          <div class="econ-n">전체 등록 어선의 79.2%</div>
         </div>
-        <div class="econ-card">
-          <div class="econ-k">기존 지자체 지원 단가</div>
+        <div class="econ-item">
+          <div class="econ-k">지자체 지원 단가 기준</div>
           <div class="econ-v num">척당 77만 원</div>
-          <div class="econ-note">양산 레이더 모듈 10만 원대 · 예산 내 도입</div>
+          <div class="econ-n">양산 레이더 모듈 10만 원대 도입 가능</div>
         </div>
-        <div class="econ-card">
+        <div class="econ-item">
           <div class="econ-k">시간당 통신 데이터</div>
           <div class="econ-v num">0.04 MB/h</div>
-          <div class="econ-note">기존 LTE 영상 900 MB/h 대비 99.99% 절감</div>
+          <div class="econ-n">LTE 영상 900 MB/h 대비 99.99% 절감</div>
         </div>
-        <div class="econ-card">
+        <div class="econ-item">
           <div class="econ-k">프라이버시 · 야간 성능</div>
           <div class="econ-v">영상 촬영 없음</div>
-          <div class="econ-note">야간·해무·물방울 환경에서도 24시간 감지</div>
+          <div class="econ-n">야간·해무·물방울 환경 24시간 감지</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Real Hardware Guide -->
+  <!-- Real Hardware Integration -->
   <section id="hardware" class="sec-light">
     <div class="container">
-      <h2 class="sec-title">실제 TI IWR6843ISK 실시간 연동</h2>
-      <p class="sec-desc">
-        별도의 원시 데이터 캡처 보드 없이 USB UART만으로 학습된 모델을 실행하고 위 3D 관제 화면에 실시간 연결합니다.
+      <h2 class="sec-h">실제 TI IWR6843ISK 보드 실시간 테스트</h2>
+      <p class="sec-p">
+        사전 학습된 모델을 연구실 IWR6843ISK 보드에 USB로 연결하면 위 3D 관제 화면과 실시간 연동되어 직접 낙상·휴식·이탈을 테스트할 수 있습니다.
       </p>
-      <div class="code-box">
-python iwr6843_boat_live.py --data-port COM4 --model models/boat_safety_4d.pt --ws-port 8788<br />
-# 실행 후 상단 3D 관제 바에서 [실제 IWR6843 연결] 클릭
+      <div class="hw-row">
+        <div class="code-line">python iwr6843_boat_live.py --data-port COM4 --model models/boat_safety_4d.pt --ws-port 8788</div>
+        <button class="hw-btn" id="btn-live-hw">실제 IWR6843 연결</button>
       </div>
     </div>
   </section>
 
   <script>
     const CLASS_NAMES = ["정상 작업", "정적 휴식", "갑판 낙상·실신", "해상 추락"];
+    const ACTION_LABELS = {
+      walk: "갑판 이동 중",
+      haul_net: "그물 인양·투망 작업 중",
+      slip_over: "파도 롤링으로 뱃전 추락",
+      in_water: "해상 추락 (물속 표류)",
+      fall_deck: "젖은 갑판 미끄러짐",
+      fallen: "갑판 위 쓰러짐 (의식 없음)",
+      trip_down: "어구에 걸려 넘어짐",
+      getting_up: "스스로 일어나 회복 중",
+      sit_rest: "선실 앞 정적 휴식 (호흡 유지)"
+    };
+
     let EPISODES = [];
-    let METRICS = null;
-    let curEpIdx = 0;
-    let curFrame = 0;
-    let curMethod = "model";
-    let playing = true;
-    let liveWs = null;
-    let lastAlertState = -1;
-    let zHistory = [];
-    let rollHistory = [];
+    let curEp = 0, curFr = 0, curMethod = "model", playing = true;
+    let liveWs = null, lastLogPred = -1;
 
     // =========================================================================
-    // 1. Three.js 3D Ocean + 5-Ton Coastal Fishing Boat + Articulated Fisherman
+    // 1. Cinematic Three.js Scene: Realistic GLSL Ocean + Coastal Night Sky
     // =========================================================================
-    const container = document.getElementById("canvas3d");
+    const el3d = document.getElementById("canvas3d");
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x061220);
-    scene.fog = new THREE.FogExp2(0x061220, 0.032);
+    scene.fog = new THREE.FogExp2(0x071426, 0.016);
 
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 120);
+    const camera = new THREE.PerspectiveCamera(44, el3d.clientWidth / el3d.clientHeight, 0.1, 220);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(el3d.clientWidth, el3d.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    container.appendChild(renderer.domElement);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    el3d.appendChild(renderer.domElement);
 
-    // Lighting (night coastal moonlight + deck work lamp)
-    scene.add(new THREE.AmbientLight(0x6b8cae, 0.75));
-    const moonLight = new THREE.DirectionalLight(0xa5d8ff, 1.15);
-    moonLight.position.set(10, 18, 12);
-    scene.add(moonLight);
-
-    // Animated 3D Ocean Mesh
-    const seaGeo = new THREE.PlaneGeometry(90, 90, 64, 64);
-    seaGeo.rotateX(-Math.PI / 2);
-    const seaBaseY = new Float32Array(seaGeo.attributes.position.count);
-    const seaMat = new THREE.MeshStandardMaterial({
-      color: 0x0a2540, roughness: 0.25, metalness: 0.45, flatShading: true
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: { uSunDir: { value: new THREE.Vector3(-0.35, 0.22, -0.91).normalize() } },
+      vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `
+        uniform vec3 uSunDir; varying vec3 vW;
+        void main(){
+          vec3 d = normalize(vW);
+          float h = clamp(d.y, 0.0, 1.0);
+          vec3 col = mix(vec3(0.08,0.17,0.29), vec3(0.015,0.04,0.09), pow(h,0.55));
+          float m = max(dot(d, uSunDir), 0.0);
+          col += vec3(0.45,0.68,0.88)*pow(m,12.0)*0.35 + vec3(0.95,0.98,1.0)*pow(m,260.0)*1.4;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
     });
-    const seaMesh = new THREE.Mesh(seaGeo, seaMat);
-    seaMesh.position.y = -0.35;
-    scene.add(seaMesh);
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(140, 32, 20), skyMat));
 
-    // Boat Root Group (rolls & pitches with wave angles!)
-    // Coordinate mapping: Boat radar frame (x: port/stbd, y: aft 0..6, z: up)
-    // -> Three.js (X: x, Y: z, Z: y - 2.6)
+    const oceanUniforms = {
+      uTime: { value: 0 },
+      uSunDir: { value: new THREE.Vector3(-0.35, 0.22, -0.91).normalize() },
+      uWaveAmp: { value: 0.45 }
+    };
+    const oceanMat = new THREE.ShaderMaterial({
+      uniforms: oceanUniforms,
+      vertexShader: `
+        uniform float uTime; uniform float uWaveAmp;
+        varying vec3 vW; varying vec3 vN; varying float vC;
+        vec3 wave(vec2 p, float t, out vec3 tn, out vec3 bn){
+          float h=0.0; vec2 dh=vec2(0.0);
+          vec2 d1=normalize(vec2(0.85,0.52)); float p1=dot(p,d1)*0.28+t*1.7;
+          h+=sin(p1)*0.48*uWaveAmp; dh+=d1*cos(p1)*0.28*0.48*uWaveAmp;
+          vec2 d2=normalize(vec2(-0.42,0.90)); float p2=dot(p,d2)*0.48+t*2.2;
+          h+=sin(p2)*0.28*uWaveAmp; dh+=d2*cos(p2)*0.48*0.28*uWaveAmp;
+          vec2 d3=normalize(vec2(0.35,-0.93)); float p3=dot(p,d3)*0.88+t*2.9;
+          h+=sin(p3)*0.13*uWaveAmp; dh+=d3*cos(p3)*0.88*0.13*uWaveAmp;
+          vec2 d4=normalize(vec2(-0.88,-0.45)); float p4=dot(p,d4)*1.5+t*3.5;
+          h+=sin(p4)*0.06*uWaveAmp; dh+=d4*cos(p4)*1.5*0.06*uWaveAmp;
+          tn=normalize(vec3(1.0,dh.x,0.0)); bn=normalize(vec3(0.0,dh.y,1.0));
+          return vec3(0.0,h,0.0);
+        }
+        void main(){
+          vec4 w=modelMatrix*vec4(position,1.0); vec3 tn,bn;
+          vec3 off=wave(w.xz,uTime,tn,bn); w.xyz+=off;
+          vW=w.xyz; vN=normalize(cross(bn,tn));
+          vC=smoothstep(0.10,0.44,off.y/max(uWaveAmp,0.1));
+          gl_Position=projectionMatrix*viewMatrix*w;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDir; varying vec3 vW; varying vec3 vN; varying float vC;
+        void main(){
+          vec3 N=normalize(vN), V=normalize(cameraPosition-vW), L=normalize(uSunDir);
+          float fres=pow(1.0-max(dot(N,V),0.0),4.0);
+          vec3 water=mix(vec3(0.014,0.072,0.145), vec3(0.04,0.22,0.33), vC*0.78);
+          water=mix(water, vec3(0.11,0.23,0.38), fres*0.72);
+          vec3 H=normalize(L+V);
+          water+=vec3(0.78,0.90,1.0)*pow(max(dot(N,H),0.0),92.0)*0.9;
+          float dh=length(vec2(vW.x*1.5, vW.z*0.44));
+          float wake=smoothstep(2.65,1.75,dh)*smoothstep(1.1,1.7,dh)*0.45;
+          water=mix(water, vec3(0.80,0.90,0.97), clamp(vC*0.24+wake,0.0,0.68));
+          float fogF=1.0-exp(-pow(length(cameraPosition-vW)*0.0145,2.0));
+          water=mix(water, vec3(0.06,0.13,0.23), clamp(fogF,0.0,1.0));
+          gl_FragColor=vec4(water,1.0);
+        }
+      `
+    });
+    const oceanGeo = new THREE.PlaneGeometry(180, 180, 160, 160);
+    oceanGeo.rotateX(-Math.PI / 2);
+    const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+    oceanMesh.position.y = -0.36;
+    scene.add(oceanMesh);
+
+    scene.add(new THREE.AmbientLight(0x80a8d4, 0.88));
+    const moonDir = new THREE.DirectionalLight(0xc2e2ff, 1.3);
+    moonDir.position.set(-14, 18, -28);
+    scene.add(moonDir);
+
+    // =========================================================================
+    // 2. 5-Ton Korean Coastal Fishing Boat
+    // =========================================================================
     const boatGroup = new THREE.Group();
     scene.add(boatGroup);
 
-    const deckMat = new THREE.MeshStandardMaterial({ color: 0x2b3e50, roughness: 0.85 });
-    const hullWhite = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 });
-    const hullNavy = new THREE.MeshStandardMaterial({ color: 0x16324f, roughness: 0.45 });
-    const stripeRed = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.4 });
-    const railMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.7, roughness: 0.3 });
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.35, roughness: 0.15 });
-    const orangeMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
+    const mWhite = new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.35 });
+    const mNavy  = new THREE.MeshStandardMaterial({ color: 0x102841, roughness: 0.45 });
+    const mRed   = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 });
+    const mDeck  = new THREE.MeshStandardMaterial({ color: 0x26384b, roughness: 0.88 });
+    const mRail  = new THREE.MeshStandardMaterial({ color: 0xdbe5f0, metalness: 0.78, roughness: 0.25 });
+    const mGlass = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.1 });
+    const mOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.42 });
 
-    // Lower & Upper Hull
-    const lowerHull = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.75, 7.6), hullNavy);
-    lowerHull.position.set(0, -0.38, 0.2);
-    boatGroup.add(lowerHull);
+    const hullLow = new THREE.Mesh(new THREE.BoxGeometry(3.02, 0.78, 7.6), mNavy);
+    hullLow.position.set(0, -0.36, 0.25); boatGroup.add(hullLow);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.08, 0.12, 7.66), mRed);
+    stripe.position.set(0, -0.06, 0.25); boatGroup.add(stripe);
 
-    const redLine = new THREE.Mesh(new THREE.BoxGeometry(3.04, 0.12, 7.64), stripeRed);
-    redLine.position.set(0, -0.12, 0.2);
-    boatGroup.add(redLine);
+    const bowGeo = new THREE.ConeGeometry(1.54, 2.5, 4);
+    bowGeo.rotateY(Math.PI / 4); bowGeo.rotateX(-Math.PI / 2);
+    const bow = new THREE.Mesh(bowGeo, mWhite);
+    bow.scale.set(1.0, 0.56, 1.0); bow.position.set(0, 0.16, -4.75); boatGroup.add(bow);
 
-    // Bow (pointed front at Z < -3.6)
-    const bowGeo = new THREE.ConeGeometry(1.52, 2.2, 4);
-    bowGeo.rotateY(Math.PI / 4);
-    bowGeo.rotateX(-Math.PI / 2);
-    const bow = new THREE.Mesh(bowGeo, hullWhite);
-    bow.scale.set(1.0, 0.52, 1.0);
-    bow.position.set(0, 0.15, -4.5);
-    boatGroup.add(bow);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(2.92, 0.14, 5.5), mDeck);
+    deck.position.set(0, 0.0, 0.75); boatGroup.add(deck);
 
-    // Deck floor
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.12, 5.4), deckMat);
-    deck.position.set(0, 0.0, 0.65);
-    boatGroup.add(deck);
-
-    // Gunwale walls (Port & Starboard & Stern)
-    [-1.48, 1.48].forEach(gx => {
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.68, 7.6), hullWhite);
-      wall.position.set(gx, 0.34, 0.2);
-      boatGroup.add(wall);
-      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 5.2, 8), railMat);
-      rail.rotation.x = Math.PI / 2;
-      rail.position.set(gx, 0.82, 0.7);
-      boatGroup.add(rail);
+    [-1.48, 1.48].forEach((gx, idx) => {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 7.6), mWhite);
+      wall.position.set(gx, 0.36, 0.25); boatGroup.add(wall);
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 5.3, 10), mRail);
+      rail.rotation.x = Math.PI / 2; rail.position.set(gx, 0.86, 0.78); boatGroup.add(rail);
+      for (let z = -1.4; z <= 3.2; z += 1.15) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.22, 8), mRail);
+        post.position.set(gx, 0.76, z); boatGroup.add(post);
+      }
+      const navBulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 10, 10),
+        new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xef4444 : 0x22c55e })
+      );
+      navBulb.position.set(gx * 0.76, 2.08, -2.1); boatGroup.add(navBulb);
     });
-    const sternWall = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.68, 0.16), hullWhite);
-    sternWall.position.set(0, 0.34, 3.35);
-    boatGroup.add(sternWall);
+    const stern = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.72, 0.16), mWhite);
+    stern.position.set(0, 0.36, 3.45); boatGroup.add(stern);
 
-    // Wheelhouse Cabin (Z in [-3.4, -1.75])
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.95, 1.85), hullWhite);
-    cabin.position.set(0, 1.02, -2.55);
-    boatGroup.add(cabin);
-    const cabinRoof = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 2.15), hullWhite);
-    cabinRoof.position.set(0, 2.04, -2.5);
-    boatGroup.add(cabinRoof);
-    const winFront = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.68, 0.06), glassMat);
-    winFront.position.set(0, 1.35, -3.48);
-    boatGroup.add(winFront);
-    const winAft = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.62, 0.06), glassMat);
-    winAft.position.set(0, 1.35, -1.61);
-    boatGroup.add(winAft);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.22, 2.0, 1.9), mWhite);
+    cabin.position.set(0, 1.05, -2.55); boatGroup.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.12, 2.25), mWhite);
+    roof.position.set(0, 2.1, -2.5); boatGroup.add(roof);
+    const winF = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 0.06), mGlass);
+    winF.position.set(0, 1.38, -3.51); boatGroup.add(winF);
+    const winA = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.65, 0.06), mGlass);
+    winA.position.set(0, 1.38, -1.59); boatGroup.add(winA);
 
-    // Deck Work Lamp (warm yellow light illuminating aft deck)
-    const deckLight = new THREE.PointLight(0xffedd5, 1.6, 12);
-    deckLight.position.set(0, 2.1, -1.4);
-    boatGroup.add(deckLight);
+    const deckSpot = new THREE.PointLight(0xffdca8, 2.4, 15);
+    deckSpot.position.set(0, 2.25, -1.25); boatGroup.add(deckSpot);
 
-    // Mounted TI IWR6843ISK Radar Unit on Wheelhouse Roof (y=0 in radar frame -> Z=-1.65)
-    const radarBox = new THREE.Mesh(
+    const radarUnit = new THREE.Mesh(
       new THREE.BoxGeometry(0.32, 0.18, 0.14),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.6 })
+      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.75 })
     );
-    radarBox.position.set(0, 2.24, -1.55);
-    boatGroup.add(radarBox);
+    radarUnit.position.set(0, 2.28, -1.52); boatGroup.add(radarUnit);
 
-    // Translucent 60 GHz Radar Scanning Beam Cone
-    const coneGeo = new THREE.ConeGeometry(2.4, 5.8, 24, 1, true);
-    coneGeo.translate(0, -2.9, 0);
-    coneGeo.rotateX(Math.PI / 2 + 0.25);
-    const coneMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false
-    });
-    const radarCone = new THREE.Mesh(coneGeo, coneMat);
-    radarCone.position.set(0, 2.24, -1.55);
-    boatGroup.add(radarCone);
+    const coneGeo = new THREE.ConeGeometry(2.35, 5.7, 28, 1, true);
+    coneGeo.translate(0, -2.85, 0); coneGeo.rotateX(Math.PI / 2 + 0.24);
+    const radarCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
+      color: 0x22d3ee, transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false
+    }));
+    radarCone.position.set(0, 2.28, -1.52); boatGroup.add(radarCone);
 
-    // Fishing Gear: Orange Buoys, Coiled Net & Icebox
-    const netMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.45, 0.52, 0.35, 14),
-      new THREE.MeshStandardMaterial({ color: 0x1e4e4a, roughness: 0.95 })
+    const netPile = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.46, 0.54, 0.38, 16),
+      new THREE.MeshStandardMaterial({ color: 0x164e4a, roughness: 0.95 })
     );
-    netMesh.position.set(-1.02, 0.22, 1.9);
-    boatGroup.add(netMesh);
+    netPile.position.set(-1.08, 0.24, 1.95); boatGroup.add(netPile);
     for (let i = 0; i < 3; i++) {
-      const buoy = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), orangeMat);
-      buoy.position.set(-1.12 + i * 0.16, 0.44, 1.7 + i * 0.18);
-      boatGroup.add(buoy);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), mOrange);
+      b.position.set(-1.16 + i * 0.15, 0.48, 1.78 + i * 0.16); boatGroup.add(b);
     }
-    const icebox = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 1.0), hullWhite);
-    icebox.position.set(1.02, 0.32, -0.5);
-    boatGroup.add(icebox);
+    const cooler = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.48, 0.95), mWhite);
+    cooler.position.set(0.95, 0.29, -0.22); boatGroup.add(cooler);
 
-    // Articulated 3D Fisherman (Life vest + yellow raincoat)
-    const workerGroup = new THREE.Group();
-    const yellowMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.7 });
-    const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+    const ropeGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const ropeLine = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0x34d399 }));
+    ropeLine.visible = false; boatGroup.add(ropeLine);
 
-    const wTorso = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.56, 0.28), orangeMat);
-    wTorso.position.y = 1.05;
-    workerGroup.add(wTorso);
-    const wHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), skinMat);
-    wHead.position.y = 1.48;
-    workerGroup.add(wHead);
-    const wCap = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.08, 14), hullNavy);
-    wCap.position.y = 1.58;
-    workerGroup.add(wCap);
-    [-0.12, 0.12].forEach(lx => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.75, 0.16), yellowMat);
-      leg.position.set(lx, 0.42, 0);
-      workerGroup.add(leg);
-      const boot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.24), bootMat);
-      boot.position.set(lx, 0.06, 0.03);
-      workerGroup.add(boot);
-    });
-    boatGroup.add(workerGroup);
+    // =========================================================================
+    // 3. Smooth Anatomical 3D Fisherman (CapsuleGeometry limbs, NO boxy cubes!)
+    // =========================================================================
+    const fisherman = new THREE.Group();
+    const mOilskin = new THREE.MeshStandardMaterial({ color: 0xd99b06, roughness: 0.52 });
+    const mPants   = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.65 });
+    const mSkin    = new THREE.MeshStandardMaterial({ color: 0xe6b48a, roughness: 0.6 });
+    const mBoot    = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.75 });
+    const mReflect = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x94a3b8, emissiveIntensity: 0.35, metalness: 0.8, roughness: 0.2 });
 
-    // Overboard Water Splash Ring
-    const splashRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.25, 0.55, 28),
-      new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+    const pelvis = new THREE.Group();
+    pelvis.position.y = 0.88;
+    fisherman.add(pelvis);
+
+    const hipMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.12, 8, 16), mPants);
+    hipMesh.rotation.z = Math.PI / 2;
+    pelvis.add(hipMesh);
+
+    const torso = new THREE.Group();
+    pelvis.add(torso);
+
+    // Sculpted upper torso + orange life vest + silver reflective bands
+    const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.145, 0.44, 16), mOilskin);
+    waist.position.y = 0.25; torso.add(waist);
+    const vest = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.22, 10, 18), mOrange);
+    vest.scale.set(1.12, 1.0, 0.78); vest.position.y = 0.31; torso.add(vest);
+    const strip1 = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.045, 18), mReflect);
+    strip1.scale.set(1.12, 1.0, 0.80); strip1.position.y = 0.38; torso.add(strip1);
+
+    // Neck + sculpted head + cap with brim
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.10, 12), mSkin);
+    neck.position.y = 0.54; torso.add(neck);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 18), mSkin);
+    head.scale.set(0.95, 1.08, 1.0); head.position.y = 0.67; torso.add(head);
+    const capDome = new THREE.Mesh(new THREE.SphereGeometry(0.132, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mNavy);
+    capDome.position.y = 0.69; torso.add(capDome);
+    const capBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.018, 14), mNavy);
+    capBrim.position.set(0, 0.70, 0.075); torso.add(capBrim);
+
+    function makeHumanArm(side) {
+      const shoulder = new THREE.Group();
+      shoulder.position.set(side * 0.23, 0.46, 0);
+      const sCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), mOilskin);
+      shoulder.add(sCap);
+      const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.22, 8, 12), mOilskin);
+      upper.position.y = -0.14; shoulder.add(upper);
+
+      const elbow = new THREE.Group();
+      elbow.position.y = -0.28;
+      const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.20, 8, 12), mOilskin);
+      fore.position.y = -0.13; elbow.add(fore);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 10), mSkin);
+      hand.position.y = -0.26; elbow.add(hand);
+      shoulder.add(elbow);
+      torso.add(shoulder);
+      return { shoulder, elbow };
+    }
+    const armL = makeHumanArm(-1);
+    const armR = makeHumanArm(1);
+
+    function makeHumanLeg(side) {
+      const hip = new THREE.Group();
+      hip.position.set(side * 0.105, -0.02, 0);
+      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.28, 8, 14), mPants);
+      thigh.position.y = -0.19; hip.add(thigh);
+
+      const knee = new THREE.Group();
+      knee.position.y = -0.40;
+      const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.060, 0.26, 8, 14), mBoot);
+      calf.position.y = -0.18; knee.add(calf);
+      const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.12, 8, 12), mBoot);
+      foot.rotation.x = Math.PI / 2; foot.position.set(0, -0.36, 0.06); knee.add(foot);
+      hip.add(knee);
+      pelvis.add(hip);
+      return { hip, knee };
+    }
+    const legL = makeHumanLeg(-1);
+    const legR = makeHumanLeg(1);
+
+    boatGroup.add(fisherman);
+
+    // Overboard Floating Person + Foam & SOS Rings
+    const splashGroup = new THREE.Group();
+    const foamRing1 = new THREE.Mesh(
+      new THREE.RingGeometry(0.35, 0.56, 32),
+      new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.78, side: THREE.DoubleSide })
     );
-    splashRing.rotation.x = -Math.PI / 2;
-    splashRing.position.y = -0.25;
-    scene.add(splashRing);
+    foamRing1.rotation.x = -Math.PI / 2;
+    const sosRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.72, 0.96, 32),
+      new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
+    );
+    sosRing.rotation.x = -Math.PI / 2;
+    const floatVest = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.24, 10, 16), mOrange);
+    floatVest.rotation.x = Math.PI / 2;
+    const floatHead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 14), mSkin);
+    floatHead.position.set(0, 0.16, 0.18);
+    splashGroup.add(foamRing1, sosRing, floatVest, floatHead);
+    splashGroup.visible = false;
+    scene.add(splashGroup);
 
-    // 4D Radar Point Cloud in 3D space (attached to boatGroup)
+    // 4D Radar Point Cloud
     const MAX_PTS = 64;
-    const ptPositions = new Float32Array(MAX_PTS * 3);
-    const ptColors = new Float32Array(MAX_PTS * 3);
+    const ptPos = new Float32Array(MAX_PTS * 3);
+    const ptCol = new Float32Array(MAX_PTS * 3);
     const ptGeo = new THREE.BufferGeometry();
-    ptGeo.setAttribute("position", new THREE.BufferAttribute(ptPositions, 3));
-    ptGeo.setAttribute("color", new THREE.BufferAttribute(ptColors, 3));
-    const ptMat = new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.95 });
-    const ptCloud = new THREE.Points(ptGeo, ptMat);
-    boatGroup.add(ptCloud);
+    ptGeo.setAttribute("position", new THREE.BufferAttribute(ptPos, 3));
+    ptGeo.setAttribute("color", new THREE.BufferAttribute(ptCol, 3));
+    boatGroup.add(new THREE.Points(ptGeo, new THREE.PointsMaterial({ size: 0.145, vertexColors: true, transparent: true, opacity: 0.92 })));
 
-    // Camera Orbit State
-    let camPreset = "side";
-    let camYaw = 0.72, camPitch = 0.46, camDist = 11.2;
-    let dragging = false, lastX = 0, lastY = 0;
-
-    function applyCameraPreset(p) {
-      camPreset = p;
-      if (p === "side") { camYaw = 0.72; camPitch = 0.44; camDist = 11.2; }
-      else if (p === "aft") { camYaw = 0.08; camPitch = 0.62; camDist = 10.2; }
-      else if (p === "radar") { camYaw = 3.14; camPitch = 0.34; camDist = 6.2; }
-    }
-    container.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener("pointerup", () => { dragging = false; });
+    // Smooth Camera Orbit
+    let camYaw = 0.76, camPitch = 0.37, camDist = 11.2, drag = false, lx = 0, ly = 0;
+    el3d.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("pointerup", () => { drag = false; });
     window.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      camYaw -= (e.clientX - lastX) * 0.006;
-      camPitch = Math.max(0.15, Math.min(1.25, camPitch + (e.clientY - lastY) * 0.005));
-      lastX = e.clientX; lastY = e.clientY;
+      if (!drag) return;
+      camYaw -= (e.clientX - lx) * 0.006;
+      camPitch = Math.max(0.14, Math.min(1.2, camPitch + (e.clientY - ly) * 0.005));
+      lx = e.clientX; ly = e.clientY;
     });
-    container.addEventListener("wheel", e => {
+    el3d.addEventListener("wheel", e => {
       e.preventDefault();
-      camDist = Math.max(5.5, Math.min(20, camDist + e.deltaY * 0.008));
+      camDist = Math.max(5.2, Math.min(20, camDist + e.deltaY * 0.008));
     }, { passive: false });
 
     // =========================================================================
-    // 2. 2D Radar Scope & Sparkline Rendering
+    // 4. Articulated Human Animation for ALL 8 Maritime Scenarios
     // =========================================================================
-    const scopeCtx = document.getElementById("scope2d").getContext("2d");
-    const sparkCtx = document.getElementById("sparkline").getContext("2d");
+    function animateHuman(a, tSec) {
+      ropeLine.visible = false;
+      if (a.in_water) {
+        fisherman.visible = false;
+        splashGroup.visible = true;
+        splashGroup.position.set(a.x, -0.24 + Math.sin(tSec * 3.8) * 0.14, a.y - 1.65);
+        const s1 = 1.0 + ((tSec * 1.45) % 1.9);
+        foamRing1.scale.set(s1, s1, 1);
+        foamRing1.material.opacity = Math.max(0, 0.85 - (s1 - 1.0) * 0.45);
+        const s2 = 1.0 + Math.sin(tSec * 5.2) * 0.22;
+        sosRing.scale.set(s2, s2, 1);
+        return;
+      }
 
-    function drawScope2D(pts, actor) {
-      const w = 220, h = 160;
-      scopeCtx.clearRect(0, 0, w, h);
-      // Deck outline (x in [-1.45, 1.45], y in [0.85, 5.55])
-      const toX = x => w / 2 + x * 34;
-      const toY = y => 18 + y * 22;
+      fisherman.visible = true;
+      splashGroup.visible = false;
+      fisherman.position.set(a.x, 0.05, a.y - 1.65);
+      fisherman.rotation.set(0, a.facing || 0, 0);
 
-      scopeCtx.strokeStyle = "rgba(148, 184, 218, 0.35)";
-      scopeCtx.lineWidth = 1.5;
-      scopeCtx.strokeRect(toX(-1.45), toY(0.85), 2.9 * 34, 4.7 * 22);
+      // Reset joints
+      pelvis.position.y = 0.86; pelvis.rotation.set(0, 0, 0);
+      torso.rotation.set(0, 0, 0);
+      armL.shoulder.rotation.set(0, 0, 0.08); armL.elbow.rotation.set(-0.25, 0, 0);
+      armR.shoulder.rotation.set(0, 0, -0.08); armR.elbow.rotation.set(-0.25, 0, 0);
+      legL.hip.rotation.set(0, 0, 0); legL.knee.rotation.set(0, 0, 0);
+      legR.hip.rotation.set(0, 0, 0); legR.knee.rotation.set(0, 0, 0);
 
-      // Radar origin
-      scopeCtx.fillStyle = "#22d3ee";
-      scopeCtx.beginPath(); scopeCtx.arc(toX(0), toY(0), 4, 0, Math.PI * 2); scopeCtx.fill();
+      const act = a.action || "walk";
+      if (act === "walk") {
+        const w = Math.sin(tSec * 7.5);
+        legL.hip.rotation.x = w * 0.52; legR.hip.rotation.x = -w * 0.52;
+        legL.knee.rotation.x = Math.max(0, -w) * 0.55; legR.knee.rotation.x = Math.max(0, w) * 0.55;
+        armL.shoulder.rotation.x = -w * 0.45; armR.shoulder.rotation.x = w * 0.45;
+        pelvis.position.y = 0.86 + Math.abs(w) * 0.04;
+      } else if (act === "haul_net") {
+        const pull = Math.sin(tSec * 6.5);
+        torso.rotation.x = 0.34 + pull * 0.14;
+        armL.shoulder.rotation.x = -1.15 + pull * 0.5; armL.elbow.rotation.x = -0.65;
+        armR.shoulder.rotation.x = -1.15 - pull * 0.5; armR.elbow.rotation.x = -0.65;
+        legL.hip.rotation.x = -0.25; legL.knee.rotation.x = 0.38;
+        legR.hip.rotation.x = 0.18;  legR.knee.rotation.x = 0.25;
+        pelvis.position.y = 0.79;
+        const railX = a.x < 0 ? -1.52 : 1.52;
+        const pArr = ropeLine.geometry.attributes.position.array;
+        pArr[0] = a.x; pArr[1] = 1.05 + pull * 0.12; pArr[2] = a.y - 1.65;
+        pArr[3] = railX; pArr[4] = 0.78; pArr[5] = a.y - 1.55;
+        ropeLine.geometry.attributes.position.needsUpdate = true;
+        ropeLine.visible = true;
+      } else if (act === "sit_rest") {
+        pelvis.position.y = 0.54;
+        legL.hip.rotation.x = -1.45; legL.knee.rotation.x = 1.45;
+        legR.hip.rotation.x = -1.45; legR.knee.rotation.x = 1.45;
+        armL.shoulder.rotation.x = -0.45; armL.elbow.rotation.x = -0.6;
+        armR.shoulder.rotation.x = -0.45; armR.elbow.rotation.x = -0.6;
+        torso.rotation.x = 0.08 + Math.sin(tSec * 1.8) * 0.045;
+      } else if (act === "trip_down") {
+        pelvis.position.y = Math.max(0.22, a.z * 0.75);
+        pelvis.rotation.x = 1.15;
+        armL.shoulder.rotation.x = -1.4; armR.shoulder.rotation.x = -1.3;
+        legL.knee.rotation.x = 0.7; legR.knee.rotation.x = 0.4;
+      } else if (act === "getting_up") {
+        // Visibly pushing up from knees to standing!
+        const p = Math.min(1, Math.max(0, (a.z - 0.28) / 0.74));
+        pelvis.position.y = 0.34 + 0.52 * p;
+        torso.rotation.x = 0.95 * (1 - p);
+        legL.hip.rotation.x = -1.1 * (1 - p); legL.knee.rotation.x = 1.4 * (1 - p);
+        legR.hip.rotation.x = -0.8 * (1 - p); legR.knee.rotation.x = 1.1 * (1 - p);
+        armL.shoulder.rotation.x = -0.9 * (1 - p); armR.shoulder.rotation.x = -0.9 * (1 - p);
+      } else if (act === "slip_over") {
+        pelvis.rotation.z = 1.25;
+        armL.shoulder.rotation.x = -2.4; armR.shoulder.rotation.x = -2.1;
+        pelvis.position.y = Math.max(0.2, a.z);
+      } else if (act === "fall_deck" || act === "fallen") {
+        pelvis.position.y = 0.17;
+        pelvis.rotation.z = Math.PI / 2;
+        armL.shoulder.rotation.z = 0.75; armR.shoulder.rotation.z = -0.85;
+        armL.shoulder.rotation.x = -0.5; armR.shoulder.rotation.x = 0.35;
+        legL.hip.rotation.z = 0.18; legR.hip.rotation.z = -0.15;
+      }
+    }
 
-      // Points
+    const sCtx = document.getElementById("scope2d").getContext("2d");
+    function drawScope(pts, a) {
+      const w = 300, h = 175;
+      sCtx.clearRect(0, 0, w, h);
+      const tx = x => w / 2 + x * 44, ty = y => 16 + y * 25;
+      sCtx.strokeStyle = "rgba(148,184,218,0.35)"; sCtx.lineWidth = 1.5;
+      sCtx.strokeRect(tx(-1.45), ty(0.85), 2.9 * 44, 4.7 * 25);
+      sCtx.fillStyle = "#22d3ee";
+      sCtx.beginPath(); sCtx.arc(tx(0), ty(0), 4, 0, Math.PI * 2); sCtx.fill();
       for (const p of pts) {
         const [x, y, z, v, tag] = p;
-        scopeCtx.fillStyle = tag === 1 ? "#22d3ee" : (tag === 2 ? "#ef4444" : "rgba(148,163,184,0.5)");
-        scopeCtx.beginPath();
-        scopeCtx.arc(toX(x), toY(y), tag === 1 ? 3.2 : 2.2, 0, Math.PI * 2);
-        scopeCtx.fill();
+        sCtx.fillStyle = tag === 1 ? "#22d3ee" : (tag === 2 ? "#ef4444" : "rgba(148,163,184,0.45)");
+        sCtx.beginPath(); sCtx.arc(tx(x), ty(y), tag === 1 ? 3.4 : 2.2, 0, Math.PI * 2); sCtx.fill();
       }
-      if (actor && !actor.in_water) {
-        scopeCtx.strokeStyle = "#f97316";
-        scopeCtx.lineWidth = 1.5;
-        scopeCtx.beginPath();
-        scopeCtx.arc(toX(actor.x), toY(actor.y), 7, 0, Math.PI * 2);
-        scopeCtx.stroke();
+      if (a && !a.in_water) {
+        sCtx.strokeStyle = "#f97316"; sCtx.lineWidth = 1.6;
+        sCtx.beginPath(); sCtx.arc(tx(a.x), ty(a.y), 7, 0, Math.PI * 2); sCtx.stroke();
       }
     }
 
-    function drawSparkline() {
-      const w = 220, h = 160;
-      sparkCtx.clearRect(0, 0, w, h);
-      sparkCtx.strokeStyle = "rgba(148,184,218,0.12)";
-      sparkCtx.beginPath();
-      sparkCtx.moveTo(0, h * 0.5); sparkCtx.lineTo(w, h * 0.5);
-      sparkCtx.stroke();
-
-      const drawLine = (arr, color, minV, maxV) => {
-        if (arr.length < 2) return;
-        sparkCtx.strokeStyle = color;
-        sparkCtx.lineWidth = 2;
-        sparkCtx.beginPath();
-        arr.forEach((v, i) => {
-          const x = (i / 39) * w;
-          const y = h - 14 - ((v - minV) / (maxV - minV)) * (h - 28);
-          if (i === 0) sparkCtx.moveTo(x, y); else sparkCtx.lineTo(x, y);
-        });
-        sparkCtx.stroke();
-      };
-      drawLine(rollHistory, "#60a5fa", -20, 20);
-      drawLine(zHistory, "#22d3ee", -0.6, 1.5);
-
-      sparkCtx.font = "10px sans-serif";
-      sparkCtx.fillStyle = "#22d3ee"; sparkCtx.fillText("높이(m)", 6, 13);
-      sparkCtx.fillStyle = "#60a5fa"; sparkCtx.fillText("롤링(°)", 56, 13);
-    }
-
-    function pushLog(tStr, text, isAlert) {
+    function addLog(tStr, msg, isEm) {
       const el = document.getElementById("sos-log");
-      const row = document.createElement("div");
-      row.className = "log-row";
-      row.innerHTML = `<span class="log-time num">${tStr}</span><span class="${isAlert ? "log-alert" : "log-ok"}">${text}</span>`;
-      el.appendChild(row);
+      const d = document.createElement("div");
+      d.className = "log-item";
+      d.innerHTML = `<span class="log-t num">${tStr}</span><span class="${isEm ? "log-em" : "log-ok"}">${msg}</span>`;
+      el.appendChild(d);
       el.scrollTop = el.scrollHeight;
     }
-
     function resetLog(title) {
-      const el = document.getElementById("sos-log");
-      el.innerHTML = `<div class="sos-log-head">가족 · 해경 관제 알림 로그 (경보 패킷 0.4 KB)</div>
-        <div class="log-row"><span class="log-time num">0.0s</span><span class="log-ok">${title} 감시 시작</span></div>`;
-      lastAlertState = -1;
-      zHistory = [];
-      rollHistory = [];
+      document.getElementById("sos-log").innerHTML = `<div class="log-head">가족 · 해경 SOS 경보 로그 (패킷 0.4 KB)</div>`;
+      addLog("0.0s", `${title} 검증 시작`, false);
+      lastLogPred = -1;
     }
 
-    // =========================================================================
-    // 3. Apply Frame Data to 3D Scene & Control Panel
-    // =========================================================================
-    function renderFrame(fr) {
-      const rollRad = (fr.roll || 0) * Math.PI / 180;
-      const pitchRad = (fr.pitch || 0) * Math.PI / 180;
-      boatGroup.rotation.z = rollRad;
-      boatGroup.rotation.x = pitchRad;
+    function renderFrame(fr, ep) {
+      boatGroup.rotation.z = (fr.roll || 0) * Math.PI / 180;
+      boatGroup.rotation.x = (fr.pitch || 0) * Math.PI / 180;
+      if (ep && ep.wvht) oceanUniforms.uWaveAmp.value = Math.min(0.85, 0.14 + ep.wvht * 0.11);
 
-      // Update 3D Worker
-      const a = fr.actor;
-      if (a) {
-        if (a.in_water) {
-          workerGroup.visible = false;
-          splashRing.position.set(a.x, -0.25, a.y - 1.65);
-          splashRing.material.opacity = 0.75;
-          const sc = 1.0 + ((fr.t * 3) % 2.2);
-          splashRing.scale.set(sc, sc, 1);
-        } else {
-          workerGroup.visible = true;
-          splashRing.material.opacity = 0.0;
-          workerGroup.position.set(a.x, 0.05, a.y - 1.65);
-          if (a.posture === "fall") {
-            workerGroup.rotation.z = Math.PI / 2;
-            workerGroup.position.y = 0.22;
-          } else if (a.posture === "rest") {
-            workerGroup.rotation.z = 0;
-            workerGroup.scale.set(1, 0.72, 1);
-          } else {
-            workerGroup.rotation.z = 0;
-            workerGroup.scale.set(1, 1, 1);
-          }
-        }
-      }
+      animateHuman(fr.actor, fr.t);
 
-      // Update 3D Point Cloud
       const pts = fr.pts || [];
       for (let i = 0; i < MAX_PTS; i++) {
         if (i < pts.length) {
           const [x, y, z, v, tag] = pts[i];
-          ptPositions[i * 3] = x;
-          ptPositions[i * 3 + 1] = z;
-          ptPositions[i * 3 + 2] = y - 1.65;
-          if (tag === 1) { ptColors[i*3]=0.13; ptColors[i*3+1]=0.83; ptColors[i*3+2]=0.93; }
-          else if (tag === 2) { ptColors[i*3]=0.95; ptColors[i*3+1]=0.27; ptColors[i*3+2]=0.27; }
-          else { ptColors[i*3]=0.45; ptColors[i*3+1]=0.55; ptColors[i*3+2]=0.68; }
+          ptPos[i*3] = x; ptPos[i*3+1] = z; ptPos[i*3+2] = y - 1.65;
+          if (tag === 1) { ptCol[i*3]=0.13; ptCol[i*3+1]=0.83; ptCol[i*3+2]=0.93; }
+          else if (tag === 2) { ptCol[i*3]=0.95; ptCol[i*3+1]=0.27; ptCol[i*3+2]=0.27; }
+          else { ptCol[i*3]=0.45; ptCol[i*3+1]=0.56; ptCol[i*3+2]=0.68; }
         } else {
-          ptPositions[i * 3] = 0; ptPositions[i * 3 + 1] = -50; ptPositions[i * 3 + 2] = 0;
+          ptPos[i*3] = 0; ptPos[i*3+1] = -60; ptPos[i*3+2] = 0;
         }
       }
       ptGeo.attributes.position.needsUpdate = true;
       ptGeo.attributes.color.needsUpdate = true;
 
-      // Prediction according to selected method
-      const pred = curMethod === "model" ? fr.pred_model : (curMethod === "thresh" ? fr.pred_thresh : fr.pred_cctv);
-      const isDanger = pred >= 2;
-      const banner = document.getElementById("status-banner");
-      banner.className = "status-banner " + (isDanger ? "danger" : (pred === 1 ? "rest" : "safe"));
-      document.getElementById("status-title").textContent = CLASS_NAMES[pred] || "정상 작업";
+      const pred = curMethod === "model" ? fr.pred_model : fr.pred_cctv;
+      const emGt = fr.gt >= 2, emPr = pred >= 2;
+      const vp = document.getElementById("verdict-pill");
+      if (emGt === emPr) {
+        vp.className = "verdict-pill verdict-pass";
+        vp.textContent = emGt ? "검증 통과 · 사고 정확 감지" : "검증 통과 · 흔들림 속 정상 판별";
+      } else if (emPr && !emGt) {
+        vp.className = "verdict-pill verdict-warn";
+        vp.textContent = "검증 실패 · 오경보 발생";
+      } else {
+        vp.className = "verdict-pill verdict-fail";
+        vp.textContent = "검증 실패 · 사고 미탐지";
+      }
+      document.getElementById("action-pill").textContent = ACTION_LABELS[fr.actor.action] || "조업 중";
+      if (ep) {
+        document.getElementById("wave-pill").textContent = `NOAA 실측 파고 ${ep.wvht}m · 롤링 ${fr.roll.toFixed(1)}°`;
+      }
 
-      const mLabel = curMethod === "model" ? "제안 모델" : (curMethod === "thresh" ? "단순 레이더 임계값" : "기존 CCTV 무동작");
-      let subText = `${mLabel} 감시 중`;
-      if (pred >= 2 && fr.gt < 2) subText = `${mLabel} 오경보 발생 (실제: ${CLASS_NAMES[fr.gt]})`;
-      else if (pred < 2 && fr.gt >= 2) subText = `${mLabel} 미탐지 (실제: ${CLASS_NAMES[fr.gt]})`;
-      else if (pred >= 2) subText = `${mLabel} 즉시 SOS 발송`;
-      document.getElementById("status-sub").textContent = subText;
+      const box = document.getElementById("state-box");
+      box.className = "state-box " + (emPr ? "danger" : (pred === 1 ? "rest" : "safe"));
+      const mName = curMethod === "model" ? "제안 레이더 시스템" : "기존 지능형 CCTV";
+      document.getElementById("state-method").textContent = `${mName} 판별`;
+      document.getElementById("state-title").textContent = CLASS_NAMES[pred];
+      document.getElementById("state-desc").textContent = emPr
+        ? (emGt ? "사고 확인 · 가족/해경 SOS 패킷 전송" : `오경보 발생 (실제: ${CLASS_NAMES[fr.gt]})`)
+        : (emGt ? `사고 미탐지 (실제: ${CLASS_NAMES[fr.gt]})` : "갑판 내 안전 상태 유지 중");
 
-      const probPct = curMethod === "model" ? Math.round((fr.em_prob || 0) * 100) : (isDanger ? 92 : 8);
-      document.getElementById("status-prob").textContent = `위험도 ${probPct}%`;
+      document.getElementById("mm-roll").textContent = `${fr.roll.toFixed(1)}° / ${fr.pitch.toFixed(1)}°`;
+      document.getElementById("mm-z").textContent = fr.actor.in_water ? "해상 이탈" : `${fr.actor.z.toFixed(2)} m`;
+      drawScope(pts, fr.actor);
 
-      // Telemetry
-      document.getElementById("tele-roll").textContent = `${(fr.roll || 0).toFixed(1)}°`;
-      document.getElementById("tele-z").textContent = a ? (a.in_water ? "해상 이탈" : `${a.z.toFixed(2)} m`) : "-";
-      document.getElementById("tele-v").textContent = a ? `${Math.abs(a.micro_v).toFixed(2)} m/s` : "-";
-
-      zHistory.push(a ? a.z : 0); if (zHistory.length > 40) zHistory.shift();
-      rollHistory.push(fr.roll || 0); if (rollHistory.length > 40) rollHistory.shift();
-      drawScope2D(pts, a);
-      drawSparkline();
-
-      // Dispatch log when emergency triggers
-      if (pred !== lastAlertState) {
-        if (pred >= 2) {
-          const falseTag = fr.gt < 2 ? " [오경보]" : " [SOS 발송]";
-          pushLog(`${fr.t.toFixed(1)}s`, `${falseTag} ${CLASS_NAMES[pred]} · 38.075°N 128.698°E · 가족·해경 알림`, true);
-        } else if (lastAlertState >= 2) {
-          pushLog(`${fr.t.toFixed(1)}s`, `상태 복귀: ${CLASS_NAMES[pred]}`, false);
-        }
-        lastAlertState = pred;
+      if (pred !== lastLogPred) {
+        if (emPr) addLog(`${fr.t.toFixed(1)}s`, `${emGt ? "[SOS 발송]" : "[오경보]"} ${CLASS_NAMES[pred]} · 38.075°N 128.698°E`, true);
+        else if (lastLogPred >= 2) addLog(`${fr.t.toFixed(1)}s`, `상태 복귀: ${CLASS_NAMES[pred]}`, false);
+        lastLogPred = pred;
       }
     }
 
-    // =========================================================================
-    // 4. Animation Loop & Controls
-    // =========================================================================
     let lastTick = 0;
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const tSec = now * 0.001;
-
-      // Animate Ocean Waves
-      const pos = seaGeo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const vx = pos.getX(i), vz = pos.getZ(i);
-        pos.setY(i, Math.sin(vx * 0.35 + tSec * 1.9) * 0.22 + Math.cos(vz * 0.28 + tSec * 1.4) * 0.18);
-      }
-      pos.needsUpdate = true;
-
-      // Update Camera
+    function loop(now) {
+      requestAnimationFrame(loop);
+      oceanUniforms.uTime.value = now * 0.001;
       camera.position.set(
         Math.sin(camYaw) * Math.cos(camPitch) * camDist,
         Math.sin(camPitch) * camDist + 1.0,
         Math.cos(camYaw) * Math.cos(camPitch) * camDist + 0.5
       );
-      camera.lookAt(0, 0.8, 0.5);
+      camera.lookAt(0, 0.78, 0.55);
 
-      // Step Episode Playback (10 Hz)
       if (!liveWs && playing && EPISODES.length && now - lastTick >= 100) {
         lastTick = now;
-        const ep = EPISODES[curEpIdx];
-        if (ep && ep.frames.length) {
-          renderFrame(ep.frames[curFrame]);
-          document.getElementById("frame-slider").value = curFrame;
-          document.getElementById("time-readout").textContent = `${ep.frames[curFrame].t.toFixed(1)}s / 8.0s`;
-          curFrame = (curFrame + 1) % ep.frames.length;
-          if (curFrame === 0) resetLog(ep.title);
-        }
+        const ep = EPISODES[curEp];
+        renderFrame(ep.frames[curFr], ep);
+        document.getElementById("slider").value = curFr;
+        document.getElementById("time-txt").textContent = `${ep.frames[curFr].t.toFixed(1)}s / 10.0s`;
+        curFr = (curFr + 1) % ep.frames.length;
+        if (curFr === 0) resetLog(ep.title);
       }
       renderer.render(scene, camera);
     }
-    requestAnimationFrame(animate);
+    requestAnimationFrame(loop);
 
-    // UI Events
-    document.querySelectorAll("#episode-btns .ctrl-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#episode-btns .ctrl-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        curEpIdx = Number(btn.dataset.ep);
-        curFrame = 0;
-        if (EPISODES[curEpIdx]) {
-          document.getElementById("hud-sea").textContent = `${EPISODES[curEpIdx].sea_name} · 5톤급 연안어선`;
-          resetLog(EPISODES[curEpIdx].title);
-          renderFrame(EPISODES[curEpIdx].frames[0]);
-        }
-      });
-    });
+    function selectEp(idx) {
+      curEp = (idx + EPISODES.length) % EPISODES.length;
+      curFr = 0;
+      document.getElementById("ep-select").value = curEp;
+      const ep = EPISODES[curEp];
+      if (ep) {
+        document.getElementById("sea-tag").textContent = `${ep.sea_name} · 파고 ${ep.wvht}m`;
+        resetLog(ep.title);
+        renderFrame(ep.frames[0], ep);
+      }
+    }
+    document.getElementById("ep-select").addEventListener("change", e => selectEp(Number(e.target.value)));
+    document.getElementById("btn-prev").addEventListener("click", () => selectEp(curEp - 1));
+    document.getElementById("btn-next").addEventListener("click", () => selectEp(curEp + 1));
 
-    document.querySelectorAll("#method-btns .ctrl-btn[data-method]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#method-btns .ctrl-btn[data-method]").forEach(b => b.classList.remove("method-active"));
-        btn.classList.add("method-active");
-        curMethod = btn.dataset.method;
-        if (EPISODES[curEpIdx]) {
-          resetLog(EPISODES[curEpIdx].title);
-          renderFrame(EPISODES[curEpIdx].frames[curFrame]);
-        }
-      });
-    });
-
-    document.querySelectorAll(".cam-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cam-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        applyCameraPreset(btn.dataset.cam);
-      });
-    });
+    document.querySelectorAll("#method-bar .cmp-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#method-bar .cmp-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      curMethod = b.dataset.m;
+      if (EPISODES[curEp]) {
+        resetLog(EPISODES[curEp].title);
+        renderFrame(EPISODES[curEp].frames[curFr], EPISODES[curEp]);
+      }
+    }));
 
     document.getElementById("btn-play").addEventListener("click", e => {
-      playing = !playing;
-      e.target.textContent = playing ? "일시정지" : "재생";
+      playing = !playing; e.target.textContent = playing ? "일시정지" : "재생";
     });
-    document.getElementById("frame-slider").addEventListener("input", e => {
-      curFrame = Number(e.target.value);
-      if (EPISODES[curEpIdx]) {
-        renderFrame(EPISODES[curEpIdx].frames[curFrame]);
-        document.getElementById("time-readout").textContent = `${EPISODES[curEpIdx].frames[curFrame].t.toFixed(1)}s / 8.0s`;
+    document.getElementById("slider").addEventListener("input", e => {
+      curFr = Number(e.target.value);
+      if (EPISODES[curEp]) {
+        renderFrame(EPISODES[curEp].frames[curFr], EPISODES[curEp]);
+        document.getElementById("time-txt").textContent = `${EPISODES[curEp].frames[curFr].t.toFixed(1)}s / 10.0s`;
       }
     });
 
-    // Real IWR6843ISK WebSocket Live Connection
-    document.getElementById("btn-live-ws").addEventListener("click", e => {
+    document.getElementById("btn-live-hw").addEventListener("click", e => {
       const btn = e.target;
-      if (liveWs) {
-        liveWs.close(); liveWs = null;
-        btn.classList.remove("live-on");
-        btn.textContent = "실제 IWR6843 연결";
-        return;
-      }
-      try {
-        const ws = new WebSocket("ws://127.0.0.1:8788");
-        ws.onopen = () => {
-          liveWs = ws;
-          btn.classList.add("live-on");
-          btn.textContent = "IWR6843 실시간 수신 중";
-          resetLog("실제 IWR6843ISK 하드웨어");
-        };
-        ws.onmessage = ev => {
-          const d = JSON.parse(ev.data);
-          renderFrame({
-            t: d.t % 100, roll: 0, pitch: 0,
-            actor: { x: 0, y: 2.5, z: d.pred_model === 2 ? 0.2 : 1.0, posture: d.pred_model === 2 ? "fall" : "stand", in_water: d.pred_model === 3, micro_v: 0.05 },
-            gt: d.pred_model, pred_model: d.pred_model, pred_thresh: d.pred_model, pred_cctv: 0, em_prob: d.em_prob, pts: d.pts
-          });
-        };
-        ws.onerror = () => {
-          pushLog("LIVE", "로컬 IWR6843 브리지(ws://127.0.0.1:8788) 미실행 — 하단 실행 명령 확인", true);
-        };
-      } catch (err) {}
+      if (liveWs) { liveWs.close(); liveWs = null; btn.classList.remove("connected"); btn.textContent = "실제 IWR6843 연결"; return; }
+      const ws = new WebSocket("ws://127.0.0.1:8788");
+      ws.onopen = () => { liveWs = ws; btn.classList.add("connected"); btn.textContent = "IWR6843 실시간 수신 중"; resetLog("실제 IWR6843ISK"); };
+      ws.onmessage = ev => {
+        const d = JSON.parse(ev.data);
+        renderFrame({
+          t: d.t % 100, roll: 0, pitch: 0,
+          actor: { x: 0, y: 2.5, z: d.pred_model === 2 ? 0.2 : 1.0, action: d.pred_model === 2 ? "fallen" : (d.pred_model === 1 ? "sit_rest" : "walk"), facing: 0, in_water: d.pred_model === 3 },
+          gt: d.pred_model, pred_model: d.pred_model, pred_cctv: 0, pts: d.pts
+        }, null);
+      };
+      ws.onerror = () => addLog("LIVE", "로컬 IWR6843 브리지 미실행 — 실행 명령 먼저 실행하세요.", true);
     });
 
     window.addEventListener("resize", () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.aspect = el3d.clientWidth / el3d.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(el3d.clientWidth, el3d.clientHeight);
     });
 
-    // =========================================================================
-    // 5. Load Real GPU Metrics & Moving Boat Episodes
-    // =========================================================================
-    async function initData() {
-      const [mRes, eRes] = await Promise.all([
-        fetch("assets/boat_metrics.json"),
-        fetch("assets/boat_episodes.json")
-      ]);
-      METRICS = await mRes.json();
+    async function loadAll() {
+      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json"), fetch("assets/boat_episodes.json")]);
+      const M = await mRes.json();
       EPISODES = await eRes.json();
 
-      // Populate KPIs
-      const mc = METRICS.methods.cctv, mt = METRICS.methods.thresh, mm = METRICS.methods.model;
+      const mc = M.methods.cctv, mm = M.methods.model;
       document.getElementById("kpi-f1").textContent = `${mm.emergency_f1.toFixed(1)}%`;
-      document.getElementById("kpi-f1-delta").textContent = `기존 CCTV 대비 +${(mm.emergency_f1 - mc.emergency_f1).toFixed(1)}%p`;
-      document.getElementById("kpi-delay").textContent = `${mm.detect_delay_s.toFixed(1)}초`;
+      document.getElementById("kpi-f1-d").textContent = `기존 CCTV 대비 +${(mm.emergency_f1 - mc.emergency_f1).toFixed(1)}%p`;
 
-      // Populate Benchmark Table
-      const tbody = document.getElementById("bench-tbody");
-      tbody.innerHTML = `
-        <tr>
-          <td>기존 CCTV 무동작 방식</td>
-          <td class="num">${mc.emergency_f1.toFixed(2)}%</td>
-          <td class="num">${mc.precision.toFixed(2)}%</td>
-          <td class="num">${mc.recall.toFixed(2)}%</td>
-          <td class="num">${mc.false_alarm_rate.toFixed(2)}%</td>
-          <td class="num">${mc.detect_delay_s.toFixed(1)}초</td>
-        </tr>
-        <tr>
-          <td>단순 레이더 임계값</td>
-          <td class="num">${mt.emergency_f1.toFixed(2)}%</td>
-          <td class="num">${mt.precision.toFixed(2)}%</td>
-          <td class="num">${mt.recall.toFixed(2)}%</td>
-          <td class="num">${mt.false_alarm_rate.toFixed(2)}%</td>
-          <td class="num">${mt.detect_delay_s.toFixed(1)}초</td>
-        </tr>
-        <tr class="row-best">
-          <td>제안 모델 (${mm.latency_ms} ms)</td>
-          <td class="num">${mm.emergency_f1.toFixed(2)}%</td>
-          <td class="num">${mm.precision.toFixed(2)}%</td>
-          <td class="num">${mm.recall.toFixed(2)}%</td>
-          <td class="num">${mm.false_alarm_rate.toFixed(2)}%</td>
-          <td class="num">${mm.detect_delay_s.toFixed(1)}초</td>
-        </tr>
+      document.getElementById("bench-body").innerHTML = `
+        <tr><td>기존 지능형 CCTV (무동작 방식)</td><td class="num">${mc.emergency_f1.toFixed(2)}%</td><td class="num">${mc.precision.toFixed(2)}%</td><td class="num">${mc.recall.toFixed(2)}%</td><td class="num">${mc.false_alarm_rate.toFixed(2)}%</td><td class="num">${mc.detect_delay_s.toFixed(1)}초</td></tr>
+        <tr class="best"><td>제안 레이더 시스템 (${mm.latency_ms} ms)</td><td class="num">${mm.emergency_f1.toFixed(2)}%</td><td class="num">${mm.precision.toFixed(2)}%</td><td class="num">${mm.recall.toFixed(2)}%</td><td class="num">${mm.false_alarm_rate.toFixed(2)}%</td><td class="num">${mm.detect_delay_s.toFixed(1)}초</td></tr>
       `;
 
-      // Populate Sea-State Breakdown
-      const sg = document.getElementById("sea-grid");
-      sg.innerHTML = METRICS.per_sea.map(s => `
-        <div class="sea-card">
-          <div class="sea-name">${s.name}</div>
-          <div class="sea-sub num">최대 롤링 ±${s.roll_max}°</div>
-          <div class="bar-row">
-            <div class="bar-head"><span>기존 CCTV</span><span class="num">${s.cctv.emergency_f1.toFixed(1)}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${s.cctv.emergency_f1}%; background:#94a3b8;"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>단순 임계값</span><span class="num">${s.thresh.emergency_f1.toFixed(1)}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${s.thresh.emergency_f1}%; background:#60a5fa;"></div></div>
-          </div>
-          <div class="bar-row" style="margin-bottom:0;">
-            <div class="bar-head"><strong>제안 모델</strong><strong class="num">${s.model.emergency_f1.toFixed(1)}%</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${s.model.emergency_f1}%; background:#0891b2;"></div></div>
-          </div>
+      document.getElementById("sea-row").innerHTML = M.per_sea.map(s => `
+        <div class="sea-item">
+          <div class="sea-t">${s.name}</div>
+          <div class="sea-s num">최대 롤링 ±${s.roll_max}°</div>
+          <div class="b-row"><div class="b-h"><span>기존 CCTV</span><span class="num">${s.cctv.emergency_f1.toFixed(1)}%</span></div><div class="b-tr"><div class="b-fi" style="width:${s.cctv.emergency_f1}%;background:#94a3b8;"></div></div></div>
+          <div class="b-row" style="margin-bottom:0;"><div class="b-h"><strong>제안 레이더</strong><strong class="num">${s.model.emergency_f1.toFixed(1)}%</strong></div><div class="b-tr"><div class="b-fi" style="width:${s.model.emergency_f1}%;background:#0891b2;"></div></div></div>
         </div>
       `).join("");
 
-      if (EPISODES[0]) {
-        document.getElementById("hud-sea").textContent = `${EPISODES[0].sea_name} · 5톤급 연안어선`;
-        resetLog(EPISODES[0].title);
-        renderFrame(EPISODES[0].frames[0]);
-      }
+      if (EPISODES.length) selectEp(0);
     }
-    initData();
+    loadAll();
   </script>
 </body>
 </html>
