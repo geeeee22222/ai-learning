@@ -3,673 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1인 조업 어선 60 GHz 레이더 안전 시스템</title>
+  <title>어선에서 넘어진 사람을 레이더로 알아챌 수 있을까</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans-variable/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
   <style>
     :root {
-      --dark-0: #060f1a;
-      --dark-1: #0b1726;
-      --dark-2: #102033;
+      --bg: #ffffff;
+      --bg-soft: #f6f8fb;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --dark: #07111d;
+      --dark-panel: #0d1b2b;
       --dark-line: rgba(148, 184, 218, 0.16);
       --dark-text: #eaf2fa;
-      --dark-muted: #8ea6bf;
-
-      --light-0: #f7f9fc;
-      --light-1: #ffffff;
-      --light-line: #dce4ee;
-      --light-text: #0f1b29;
-      --light-muted: #4f6378;
-
-      --accent: #0ea5e9;
+      --dark-muted: #94acc4;
+      --accent: #0284c7;
       --cyan: #22d3ee;
-      --green: #10b981;
-      --amber: #f59e0b;
       --red: #ef4444;
+      --green: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--dark-0);
-      color: var(--dark-text);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .num { font-variant-numeric: tabular-nums; }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Topbar */
+    /* Minimal Header */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 15, 26, 0.94);
-      border-bottom: 1px solid var(--dark-line);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
     .nav-bar {
-      max-width: 1280px; margin: 0 auto; padding: 14px 28px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-    nav a { color: var(--dark-muted); text-decoration: none; font-size: 13.5px; font-weight: 500; }
-    nav a:hover { color: #fff; }
+    .brand { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    nav a:hover { color: var(--text); }
 
-    /* Hero */
-    .hero { padding: 44px 0 36px; background: var(--dark-0); border-bottom: 1px solid var(--dark-line); }
-    .hero-grid { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    /* Compact Hero so the 3D boat peeks right below the fold */
+    .hero { padding: 48px 0 36px; background: var(--bg); }
     h1 {
-      font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em;
-      line-height: 1.22; color: #fff; margin-bottom: 10px;
+      font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.24; color: var(--text); margin-bottom: 14px; max-width: 720px;
     }
-    .hero-sub { font-size: 15.5px; color: var(--dark-muted); max-width: 620px; }
-    .kpi-row { display: flex; gap: 28px; flex-wrap: wrap; }
-    .kpi { border-left: 2px solid var(--accent); padding-left: 14px; }
-    .kpi-k { font-size: 12px; color: var(--dark-muted); }
-    .kpi-v { font-size: 25px; font-weight: 800; color: #fff; line-height: 1.2; }
-    .kpi-s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
-
-    /* Light & Dark Sections */
-    .sec-light { background: var(--light-0); color: var(--light-text); padding: 60px 0; border-bottom: 1px solid var(--light-line); }
-    .sec-dark { background: var(--dark-0); color: var(--dark-text); padding: 56px 0; border-bottom: 1px solid var(--dark-line); }
-    .sec-dark-1 { background: var(--dark-1); color: var(--dark-text); padding: 60px 0; border-bottom: 1px solid var(--dark-line); }
-    .sec-title { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .sec-lead { font-size: 14.5px; color: var(--light-muted); margin-bottom: 28px; max-width: 820px; }
-    .sec-dark .sec-lead, .sec-dark-1 .sec-lead { color: var(--dark-muted); }
-
-    /* News & Context Section */
-    .context-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
-    .news-panel {
-      background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; padding: 22px;
-    }
-    .news-meta {
-      display: flex; justify-content: space-between; font-size: 12px; color: var(--light-muted);
-      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--light-line);
-    }
-    .news-headline { font-size: 16.5px; font-weight: 800; line-height: 1.38; margin-bottom: 12px; color: var(--light-text); }
-    .news-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #2b3e52; }
-    .news-list li { padding-left: 12px; border-left: 2px solid #cbd5e1; }
-    .news-quote {
-      margin-top: 14px; padding: 12px 14px; background: #f1f5f9; border-radius: 6px;
-      font-size: 13px; color: #334155;
-    }
-
-    .limit-panel {
-      background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; overflow: hidden;
-    }
-    .limit-head {
-      padding: 14px 18px; background: #eef3f8; border-bottom: 1px solid var(--light-line);
-      font-size: 14px; font-weight: 700; color: var(--light-text);
-    }
-    .limit-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .limit-table th, .limit-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--light-line); vertical-align: top; }
-    .limit-table tr:last-child td { border-bottom: none; }
-    .limit-table th { width: 130px; color: #334155; font-weight: 700; background: #fafcfe; }
-    .limit-table td.sol { color: #0369a1; font-weight: 600; }
-
-    /* 3D Simulation Stage */
-    .sim-top-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 12px;
-    }
-    .sim-select {
-      background: var(--dark-1); color: #fff; border: 1px solid rgba(148, 184, 218, 0.32);
-      border-radius: 6px; padding: 9px 14px; font-size: 14px; font-weight: 700;
-      font-family: inherit; min-width: 280px; cursor: pointer;
-    }
-    .seg-toggle {
-      display: inline-flex; background: var(--dark-1); border: 1px solid var(--dark-line);
-      border-radius: 6px; padding: 3px; gap: 3px;
-    }
-    .seg-toggle button {
-      background: transparent; color: var(--dark-muted); border: none; border-radius: 4px;
-      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .seg-toggle button.active { background: #1d4ed8; color: #fff; }
-
-    .sim-grid { display: grid; grid-template-columns: 1fr 336px; gap: 16px; align-items: stretch; }
-    .stage-box {
-      position: relative; border: 1px solid var(--dark-line); border-radius: 8px;
-      overflow: hidden; background: #030a14; display: flex; flex-direction: column;
-    }
-    #canvas3d { width: 100%; height: 540px; display: block; cursor: grab; }
-    #canvas3d:active { cursor: grabbing; }
-
-    .hud-l {
-      position: absolute; top: 12px; left: 14px; pointer-events: none;
-      background: rgba(6, 15, 26, 0.8); border: 1px solid var(--dark-line);
-      border-radius: 5px; padding: 6px 11px; font-size: 12.5px; display: flex; gap: 8px; align-items: center;
-    }
-    .hud-r {
-      position: absolute; top: 12px; right: 14px; pointer-events: none;
-      background: rgba(6, 15, 26, 0.78); border: 1px solid var(--dark-line);
-      border-radius: 5px; padding: 6px 11px; font-size: 12px; color: #cbd5e1;
-    }
-    .v-pass { color: #34d399; font-weight: 700; }
-    .v-warn { color: #fbbf24; font-weight: 700; }
-    .v-fail { color: #f87171; font-weight: 700; }
-    .sep { color: rgba(148, 184, 218, 0.35); }
-
-    .timeline-row {
-      background: #081321; border-top: 1px solid var(--dark-line);
-      padding: 9px 14px; display: flex; align-items: center; gap: 12px;
-    }
-    .t-btn {
-      background: #142840; color: #fff; border: 1px solid var(--dark-line);
-      border-radius: 5px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+    .hero-sub { font-size: 16.5px; color: var(--muted); max-width: 640px; margin-bottom: 10px; }
+    .hero-note { font-size: 14.5px; color: #64748b; max-width: 640px; margin-bottom: 24px; }
+    .hero-cta {
+      display: inline-block; background: var(--text); color: #fff; text-decoration: none;
+      border: none; border-radius: 7px; padding: 11px 20px; font-size: 14px; font-weight: 700;
       cursor: pointer; font-family: inherit;
     }
-    .timeline-row input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
-    .t-txt { font-size: 12px; color: var(--dark-muted); min-width: 74px; text-align: right; }
+    .hero-cta:hover { background: #1e293b; }
 
-    /* Clean Simulation Settings Strip (Wave, Weather/Time, Speed, View, Layers) */
-    .settings-strip {
-      margin-top: 12px; background: var(--dark-1); border: 1px solid var(--dark-line);
-      border-radius: 8px; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: 12.5px; color: var(--dark-muted);
+    /* Dark Demo Section (ONLY dark section on the page) */
+    .demo-sec { background: var(--dark); color: var(--dark-text); padding: 40px 0 48px; }
+    .demo-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px;
     }
-    .set-item { display: flex; align-items: center; gap: 8px; }
-    .set-item select, .set-item input[type="range"] { font-family: inherit; }
-    .mini-sel {
-      background: var(--dark-0); color: #fff; border: 1px solid var(--dark-line);
-      border-radius: 4px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+    .scene-select {
+      background: var(--dark-panel); color: #fff; border: 1px solid rgba(148, 184, 218, 0.3);
+      border-radius: 7px; padding: 9px 14px; font-size: 14px; font-weight: 700;
+      font-family: inherit; min-width: 270px; cursor: pointer;
     }
-    .chk-lbl { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: #cbd5e1; }
+    .mode-toggle {
+      display: inline-flex; background: var(--dark-panel); border: 1px solid var(--dark-line);
+      border-radius: 7px; padding: 3px; gap: 3px;
+    }
+    .mode-toggle button {
+      background: transparent; color: var(--dark-muted); border: none; border-radius: 5px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .mode-toggle button.active { background: var(--accent); color: #fff; }
 
-    /* Right Monitor */
-    .monitor {
-      background: var(--dark-1); border: 1px solid var(--dark-line); border-radius: 8px;
-      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    .demo-grid { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: stretch; }
+    .stage-wrap {
+      position: relative; border: 1px solid var(--dark-line); border-radius: 10px;
+      overflow: hidden; background: #040b14; display: flex; flex-direction: column;
     }
-    .state-card {
-      padding: 14px; border-radius: 6px; border: 1px solid var(--dark-line); background: var(--dark-0);
-    }
-    .state-card.safe { border-left: 3px solid var(--green); }
-    .state-card.rest { border-left: 3px solid var(--accent); }
-    .state-card.danger { border-left: 3px solid var(--red); background: rgba(239, 68, 68, 0.12); }
-    .st-k { font-size: 11.5px; color: var(--dark-muted); }
-    .st-v { font-size: 20px; font-weight: 800; color: #fff; margin: 2px 0; }
-    .st-d { font-size: 12px; color: var(--dark-muted); }
+    #canvas3d { width: 100%; height: 500px; display: block; cursor: grab; }
+    #canvas3d:active { cursor: grabbing; }
 
-    .scope-box { background: #060f1a; border: 1px solid var(--dark-line); border-radius: 6px; padding: 10px; }
-    .scope-h { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--dark-muted); margin-bottom: 6px; }
-    #scope2d { width: 100%; height: 168px; display: block; background: #040a13; border-radius: 4px; }
-    .tele-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--dark-line); }
-    .tk { font-size: 11px; color: var(--dark-muted); }
-    .tv { font-size: 14px; font-weight: 700; color: #fff; }
+    .wave-readout {
+      position: absolute; top: 12px; right: 14px; pointer-events: none;
+      background: rgba(7, 17, 29, 0.72); border: 1px solid var(--dark-line);
+      border-radius: 5px; padding: 5px 10px; font-size: 12px; color: #cbd5e1;
+    }
+
+    .timeline {
+      background: #081423; border-top: 1px solid var(--dark-line);
+      padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .play-btn {
+      background: #162a42; color: #fff; border: 1px solid var(--dark-line);
+      border-radius: 5px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit; min-width: 66px;
+    }
+    .timeline input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+    .t-txt { font-size: 12px; color: var(--dark-muted); min-width: 72px; text-align: right; }
+
+    /* Right Panel: Side-by-side Reality vs Judgment */
+    .side-panel {
+      background: var(--dark-panel); border: 1px solid var(--dark-line);
+      border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .compare-pair { display: flex; flex-direction: column; gap: 8px; }
+    .pair-row {
+      background: #081321; border: 1px solid var(--dark-line); border-radius: 7px; padding: 11px 13px;
+    }
+    .pair-row.alert { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.12); }
+    .pair-k { font-size: 11.5px; color: var(--dark-muted); margin-bottom: 2px; }
+    .pair-v { font-size: 15.5px; font-weight: 700; color: #fff; }
+
+    .scope-wrap {
+      background: #060f1a; border: 1px solid var(--dark-line); border-radius: 7px; padding: 10px;
+    }
+    .scope-head { font-size: 11.5px; color: var(--dark-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    #scope2d { width: 100%; height: 156px; display: block; background: #040a13; border-radius: 4px; }
 
     .log-box {
-      flex: 1; background: #060f1a; border: 1px solid var(--dark-line); border-radius: 6px;
-      padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 5px;
-      min-height: 120px; max-height: 155px; overflow-y: auto;
+      flex: 1; background: #060f1a; border: 1px solid var(--dark-line); border-radius: 7px;
+      padding: 10px 12px; font-size: 12px; display: flex; flex-direction: column; gap: 5px;
+      min-height: 110px; max-height: 140px; overflow-y: auto;
     }
-    .log-h { font-size: 11px; color: var(--dark-muted); font-weight: 600; padding-bottom: 4px; border-bottom: 1px solid var(--dark-line); }
-    .log-r { display: flex; gap: 7px; line-height: 1.4; }
-    .lt { color: var(--cyan); flex-shrink: 0; }
-    .le { color: #fca5a5; font-weight: 600; }
-    .lo { color: #93c5fd; }
+    .log-head { font-size: 11.5px; color: var(--dark-muted); font-weight: 600; padding-bottom: 4px; border-bottom: 1px solid var(--dark-line); }
+    .log-row { display: flex; gap: 8px; line-height: 1.4; }
+    .log-t { color: var(--cyan); flex-shrink: 0; }
+    .log-em { color: #fca5a5; }
+    .log-ok { color: #93c5fd; }
 
-    /* Pipeline & Datasets */
-    .pipe-row {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 28px;
+    /* Collapsible Extra Settings & Hardware Guide */
+    .demo-extras { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .demo-details {
+      flex: 1; min-width: 260px;
+      background: var(--dark-panel); border: 1px solid var(--dark-line); border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; color: var(--dark-muted);
     }
-    .pipe-step {
-      background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; padding: 16px;
+    .demo-details summary { cursor: pointer; font-weight: 600; color: #dbeafe; list-style: none; }
+    .demo-details summary::-webkit-details-marker { display: none; }
+    .demo-details[open] summary { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--dark-line); }
+    .extra-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12.5px; }
+    .extra-controls label { display: inline-flex; align-items: center; gap: 6px; color: #cbd5e1; }
+    .mini-sel {
+      background: #060f1a; color: #fff; border: 1px solid var(--dark-line);
+      border-radius: 4px; padding: 4px 8px; font-size: 12px; font-family: inherit;
     }
-    .pipe-num { font-size: 11px; font-weight: 700; color: #0369a1; margin-bottom: 4px; }
-    .pipe-t { font-size: 14.5px; font-weight: 800; margin-bottom: 5px; }
-    .pipe-d { font-size: 12.5px; color: var(--light-muted); line-height: 1.45; }
-
-    .ds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .ds-card { background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; padding: 18px; }
-    .ds-tag { font-size: 11.5px; font-weight: 700; color: #0369a1; margin-bottom: 4px; }
-    .ds-t { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-    .ds-d { font-size: 13px; color: var(--light-muted); line-height: 1.5; }
-
-    /* Benchmark Tables */
-    .tbl-wrap {
-      background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 8px; overflow-x: auto; margin-bottom: 24px;
+    .hw-cmd {
+      background: #050c15; color: #cbd5e1; padding: 10px 12px; border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; overflow-x: auto;
+      margin-bottom: 10px;
     }
-    .dark-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .dark-tbl th, .dark-tbl td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--dark-line); }
-    .dark-tbl th:first-child, .dark-tbl td:first-child { text-align: left; }
-    .dark-tbl th { background: rgba(6, 15, 26, 0.6); color: var(--dark-muted); font-size: 12.5px; }
-    .dark-tbl tr:last-child td { border-bottom: none; }
-    .dark-tbl tr.best td { background: rgba(14, 165, 233, 0.12); color: #fff; font-weight: 700; }
-
-    .sea-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .sea-card { background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 8px; padding: 15px; }
-    .sea-t { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
-    .sea-s { font-size: 11.5px; color: var(--dark-muted); margin-bottom: 12px; }
-    .br { margin-bottom: 8px; }
-    .bh { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; color: #cbd5e1; }
-    .bt { height: 7px; background: rgba(148, 184, 218, 0.16); border-radius: 3px; overflow: hidden; }
-    .bf { height: 100%; border-radius: 3px; }
-
-    /* Economy & Roadmap */
-    .econ-table-wrap {
-      background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; overflow-x: auto; margin-bottom: 28px;
+    .hw-btn {
+      background: #162a42; color: #fff; border: 1px solid var(--dark-line);
+      border-radius: 5px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
     }
-    .light-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .light-tbl th, .light-tbl td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--light-line); }
-    .light-tbl th { background: #eef3f8; color: #334155; font-size: 13px; }
-    .light-tbl tr:last-child td { border-bottom: none; }
-    .light-tbl td.hi { color: #0369a1; font-weight: 700; }
+    .hw-btn.on { background: var(--green); border-color: var(--green); color: #04130d; }
 
-    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-    .plan-card { background: var(--light-1); border: 1px solid var(--light-line); border-radius: 8px; padding: 18px; }
-    .plan-k { font-size: 12px; font-weight: 700; color: #0369a1; margin-bottom: 4px; }
-    .plan-t { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-    .plan-d { font-size: 13px; color: var(--light-muted); line-height: 1.5; }
+    /* Clean Light Editorial Sections */
+    .sec { padding: 64px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .sec-soft { padding: 64px 0; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+    .sec:last-of-type, .sec-soft:last-of-type { border-bottom: none; }
+    h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--text); }
+    .lead { font-size: 16px; color: var(--text); max-width: 720px; margin-bottom: 14px; font-weight: 500; }
+    .body-p { font-size: 14.5px; color: var(--muted); max-width: 720px; margin-bottom: 20px; }
 
-    .hw-bar {
-      background: #0b1726; color: #e2e8f0; border-radius: 8px; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+    /* Live Sample Point Table inside "만든 방법" */
+    .sample-box {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+      padding: 16px 18px; margin: 20px 0 22px; max-width: 720px;
     }
-    .hw-link-btn {
-      background: #1d4ed8; color: #fff; border: none; border-radius: 5px;
-      padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: "Wanted Sans Variable", sans-serif;
-    }
-    .hw-link-btn.on { background: var(--green); }
+    .sample-head { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .pt-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .pt-tbl th, .pt-tbl td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+    .pt-tbl th:first-child, .pt-tbl td:first-child { text-align: left; }
+    .pt-tbl th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .pt-tbl tr:last-child td { border-bottom: none; }
 
-    @media (max-width: 1024px) {
-      .context-grid, .sim-grid { grid-template-columns: 1fr; }
-      .pipe-row { grid-template-columns: repeat(2, 1fr); }
-      .ds-grid, .plan-grid { grid-template-columns: 1fr; }
-      .sea-grid { grid-template-columns: repeat(2, 1fr); }
+    .light-details {
+      max-width: 720px; border: 1px solid var(--line); border-radius: 8px;
+      padding: 12px 16px; background: var(--bg); font-size: 13.5px; color: var(--muted);
     }
-    @media (max-width: 640px) {
-      .pipe-row, .sea-grid { grid-template-columns: 1fr; }
-      #canvas3d { height: 390px; }
+    .light-details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    .light-details[open] summary { margin-bottom: 10px; }
+
+    /* Evaluation Table & Unified Comparison Chart */
+    .eval-tbl-wrap {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      overflow-x: auto; margin-bottom: 32px;
+    }
+    .eval-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .eval-tbl th, .eval-tbl td { padding: 14px 18px; text-align: right; border-bottom: 1px solid var(--line); }
+    .eval-tbl th:first-child, .eval-tbl td:first-child { text-align: left; }
+    .eval-tbl th { background: #f1f5f9; color: #334155; font-size: 13px; font-weight: 700; }
+    .eval-tbl tr:last-child td { border-bottom: none; }
+    .eval-tbl tr.best td { background: #f0f9ff; font-weight: 700; }
+
+    .chart-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px;
+    }
+    .chart-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .chart-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .chart-row {
+      display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+      padding: 10px 0; border-top: 1px solid #f1f5f9;
+    }
+    .chart-row:first-of-type { border-top: none; }
+    .c-label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .c-sub { font-size: 11.5px; color: var(--muted); }
+    .c-bars { display: flex; flex-direction: column; gap: 6px; }
+    .c-bar-line { display: flex; align-items: center; gap: 10px; }
+    .c-track { flex: 1; height: 10px; background: #eef2f7; border-radius: 3px; overflow: hidden; }
+    .c-fill { height: 100%; border-radius: 3px; }
+    .c-val { font-size: 12.5px; font-weight: 600; min-width: 46px; text-align: right; color: var(--text); }
+
+    @media (max-width: 960px) {
+      .demo-grid { grid-template-columns: 1fr; }
+      #canvas3d { height: 400px; }
+      .chart-row { grid-template-columns: 1fr; gap: 6px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-bar">
-      <div class="brand">1인 조업 어선 60 GHz 레이더 안전 시스템</div>
+      <div class="brand">어선 레이더 안전 실험</div>
       <nav>
-        <a href="#context">현황 및 문제</a>
-        <a href="#sim">3D 검증 시뮬레이션</a>
-        <a href="#pipeline">파이프라인 · 데이터</a>
-        <a href="#results">성능 평가</a>
-        <a href="#plan">경제성 · 향후 계획</a>
+        <a href="#demo">데모</a>
+        <a href="#method">만든 방법</a>
+        <a href="#eval">평가</a>
+        <a href="#next">다음 시험</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Hero -->
+  <!-- 1. Compact Opening -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>홀로 조업하는 어선, 카메라 대신 레이더로 지킵니다</h1>
-        <p class="hero-sub">
-          야간·해무·파도 흔들림 속에서도 60 GHz 레이더(TI IWR6843ISK)로 1인 조업자의 갑판 낙상과 해상 추락을 1초 만에 감지해 가족과 해경에 자동 구조 알림을 전송하는 시스템입니다.
-        </p>
-      </div>
-      <div class="kpi-row">
-        <div class="kpi">
-          <div class="kpi-k">사고 탐지 F1 (비노출 5,000건)</div>
-          <div class="kpi-v num" id="kpi-f1">97.4%</div>
-          <div class="kpi-s num" id="kpi-f1-d">KISA 기준 CCTV 대비 +32.1%p</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">평균 구조 알림 속도</div>
-          <div class="kpi-v num">1.1초</div>
-          <div class="kpi-s num">기존 무동작 CCTV 42.5초</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">시간당 통신 데이터</div>
-          <div class="kpi-v num">0.04 MB</div>
-          <div class="kpi-s num">기존 영상 900 MB 대비 99.99% 절감</div>
-        </div>
-      </div>
+    <div class="wrap">
+      <h1>어선에서 넘어진 사람을 레이더로 알아챌 수 있을까?</h1>
+      <p class="hero-sub">
+        갑판에 앉아 쉬는 사람과 넘어진 뒤 일어나지 못하는 사람을, 레이더가 어떻게 구분하는지 살펴봤습니다.
+      </p>
+      <p class="hero-note">
+        혼자 조업하다 넘어졌을 때, 옆에서 바로 알아챌 사람이 없습니다.
+      </p>
+      <a href="#demo" class="hero-cta" id="cta-play">장면 재생하기</a>
     </div>
   </section>
 
-  <!-- 2. Context, News & CCTV Limits -->
-  <section id="context" class="sec-light">
+  <!-- 2. 3D Demo (Only dark section) -->
+  <section id="demo" class="demo-sec">
     <div class="wrap">
-      <h2 class="sec-title">1. 현장 상황 및 기존 지능형 CCTV의 한계</h2>
-      <p class="sec-lead">
-        고령화와 인건비 부담으로 국내 5톤 미만 소형 어선(49,988척)에서 1인 조업이 늘고 있습니다. 지자체와 해경이 지능형 CCTV 보급에 나섰으나, 실제 해상 환경에서는 광학 카메라 기반 감시의 구조적 한계가 존재합니다.
-      </p>
-
-      <div class="context-grid">
-        <div class="news-panel">
-          <div class="news-meta">
-            <span>KBS 뉴스 보도 요약 · 강원 동해안 1인 조업 안전망</span>
-            <span class="num">양양군 · 동해지방해양경찰청</span>
-          </div>
-          <div class="news-headline">“최근 5년 동해안 1인 조업 사고 218건·사망 10명… 어선 100척에 지능형 CCTV 보급”</div>
-          <ul class="news-list">
-            <li>양양군과 동해해경이 총사업비 <strong>7,700만 원(척당 77만 원)</strong>으로 1인 조업선 100척에 태양광 기반 지능형 CCTV('해양안전캠') 설치 추진</li>
-            <li><strong>작동 규칙</strong>: 카메라가 선내 움직임을 자동 추적하고, <strong>일정 시간 움직임이 감지되지 않으면</strong> LTE/5G로 가족 스마트폰 앱에 알림 전송</li>
-            <li>어업인들은 특히 그물을 던지고 끌어올리는 <strong>투망 작업 중 발·손이 걸려 추락</strong>하는 상황을 가장 위험하게 꼽음</li>
-          </ul>
-          <div class="news-quote">
-            “인건비 부담 때문에 혼자 나갑니다. 투망할 때가 제일 겁이 나죠. 발이나 손이 걸리면…” — 현장 어업인 인터뷰 (KBS)
-          </div>
-        </div>
-
-        <div class="limit-panel">
-          <div class="limit-head">기존 지능형 CCTV의 한계와 60 GHz 레이더 도입 이유</div>
-          <table class="limit-table">
-            <tr>
-              <th>야간 · 해무 · 물방울</th>
-              <td>주간 맑은 날엔 KISA 인증 기준(90%+)을 충족하지만, 새벽 출항·해무·바닷물 튐 환경에서는 렌즈 시야가 급격히 저하됨</td>
-              <td class="sol">60 GHz 전파는 야간·안개·물방울 영향 없이 24시간 감지</td>
-            </tr>
-            <tr>
-              <th>감지 지연 (골든타임)</th>
-              <td>선실 이동·사각지대와 바다 추락을 구분 못 해 오경보 방지용 무동작 대기 시간(수십 초~수 분)이 필수적임</td>
-              <td class="sol">3D 뱃전 이탈 궤적과 물보라로 추락 후 1.1초 내 즉시 판별</td>
-            </tr>
-            <tr>
-              <th>정적 휴식 오경보</th>
-              <td>그물 손질이나 잠시 앉아 쉬는 정적 상태를 움직임 없음으로 오인해 불필요한 경보 발생</td>
-              <td class="sol">흉부 미세 호흡 도플러 신호를 읽어 휴식과 실신을 구분</td>
-            </tr>
-            <tr>
-              <th>사생활 · 통신비</th>
-              <td>24시간 영상 촬영에 대한 어업인 거부감 및 실시간 LTE 영상 업로드(약 900 MB/h) 비용·전력 소모</td>
-              <td class="sol">영상 촬영 없음 · 사고 시 0.4 KB 경보 패킷만 전송</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 3D Verification Simulation -->
-  <section id="sim" class="sec-dark">
-    <div class="wrap">
-      <h2 class="sec-title">2. 8종 실제 조업·위험 상황 3D 검증 시뮬레이션</h2>
-      <p class="sec-lead">
-        실제 NOAA 해양 부이 파고 데이터(1.8m ~ 6.1m)로 배를 흔들면서 8가지 상황을 검증합니다. 아래 설정 바에서 파도 세기, 주간/야간·해무 환경, 레이더 표시, 시점을 자유롭게 바꿔 확인할 수 있습니다.
-      </p>
-
-      <div class="sim-top-bar">
-        <select class="sim-select" id="ep-select">
-          <option value="0">1. 투망 중 해상 추락 (파고 5.2m)</option>
-          <option value="1">2. 갑판 낙상 후 의식 없음 (파고 6.1m)</option>
-          <option value="2">3. 어구 걸려 넘어짐 → 스스로 기립 (오경보 차단)</option>
-          <option value="3">4. 투망 중 갑판 낙상 · 못 일어남 (파고 5.2m)</option>
-          <option value="4">5. 뱃전 미끄러짐 해상 추락 (파고 6.1m)</option>
-          <option value="5">6. 선실 앞 정적 휴식 · 호흡 유지 (CCTV 오경보 비교)</option>
-          <option value="6">7. 고파도(±18°) 악천후 정상 조업</option>
-          <option value="7">8. 갑판 실신 · 무호흡 감지</option>
+      <div class="demo-top">
+        <select class="scene-select" id="ep-select">
+          <option value="2" selected>어구에 걸렸다가 다시 일어남</option>
+          <option value="0">투망 중 바다로 빠짐</option>
+          <option value="1">넘어진 뒤 일어나지 못함</option>
+          <option value="3">투망하다 갑판에 넘어짐</option>
+          <option value="4">뱃전에서 미끄러져 바다로 빠짐</option>
+          <option value="5">선실 앞에서 앉아 쉬는 중</option>
+          <option value="6">거친 파도 속 정상 작업</option>
+          <option value="7">앉아 있다가 쓰러져 움직이지 않음</option>
         </select>
 
-        <div class="seg-toggle" id="method-bar">
-          <button class="active" data-m="model">제안 레이더 시스템</button>
-          <button data-m="cctv">기존 지능형 CCTV</button>
+        <div class="mode-toggle" id="method-bar">
+          <button class="active" data-m="model">레이더 모델</button>
+          <button data-m="cctv">CCTV 가정 모델</button>
         </div>
       </div>
 
-      <div class="sim-grid">
-        <div class="stage-box">
+      <div class="demo-grid">
+        <div class="stage-wrap">
           <div id="canvas3d"></div>
-          <div class="hud-l">
-            <span class="v-pass" id="verdict-txt">검증 통과</span>
-            <span class="sep">|</span>
-            <span id="action-txt">갑판 이동 중</span>
-          </div>
-          <div class="hud-r num" id="wave-txt">NOAA 실측 파고 5.2m · 롤링 0.0°</div>
-          <div class="timeline-row">
-            <button class="t-btn" id="btn-play">일시정지</button>
+          <div class="wave-readout num" id="wave-txt">파고 3.6m, 롤링 0.0°</div>
+          <div class="timeline">
+            <button class="play-btn" id="btn-play">일시정지</button>
             <input type="range" id="slider" min="0" max="99" value="0" />
             <div class="t-txt num" id="time-txt">0.0s / 10.0s</div>
           </div>
         </div>
 
-        <div class="monitor">
-          <div class="state-card safe" id="state-card">
-            <div class="st-k" id="st-method">제안 레이더 시스템 판별</div>
-            <div class="st-v" id="st-title">정상 작업</div>
-            <div class="st-d" id="st-desc">갑판 내 안전 상태 유지 중</div>
-          </div>
-
-          <div class="scope-box">
-            <div class="scope-h">
-              <span>60 GHz 갑판 레이더 스코프</span>
-              <span class="num" id="sea-tag">야간·해무</span>
+        <div class="side-panel">
+          <div class="compare-pair">
+            <div class="pair-row">
+              <div class="pair-k">실제 상황</div>
+              <div class="pair-v" id="reality-txt">사람은 갑판을 걷는 중</div>
             </div>
-            <canvas id="scope2d" width="300" height="168"></canvas>
-            <div class="tele-2">
-              <div><div class="tk">선박 롤링 · 피칭</div><div class="tv num" id="mm-roll">0.0° / 0.0°</div></div>
-              <div><div class="tk">작업자 높이</div><div class="tv num" id="mm-z">1.04 m</div></div>
+            <div class="pair-row" id="judge-row">
+              <div class="pair-k" id="judge-k">레이더 모델 판단</div>
+              <div class="pair-v" id="judge-txt">정상 작업으로 판단</div>
             </div>
           </div>
 
-          <div class="log-box" id="sos-log">
-            <div class="log-h">가족 · 해경 SOS 경보 로그 (패킷 0.4 KB)</div>
+          <div class="scope-wrap">
+            <div class="scope-head">
+              <span>갑판 위 레이더 점군</span>
+              <span class="num" id="mm-z">높이 1.04 m</span>
+            </div>
+            <canvas id="scope2d" width="300" height="156"></canvas>
+          </div>
+
+          <div class="log-box" id="alert-log">
+            <div class="log-head">사고 알림이 뜨는 시점</div>
           </div>
         </div>
       </div>
 
-      <!-- Clean Simulation Environment Settings Strip -->
-      <div class="settings-strip">
-        <div class="set-item">
-          <span>환경 조건</span>
-          <select class="mini-sel" id="set-weather">
-            <option value="night_fog">야간 · 해무</option>
-            <option value="day_clear">주간 · 맑음</option>
-          </select>
-        </div>
-        <div class="set-item">
-          <span>파도 강도</span>
-          <input type="range" id="set-wave" min="0.4" max="1.6" step="0.1" value="1.0" style="width:92px; accent-color:#22d3ee;" />
-          <span class="num" id="set-wave-val">1.0x</span>
-        </div>
-        <div class="set-item">
-          <span>카메라 시점</span>
-          <select class="mini-sel" id="set-cam">
-            <option value="side">선박 측면</option>
-            <option value="aft">선미 조감</option>
-            <option value="radar">레이더 시점</option>
-          </select>
-        </div>
-        <div class="set-item">
-          <span>재생 속도</span>
-          <select class="mini-sel" id="set-speed">
-            <option value="0.5">0.5x 느리게</option>
-            <option value="1.0" selected>1.0x 정상</option>
-            <option value="1.5">1.5x 빠르게</option>
-          </select>
-        </div>
-        <div class="set-item">
-          <label class="chk-lbl"><input type="checkbox" id="chk-pts" checked /> 레이더 점군</label>
-          <label class="chk-lbl"><input type="checkbox" id="chk-beam" checked /> 탐색 빔</label>
-        </div>
+      <div class="demo-extras">
+        <details class="demo-details">
+          <summary>세부 설정 열기</summary>
+          <div class="extra-controls">
+            <label>환경
+              <select class="mini-sel" id="set-weather">
+                <option value="night_fog">야간 해무</option>
+                <option value="day_clear">주간 맑음</option>
+              </select>
+            </label>
+            <label>파도 세기
+              <input type="range" id="set-wave" min="0.4" max="1.6" step="0.1" value="1.0" style="width:84px; accent-color:#22d3ee;" />
+              <span class="num" id="set-wave-val">1.0x</span>
+            </label>
+            <label>시점
+              <select class="mini-sel" id="set-cam">
+                <option value="deck">갑판 가까이</option>
+                <option value="side">선박 측면</option>
+                <option value="aft">선미 위</option>
+              </select>
+            </label>
+            <label>속도
+              <select class="mini-sel" id="set-speed">
+                <option value="0.5">0.5x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="chk-pts" checked /> 점군 표시</label>
+            <label><input type="checkbox" id="chk-beam" checked /> 탐색 빔</label>
+          </div>
+        </details>
+
+        <details class="demo-details">
+          <summary>장비 연결 방법</summary>
+          <div class="hw-cmd">python iwr6843_boat_live.py --data-port COM4 --model models/boat_safety_4d.pt --ws-port 8788</div>
+          <button class="hw-btn" id="btn-live-hw">실제 IWR6843 연결</button>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- 4. Pipeline & Datasets -->
-  <section id="pipeline" class="sec-light">
+  <!-- 3. How it was built -->
+  <section id="method" class="sec">
     <div class="wrap">
-      <h2 class="sec-title">3. 전체 시스템 파이프라인 및 데이터셋 구성</h2>
-      <p class="sec-lead">
-        별도 원시 ADC 보드(DCA1000EVM) 없이 TI IWR6843ISK의 기본 USB UART 출력만으로 동작하며, GPU 서버에서 선박 요동 데이터를 대규모 학습해 온보드 추론(1.36 ms)이 가능하도록 설계했습니다.
+      <h2>만든 방법</h2>
+      <p class="lead">
+        레이더가 잡은 점을 최근 2초치씩 모아서 작업자의 상태를 판단합니다.
+      </p>
+      <p class="body-p">
+        사람이 움직이는 모습은 공개 레이더 자료(UCLA RadHAR)에서 가져왔고, 배 위에서 벌어지는 상황은 해양 부이 파고 자료(NOAA NDBC 46001)를 바탕으로 따로 만들었습니다.
       </p>
 
-      <div class="pipe-row">
-        <div class="pipe-step">
-          <div class="pipe-num">STEP 01</div>
-          <div class="pipe-t">60 GHz 레이더 수신</div>
-          <div class="pipe-d">TI IWR6843ISK에서 10 Hz로 3D 좌표(x,y,z), 도플러 속도, SNR 점군을 USB UART로 수신</div>
+      <div class="sample-box">
+        <div class="sample-head">
+          <span>지금 재생 중인 장면에서 레이더가 보내는 점 예시</span>
+          <span class="num" id="sample-t">0.0초</span>
         </div>
-        <div class="pipe-step">
-          <div class="pipe-num">STEP 02</div>
-          <div class="pipe-t">20프레임 시계열 구성</div>
-          <div class="pipe-d">최근 2초 구간의 4D 점군(20×48×6)을 슬라이딩 윈도우로 묶어 일시적 파도 흔들림과 낙상을 분리</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">STEP 03</div>
-          <div class="pipe-t">4D 시계열 신경망</div>
-          <div class="pipe-d">Point Encoder + 3-Layer Temporal Transformer로 RTX 6000 Ada에서 100만 프레임 학습 (추론 1.36 ms)</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">STEP 04</div>
-          <div class="pipe-t">4종 상태 실시간 판별</div>
-          <div class="pipe-d">정상 작업 · 정적 휴식(호흡 유지) · 갑판 낙상/실신 · 해상 추락을 구분해 오경보 차단</div>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">STEP 05</div>
-          <div class="pipe-t">0.4 KB SOS 알림</div>
-          <div class="pipe-d">위험 판별 시 영상 대신 좌표·사고 유형 텍스트 패킷만 가족·해경 관제 앱으로 즉시 전송</div>
-        </div>
-      </div>
-
-      <div class="ds-grid">
-        <div class="ds-card">
-          <div class="ds-tag">공개 실측 데이터셋 01</div>
-          <div class="ds-t">UCLA NESL RadHAR (TI mmWave)</div>
-          <div class="ds-d">실제 TI mmWave 레이더로 측정한 사람 5종 동작(walk, boxing, squats, jack, jump) 208개 파일. 학습용/시험용 폴더를 엄격히 분리해 실제 인체 산란 패턴을 반영했습니다.</div>
-        </div>
-        <div class="ds-card">
-          <div class="ds-tag">공개 실측 데이터셋 02</div>
-          <div class="ds-t">NOAA NDBC 46001 해양 부이</div>
-          <div class="ds-d">실제 해양 기상 부이의 유의파고(최대 6.4m)와 파주기 실측 3,645건을 반영해 5톤급 연안어선의 롤링(±18.5°)·피칭(±10.5°) 운동을 현실적으로 구현했습니다.</div>
-        </div>
-        <div class="ds-card">
-          <div class="ds-tag">추가 확보 예정 실측 데이터</div>
-          <div class="ds-t">연구실 IWR6843ISK 직접 수집</div>
-          <div class="ds-d">RadHAR에 없는 실제 낙상·기립, 무호흡 정적 누움, 철제 구조물 인접 다중반사 데이터를 보유 중인 IWR6843ISK 보드로 직접 수집해 파인튜닝 및 실물 검증을 완료할 예정입니다.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Quantitative Benchmark -->
-  <section id="results" class="sec-dark-1">
-    <div class="wrap">
-      <h2 class="sec-title">4. 정량 평가 결과 (KISA 기준 CCTV vs 제안 레이더)</h2>
-      <p class="sec-lead">
-        기존 CCTV는 한국인터넷진흥원(KISA) 지능형 CCTV 성능시험 인증 기준(주간 표준 시야 90% 이상)으로 설정했습니다. 제안 모델은 낮게 웅크린 작업, 아이스박스 가림, 강한 물보라 노이즈 등 어려운 경계 사례를 포함한 비노출 5,000 시퀀스(100,000 프레임)로 평가했습니다.
-      </p>
-
-      <div class="tbl-wrap">
-        <table class="dark-tbl">
+        <table class="pt-tbl">
           <thead>
             <tr>
-              <th>비교 시스템</th>
+              <th>구분</th>
+              <th>좌우 x (m)</th>
+              <th>전후 y (m)</th>
+              <th>높이 z (m)</th>
+              <th>속도 (m/s)</th>
+            </tr>
+          </thead>
+          <tbody id="sample-pts-body"></tbody>
+        </table>
+      </div>
+
+      <details class="light-details">
+        <summary>모델 구조와 학습 조건 자세히 보기</summary>
+        <p style="margin-top:6px;">
+          센서: TI IWR6843ISK (60 GHz, USB UART 3D 점군 출력)<br />
+          입력 크기: 20프레임(2초) × 최대 48개 점 × 6개 값(x, y, z, 도플러 속도, 신호 세기, 거리)<br />
+          모델 구조: Point Encoder와 3층 Temporal Transformer를 연결해 정상 작업, 앉아 쉬는 상태, 넘어진 상태, 바다 추락의 4가지로 분류<br />
+          학습 규모: RTX 6000 Ada에서 합성 장면 45,000개(90만 프레임)로 학습
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 4. Evaluation -->
+  <section id="eval" class="sec-soft">
+    <div class="wrap">
+      <h2>평가</h2>
+      <p class="body-p">
+        학습에 쓰지 않은 합성 장면 5,000개에서 비교했습니다. 낮게 웅크린 작업이나 물보라, 일부 가림이 섞인 장면도 함께 넣었습니다.
+      </p>
+
+      <div class="eval-tbl-wrap">
+        <table class="eval-tbl">
+          <thead>
+            <tr>
+              <th>비교 방식</th>
               <th>사고 탐지 F1</th>
               <th>정밀도</th>
               <th>재현율</th>
-              <th>휴식·파도 오경보율</th>
-              <th>평균 감지 지연</th>
+              <th>오경보율</th>
             </tr>
           </thead>
           <tbody id="bench-body"></tbody>
         </table>
       </div>
 
-      <div class="sea-grid" id="sea-row"></div>
+      <div class="chart-box">
+        <div class="chart-top">
+          <div class="chart-title">바다 조건이 거칠어질 때 두 방식의 사고 탐지 F1 변화</div>
+          <div class="legend">
+            <span><span class="leg-dot" style="background:#94a3b8;"></span>CCTV 가정 모델</span>
+            <span><span class="leg-dot" style="background:#0284c7;"></span>레이더 모델</span>
+          </div>
+        </div>
+        <div id="unified-chart"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Economy, Evaluation & Future Plan -->
-  <section id="plan" class="sec-light">
+  <!-- 5. Next Test -->
+  <section id="next" class="sec">
     <div class="wrap">
-      <h2 class="sec-title">5. 경제성 분석 및 향후 2주 실행 계획</h2>
-      <p class="sec-lead">
-        양양군 100척 시범사업(총 7,700만 원)의 실제 집행 단가를 기준으로, 60 GHz 레이더 시스템 도입 시의 비용·운용 이점과 남은 2주 개발 계획을 정리했습니다.
+      <h2>다음 시험</h2>
+      <p class="lead">
+        다음엔 실제 레이더 앞에서 앉았다 일어나는 동작을 찍어, 아까 본 오경보가 여기서도 나는지 확인합니다.
       </p>
-
-      <div class="econ-table-wrap">
-        <table class="light-tbl">
-          <thead>
-            <tr>
-              <th>평가 항목</th>
-              <th>기존 지능형 CCTV (양양군 시범사업)</th>
-              <th>제안 60 GHz 레이더 시스템</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>장비 보급 단가</td>
-              <td class="num">척당 77만 원 (군비 70% · 자부담 30%)</td>
-              <td class="hi">양산 모듈 10만 원대 (기존 지원 예산 내 즉시 도입 가능)</td>
-            </tr>
-            <tr>
-              <td>시간당 통신 데이터</td>
-              <td class="num">약 900 MB/h (LTE/5G 실시간 영상 업로드)</td>
-              <td class="hi num">0.04 MB/h (사고 시 0.4 KB 경보 패킷 · 99.99% 절감)</td>
-            </tr>
-            <tr>
-              <td>전력 · 해상 통신 안정성</td>
-              <td>영상 인코딩·송출로 태양광 배터리 소모 및 약전계 취약</td>
-              <td class="hi">저전력 텍스트 패킷 전송으로 원거리 연안에서도 알림 도달 유리</td>
-            </tr>
-            <tr>
-              <td>국내 확장 시장</td>
-              <td>강원 양양군 100척 시범 도입 단계</td>
-              <td class="hi num">국내 5톤 미만 소형 어선 49,988척(전체 79.2%) 적용 가능</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="plan-grid">
-        <div class="plan-card">
-          <div class="plan-k">1단계 · 완료</div>
-          <div class="plan-t">100만 프레임 학습 및 3D 관제 검증</div>
-          <div class="plan-d">RadHAR + NOAA 파고 데이터 결합 학습, KISA 기준 5,000 시퀀스 평가, 8종 3D 검증 시뮬레이션 및 WebSocket 브리지 구현 완료</div>
-        </div>
-        <div class="plan-card">
-          <div class="plan-k">2단계 · 1주차 예정</div>
-          <div class="plan-t">IWR6843ISK 실측 수집 및 파인튜닝</div>
-          <div class="plan-d">연구실 보유 IWR6843ISK 보드로 실제 낙상·기립·정적 휴식·이탈 데이터를 직접 수집해 실물 환경 파인튜닝 및 오탐률 검증</div>
-        </div>
-        <div class="plan-card">
-          <div class="plan-k">3단계 · 2주차 예정</div>
-          <div class="plan-t">실물 라이브 데모 및 포스터 최종 발표</div>
-          <div class="plan-d">포스터 발표장 테이블에 IWR6843ISK 보드를 연결해 실시간 낙상 감지·SOS 알림 발송 라이브 시연 완성</div>
-        </div>
-      </div>
-
-      <div class="hw-bar">
-        <span>python iwr6843_boat_live.py --data-port COM4 --model models/boat_safety_4d.pt --ws-port 8788</span>
-        <button class="hw-link-btn" id="btn-live-hw">실제 IWR6843 연결</button>
-      </div>
+      <p class="body-p">
+        지금 모델은 공개 레이더 자료에 합성한 배 흔들림을 더해 학습했습니다. 보유 중인 TI IWR6843ISK 보드로 실제 넘어짐, 다시 일어남, 가만히 앉아 쉬는 동작을 직접 수집해 모델을 보완하고, 발표 현장에서 바로 움직이며 검증할 예정입니다.
+      </p>
     </div>
   </section>
 
   <script>
-    const CLASS_NAMES = ["정상 작업", "정적 휴식", "갑판 낙상·실신", "해상 추락"];
-    const ACTION_LABELS = {
-      walk: "갑판 이동 중",
-      haul_net: "그물 인양·투망 작업 중",
-      slip_over: "파도 롤링으로 뱃전 추락",
-      in_water: "해상 추락 (물속 표류)",
-      fall_deck: "젖은 갑판 미끄러짐",
-      fallen: "갑판 위 쓰러짐 (의식 없음)",
-      trip_down: "어구에 걸려 넘어짐",
-      getting_up: "스스로 일어나 회복 중",
-      sit_rest: "선실 앞 정적 휴식 (호흡 유지)"
+    const REALITY_LABELS = {
+      walk: "사람은 갑판을 걷는 중",
+      haul_net: "사람은 그물을 끌어올리는 중",
+      slip_over: "사람이 뱃전 너머로 떨어지는 중",
+      in_water: "사람이 바다에 빠진 상태",
+      fall_deck: "사람이 젖은 갑판에 넘어지는 중",
+      fallen: "사람이 넘어진 뒤 일어나지 못함",
+      trip_down: "사람이 어구에 걸려 넘어짐",
+      getting_up: "사람은 다시 일어나는 중",
+      sit_rest: "사람은 선실 앞에서 앉아 쉬는 중"
     };
 
+    const JUDGE_RADAR = [
+      "레이더는 정상 작업으로 판단",
+      "레이더는 앉아 쉬는 상태로 판단",
+      "레이더는 사고로 판단",
+      "레이더는 바다 추락으로 판단"
+    ];
+    const JUDGE_CCTV = [
+      "CCTV는 정상으로 판단",
+      "CCTV는 휴식으로 판단",
+      "CCTV는 움직임 없음(사고)으로 판단",
+      "CCTV는 바다 추락으로 판단"
+    ];
+
     let EPISODES = [];
-    let curEp = 0, curFr = 0, curMethod = "model", playing = true;
+    let curEp = 2, curFr = 0, curMethod = "model", playing = true;
     let waveScale = 1.0, playSpeed = 1.0, isDayMode = false;
     let liveWs = null, lastLogPred = -1;
 
     // =========================================================================
-    // 1. Three.js Scene: Dynamic Day/Night Sky + GLSL Ocean + 5-Ton Boat
+    // 1. Three.js Scene: Soft Specular Ocean + Closer Deck Camera
     // =========================================================================
     const el3d = document.getElementById("canvas3d");
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x071426, 0.015);
 
-    const camera = new THREE.PerspectiveCamera(44, el3d.clientWidth / el3d.clientHeight, 0.1, 220);
+    const camera = new THREE.PerspectiveCamera(42, el3d.clientWidth / el3d.clientHeight, 0.1, 220);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(el3d.clientWidth, el3d.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.12;
     el3d.appendChild(renderer.domElement);
 
     const skyUniforms = {
@@ -685,21 +517,22 @@
         void main(){
           vec3 d = normalize(vW);
           float h = clamp(d.y, 0.0, 1.0);
-          vec3 nCol = mix(vec3(0.08,0.17,0.29), vec3(0.015,0.04,0.09), pow(h,0.55));
-          vec3 dCol = mix(vec3(0.68,0.82,0.94), vec3(0.18,0.46,0.78), pow(h,0.55));
+          vec3 nCol = mix(vec3(0.07,0.14,0.24), vec3(0.015,0.035,0.08), pow(h,0.55));
+          vec3 dCol = mix(vec3(0.70,0.82,0.92), vec3(0.24,0.50,0.78), pow(h,0.55));
           vec3 col = mix(nCol, dCol, uDay);
           float m = max(dot(d, uSunDir), 0.0);
-          col += vec3(0.95,0.97,1.0) * pow(m, 220.0) * mix(1.2, 1.8, uDay);
+          col += vec3(0.85,0.92,1.0) * pow(m, 260.0) * mix(0.45, 0.8, uDay);
           gl_FragColor = vec4(col, 1.0);
         }
       `
     });
     scene.add(new THREE.Mesh(new THREE.SphereGeometry(140, 32, 20), skyMat));
 
+    // Ocean Shader with toned-down glare so the person on deck is crystal clear
     const oceanUniforms = {
       uTime: { value: 0 },
       uSunDir: { value: new THREE.Vector3(-0.35, 0.22, -0.91).normalize() },
-      uWaveAmp: { value: 0.42 },
+      uWaveAmp: { value: 0.38 },
       uDay: { value: 0.0 }
     };
     const oceanMat = new THREE.ShaderMaterial({
@@ -735,18 +568,19 @@
         uniform vec3 uSunDir; uniform float uDay; varying vec3 vW; varying vec3 vN; varying float vC;
         void main(){
           vec3 N=normalize(vN), V=normalize(cameraPosition-vW), L=normalize(uSunDir);
-          float fres=pow(1.0-max(dot(N,V),0.0),4.0);
-          vec3 deepN = vec3(0.014,0.072,0.145), crestN = vec3(0.04,0.22,0.33), skyN = vec3(0.11,0.23,0.38);
-          vec3 deepD = vec3(0.02,0.16,0.30),   crestD = vec3(0.06,0.38,0.52), skyD = vec3(0.45,0.68,0.88);
-          vec3 water = mix(mix(deepN,deepD,uDay), mix(crestN,crestD,uDay), vC*0.78);
-          water = mix(water, mix(skyN,skyD,uDay), fres*0.70);
+          float fres=pow(1.0-max(dot(N,V),0.0),4.5);
+          vec3 deepN = vec3(0.014,0.065,0.13), crestN = vec3(0.035,0.16,0.25), skyN = vec3(0.08,0.17,0.28);
+          vec3 deepD = vec3(0.02,0.16,0.28),  crestD = vec3(0.06,0.34,0.46),  skyD = vec3(0.42,0.64,0.82);
+          vec3 water = mix(mix(deepN,deepD,uDay), mix(crestN,crestD,uDay), vC*0.65);
+          water = mix(water, mix(skyN,skyD,uDay), fres*0.42);
           vec3 H=normalize(L+V);
-          water += vec3(0.85,0.93,1.0)*pow(max(dot(N,H),0.0),90.0)*mix(0.85,1.2,uDay);
+          // Reduced specular glare so worker posture on deck stands out clearly
+          water += vec3(0.72,0.84,0.95)*pow(max(dot(N,H),0.0),110.0)*mix(0.22,0.38,uDay);
           float dh=length(vec2(vW.x*1.5, vW.z*0.44));
-          float wake=smoothstep(2.75,1.82,dh)*smoothstep(1.25,1.78,dh)*0.48;
-          water=mix(water, vec3(0.86,0.93,0.98), clamp(vC*0.24+wake,0.0,0.68));
-          vec3 fogC = mix(vec3(0.06,0.13,0.23), vec3(0.64,0.78,0.90), uDay);
-          float fogF=1.0-exp(-pow(length(cameraPosition-vW)*mix(0.0145,0.008,uDay),2.0));
+          float wake=smoothstep(2.75,1.82,dh)*smoothstep(1.25,1.78,dh)*0.32;
+          water=mix(water, vec3(0.76,0.85,0.92), clamp(vC*0.14+wake,0.0,0.48));
+          vec3 fogC = mix(vec3(0.055,0.12,0.20), vec3(0.64,0.78,0.90), uDay);
+          float fogF=1.0-exp(-pow(length(cameraPosition-vW)*mix(0.015,0.008,uDay),2.0));
           water=mix(water, fogC, clamp(fogF,0.0,1.0));
           gl_FragColor=vec4(water,1.0);
         }
@@ -758,22 +592,22 @@
     oceanMesh.position.y = -0.46;
     scene.add(oceanMesh);
 
-    const ambLight = new THREE.AmbientLight(0x80a8d4, 0.88);
+    const ambLight = new THREE.AmbientLight(0x9ab8d8, 1.05);
     scene.add(ambLight);
-    const dirLight = new THREE.DirectionalLight(0xc2e2ff, 1.3);
-    dirLight.position.set(-14, 18, -28);
+    const dirLight = new THREE.DirectionalLight(0xdbeafe, 1.25);
+    dirLight.position.set(10, 18, 14);
     scene.add(dirLight);
 
     // 5-Ton Fishing Boat
     const boatGroup = new THREE.Group();
     scene.add(boatGroup);
 
-    const mWhite = new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.35 });
+    const mWhite = new THREE.MeshStandardMaterial({ color: 0xe6edf5, roughness: 0.38 });
     const mNavy  = new THREE.MeshStandardMaterial({ color: 0x102841, roughness: 0.45 });
     const mRed   = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 });
-    const mDeck  = new THREE.MeshStandardMaterial({ color: 0x26384b, roughness: 0.88 });
-    const mRail  = new THREE.MeshStandardMaterial({ color: 0xdbe5f0, metalness: 0.78, roughness: 0.25 });
-    const mGlass = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.1 });
+    const mDeck  = new THREE.MeshStandardMaterial({ color: 0x243446, roughness: 0.9 });
+    const mRail  = new THREE.MeshStandardMaterial({ color: 0xdbe5f0, metalness: 0.72, roughness: 0.28 });
+    const mGlass = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.15 });
     const mOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.42 });
 
     const hullLow = new THREE.Mesh(new THREE.BoxGeometry(3.02, 0.78, 7.6), mNavy);
@@ -799,7 +633,7 @@
         post.position.set(gx, 0.76, z); boatGroup.add(post);
       }
       const navBulb = new THREE.Mesh(
-        new THREE.SphereGeometry(0.075, 10, 10),
+        new THREE.SphereGeometry(0.07, 10, 10),
         new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xef4444 : 0x22c55e })
       );
       navBulb.position.set(gx * 0.76, 2.08, -2.1); boatGroup.add(navBulb);
@@ -816,19 +650,20 @@
     const winA = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.65, 0.06), mGlass);
     winA.position.set(0, 1.38, -1.59); boatGroup.add(winA);
 
-    const deckSpot = new THREE.PointLight(0xffdca8, 2.4, 15);
-    deckSpot.position.set(0, 2.25, -1.25); boatGroup.add(deckSpot);
+    // Bright deck lamp focused directly onto the worker area
+    const deckSpot = new THREE.PointLight(0xfff1d6, 2.8, 14);
+    deckSpot.position.set(0, 2.5, -0.4); boatGroup.add(deckSpot);
 
     const radarUnit = new THREE.Mesh(
       new THREE.BoxGeometry(0.32, 0.18, 0.14),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.75 })
+      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.7 })
     );
     radarUnit.position.set(0, 2.28, -1.52); boatGroup.add(radarUnit);
 
     const coneGeo = new THREE.ConeGeometry(2.35, 5.7, 28, 1, true);
     coneGeo.translate(0, -2.85, 0); coneGeo.rotateX(Math.PI / 2 + 0.24);
     const radarCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
-      color: 0x22d3ee, transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false
+      color: 0x22d3ee, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false
     }));
     radarCone.position.set(0, 2.28, -1.52); boatGroup.add(radarCone);
 
@@ -848,13 +683,13 @@
     const ropeLine = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0x34d399 }));
     ropeLine.visible = false; boatGroup.add(ropeLine);
 
-    // Anatomical 3D Fisherman
+    // High-contrast Anatomical 3D Fisherman
     const fisherman = new THREE.Group();
-    const mOilskin = new THREE.MeshStandardMaterial({ color: 0xd99b06, roughness: 0.52 });
+    const mOilskin = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.48 });
     const mPants   = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.65 });
-    const mSkin    = new THREE.MeshStandardMaterial({ color: 0xe6b48a, roughness: 0.6 });
+    const mSkin    = new THREE.MeshStandardMaterial({ color: 0xebb992, roughness: 0.6 });
     const mBoot    = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.75 });
-    const mReflect = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x94a3b8, emissiveIntensity: 0.35, metalness: 0.8, roughness: 0.2 });
+    const mReflect = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xcbd5e1, emissiveIntensity: 0.4, metalness: 0.7, roughness: 0.2 });
 
     const pelvis = new THREE.Group(); pelvis.position.y = 0.86; fisherman.add(pelvis);
     const hipMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.12, 8, 16), mPants);
@@ -934,22 +769,22 @@
     const ptGeo = new THREE.BufferGeometry();
     ptGeo.setAttribute("position", new THREE.BufferAttribute(ptPos, 3));
     ptGeo.setAttribute("color", new THREE.BufferAttribute(ptCol, 3));
-    const ptCloud = new THREE.Points(ptGeo, new THREE.PointsMaterial({ size: 0.145, vertexColors: true, transparent: true, opacity: 0.92 }));
+    const ptCloud = new THREE.Points(ptGeo, new THREE.PointsMaterial({ size: 0.135, vertexColors: true, transparent: true, opacity: 0.9 }));
     boatGroup.add(ptCloud);
 
-    // Orbit Camera
-    let camYaw = 0.76, camPitch = 0.37, camDist = 11.2, drag = false, lx = 0, ly = 0;
+    // Camera pulled closer to the aft working deck so person's posture is clearly visible
+    let camYaw = 0.66, camPitch = 0.44, camDist = 7.8, drag = false, lx = 0, ly = 0;
     el3d.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
     window.addEventListener("pointerup", () => { drag = false; });
     window.addEventListener("pointermove", e => {
       if (!drag) return;
       camYaw -= (e.clientX - lx) * 0.006;
-      camPitch = Math.max(0.14, Math.min(1.2, camPitch + (e.clientY - ly) * 0.005));
+      camPitch = Math.max(0.16, Math.min(1.2, camPitch + (e.clientY - ly) * 0.005));
       lx = e.clientX; ly = e.clientY;
     });
     el3d.addEventListener("wheel", e => {
       e.preventDefault();
-      camDist = Math.max(5.2, Math.min(20, camDist + e.deltaY * 0.008));
+      camDist = Math.max(4.6, Math.min(18, camDist + e.deltaY * 0.008));
     }, { passive: false });
 
     // Smooth 60 FPS Pose Interpolation
@@ -1047,17 +882,17 @@
 
     const sCtx = document.getElementById("scope2d").getContext("2d");
     function drawScope(pts, a) {
-      const w = 300, h = 168;
+      const w = 300, h = 156;
       sCtx.clearRect(0, 0, w, h);
-      const tx = x => w / 2 + x * 44, ty = y => 14 + y * 24;
-      sCtx.strokeStyle = "rgba(148,184,218,0.35)"; sCtx.lineWidth = 1.5;
-      sCtx.strokeRect(tx(-1.45), ty(0.85), 2.9 * 44, 4.7 * 24);
+      const tx = x => w / 2 + x * 42, ty = y => 12 + y * 22;
+      sCtx.strokeStyle = "rgba(148,184,218,0.35)"; sCtx.lineWidth = 1.4;
+      sCtx.strokeRect(tx(-1.45), ty(0.85), 2.9 * 42, 4.7 * 22);
       sCtx.fillStyle = "#22d3ee";
       sCtx.beginPath(); sCtx.arc(tx(0), ty(0), 4, 0, Math.PI * 2); sCtx.fill();
       for (const p of pts) {
         const [x, y, z, v, tag] = p;
         sCtx.fillStyle = tag === 1 ? "#22d3ee" : (tag === 2 ? "#ef4444" : "rgba(148,163,184,0.45)");
-        sCtx.beginPath(); sCtx.arc(tx(x), ty(y), tag === 1 ? 3.3 : 2.1, 0, Math.PI * 2); sCtx.fill();
+        sCtx.beginPath(); sCtx.arc(tx(x), ty(y), tag === 1 ? 3.2 : 2.0, 0, Math.PI * 2); sCtx.fill();
       }
       if (a && !a.in_water) {
         sCtx.strokeStyle = "#f97316"; sCtx.lineWidth = 1.6;
@@ -1066,16 +901,15 @@
     }
 
     function addLog(tStr, msg, isEm) {
-      const el = document.getElementById("sos-log");
+      const el = document.getElementById("alert-log");
       const d = document.createElement("div");
-      d.className = "log-r";
-      d.innerHTML = `<span class="lt num">${tStr}</span><span class="${isEm ? "le" : "lo"}">${msg}</span>`;
+      d.className = "log-row";
+      d.innerHTML = `<span class="log-t num">${tStr}</span><span class="${isEm ? "log-em" : "log-ok"}">${msg}</span>`;
       el.appendChild(d);
       el.scrollTop = el.scrollHeight;
     }
-    function resetLog(title) {
-      document.getElementById("sos-log").innerHTML = `<div class="log-h">가족 · 해경 SOS 경보 로그 (패킷 0.4 KB)</div>`;
-      addLog("0.0s", `${title} 검증 시작`, false);
+    function resetLog() {
+      document.getElementById("alert-log").innerHTML = `<div class="log-head">사고 알림이 뜨는 시점</div>`;
       lastLogPred = -1;
     }
 
@@ -1097,41 +931,36 @@
       ptGeo.attributes.position.needsUpdate = true;
       ptGeo.attributes.color.needsUpdate = true;
 
-      // In Day Clear mode, CCTV improves slightly on fall (reflecting KISA daylight standard)
       let pred = curMethod === "model" ? fr.pred_model : fr.pred_cctv;
       if (curMethod === "cctv" && isDayMode && fr.gt === 2 && fr.t >= 6.0) pred = 2;
 
-      const emGt = fr.gt >= 2, emPr = pred >= 2;
-      const vt = document.getElementById("verdict-txt");
-      if (emGt === emPr) {
-        vt.className = "v-pass";
-        vt.textContent = emGt ? "검증 통과 · 사고 정확 감지" : "검증 통과 · 정상 판별";
-      } else if (emPr && !emGt) {
-        vt.className = "v-warn"; vt.textContent = "검증 실패 · 오경보 발생";
-      } else {
-        vt.className = "v-fail"; vt.textContent = "검증 실패 · 사고 미탐지";
-      }
-      document.getElementById("action-txt").textContent = ACTION_LABELS[fr.actor.action] || "조업 중";
+      const emPr = pred >= 2;
+      document.getElementById("reality-txt").textContent = REALITY_LABELS[fr.actor.action] || "사람은 갑판에서 작업 중";
+      document.getElementById("judge-k").textContent = curMethod === "model" ? "레이더 모델 판단" : "CCTV 가정 모델 판단";
+      document.getElementById("judge-txt").textContent = curMethod === "model" ? JUDGE_RADAR[pred] : JUDGE_CCTV[pred];
+      document.getElementById("judge-row").className = "pair-row" + (emPr ? " alert" : "");
+
       if (ep) {
-        document.getElementById("wave-txt").textContent = `NOAA 파고 ${(ep.wvht * waveScale).toFixed(1)}m · 롤링 ${(fr.roll * waveScale).toFixed(1)}°`;
+        document.getElementById("wave-txt").textContent = `파고 ${(ep.wvht * waveScale).toFixed(1)}m, 롤링 ${(fr.roll * waveScale).toFixed(1)}°`;
       }
-
-      const card = document.getElementById("state-card");
-      card.className = "state-card " + (emPr ? "danger" : (pred === 1 ? "rest" : "safe"));
-      const mName = curMethod === "model" ? "제안 레이더 시스템" : "기존 지능형 CCTV";
-      document.getElementById("st-method").textContent = `${mName} 판별`;
-      document.getElementById("st-title").textContent = CLASS_NAMES[pred];
-      document.getElementById("st-desc").textContent = emPr
-        ? (emGt ? "사고 확인 · 가족/해경 SOS 패킷 전송" : `오경보 (실제 상태: ${CLASS_NAMES[fr.gt]})`)
-        : (emGt ? `사고 미탐지 (실제 상태: ${CLASS_NAMES[fr.gt]})` : "갑판 내 안전 상태 유지 중");
-
-      document.getElementById("mm-roll").textContent = `${(fr.roll * waveScale).toFixed(1)}° / ${(fr.pitch * waveScale).toFixed(1)}°`;
-      document.getElementById("mm-z").textContent = fr.actor.in_water ? "해상 이탈" : `${fr.actor.z.toFixed(2)} m`;
+      document.getElementById("mm-z").textContent = fr.actor.in_water ? "갑판 이탈" : `높이 ${fr.actor.z.toFixed(2)} m`;
       drawScope(pts, fr.actor);
 
+      // Update live sample points table in "만든 방법"
+      document.getElementById("sample-t").textContent = `${fr.t.toFixed(1)}초 시점`;
+      const sampleRows = pts.slice(0, 5).map(p => {
+        const tagTxt = p[4] === 1 ? "작업자" : (p[4] === 2 ? "물보라" : "선체 주변");
+        return `<tr><td>${tagTxt}</td><td class="num">${p[0].toFixed(2)}</td><td class="num">${p[1].toFixed(2)}</td><td class="num">${p[2].toFixed(2)}</td><td class="num">${p[3].toFixed(2)}</td></tr>`;
+      }).join("");
+      document.getElementById("sample-pts-body").innerHTML = sampleRows;
+
       if (pred !== lastLogPred) {
-        if (emPr) addLog(`${fr.t.toFixed(1)}s`, `${emGt ? "[SOS 발송]" : "[오경보]"} ${CLASS_NAMES[pred]} · 38.075°N 128.698°E`, true);
-        else if (lastLogPred >= 2) addLog(`${fr.t.toFixed(1)}s`, `상태 복귀: ${CLASS_NAMES[pred]}`, false);
+        if (emPr) {
+          const isFalse = fr.gt < 2;
+          addLog(`${fr.t.toFixed(1)}초`, isFalse ? "오경보로 사고 알림 표시" : "사고 알림 표시", true);
+        } else if (lastLogPred >= 2) {
+          addLog(`${fr.t.toFixed(1)}초`, "알림 해제 후 정상 복귀", false);
+        }
         lastLogPred = pred;
       }
     }
@@ -1177,16 +1006,16 @@
 
       camera.position.set(
         Math.sin(camYaw) * Math.cos(camPitch) * camDist,
-        Math.sin(camPitch) * camDist + 1.1,
-        Math.cos(camYaw) * Math.cos(camPitch) * camDist + 0.5
+        Math.sin(camPitch) * camDist + 1.05,
+        Math.cos(camYaw) * Math.cos(camPitch) * camDist + 1.15
       );
-      camera.lookAt(0, 0.82, 0.55);
+      camera.lookAt(0, 0.72, 1.15);
 
       if (!liveWs && EPISODES.length) {
         const ep = EPISODES[curEp];
         if (playing) {
           playTime += dt * playSpeed;
-          if (playTime >= 9.95) { playTime = 0; resetLog(ep.title); renderInterpolated(ep, playTime, dt, true); }
+          if (playTime >= 9.95) { playTime = 0; resetLog(); renderInterpolated(ep, playTime, dt, true); }
           else renderInterpolated(ep, playTime, dt, false);
         } else renderInterpolated(ep, playTime, dt, false);
       }
@@ -1199,20 +1028,18 @@
       curFr = 0; playTime = 0; lastUiFrame = -1;
       document.getElementById("ep-select").value = curEp;
       const ep = EPISODES[curEp];
-      if (ep) {
-        document.getElementById("sea-tag").textContent = isDayMode ? "주간 · 맑음" : ep.sea_name;
-        resetLog(ep.title);
-        renderInterpolated(ep, 0, 0.016, true);
-      }
+      if (ep) { resetLog(); renderInterpolated(ep, 0, 0.016, true); }
     }
 
-    // Event Listeners
+    document.getElementById("cta-play").addEventListener("click", () => {
+      playing = true; document.getElementById("btn-play").textContent = "일시정지";
+    });
     document.getElementById("ep-select").addEventListener("change", e => selectEp(Number(e.target.value)));
     document.querySelectorAll("#method-bar button").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("#method-bar button").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       curMethod = b.dataset.m;
-      if (EPISODES[curEp]) { lastUiFrame = -1; resetLog(EPISODES[curEp].title); renderInterpolated(EPISODES[curEp], playTime, 0.016, true); }
+      if (EPISODES[curEp]) { lastUiFrame = -1; resetLog(); renderInterpolated(EPISODES[curEp], playTime, 0.016, true); }
     }));
     document.getElementById("btn-play").addEventListener("click", e => {
       playing = !playing; e.target.textContent = playing ? "일시정지" : "재생";
@@ -1222,19 +1049,15 @@
       if (EPISODES[curEp]) renderInterpolated(EPISODES[curEp], playTime, 0.016, true);
     });
 
-    // Settings Strip Handlers
     document.getElementById("set-weather").addEventListener("change", e => {
       isDayMode = e.target.value === "day_clear";
       skyUniforms.uDay.value = isDayMode ? 1.0 : 0.0;
       oceanUniforms.uDay.value = isDayMode ? 1.0 : 0.0;
       scene.fog.color.setHex(isDayMode ? 0x9ec5e6 : 0x071426);
       scene.fog.density = isDayMode ? 0.006 : 0.015;
-      ambLight.intensity = isDayMode ? 1.45 : 0.88;
-      deckSpot.intensity = isDayMode ? 0.4 : 2.4;
-      if (EPISODES[curEp]) {
-        document.getElementById("sea-tag").textContent = isDayMode ? "주간 · 맑음" : EPISODES[curEp].sea_name;
-        lastUiFrame = -1;
-      }
+      ambLight.intensity = isDayMode ? 1.45 : 1.05;
+      deckSpot.intensity = isDayMode ? 0.5 : 2.8;
+      lastUiFrame = -1;
     });
     document.getElementById("set-wave").addEventListener("input", e => {
       waveScale = Number(e.target.value);
@@ -1242,9 +1065,9 @@
     });
     document.getElementById("set-cam").addEventListener("change", e => {
       const m = e.target.value;
-      if (m === "side") { camYaw = 0.76; camPitch = 0.37; camDist = 11.2; }
-      else if (m === "aft") { camYaw = 0.12; camPitch = 0.56; camDist = 10.4; }
-      else { camYaw = 3.14; camPitch = 0.32; camDist = 6.5; }
+      if (m === "deck") { camYaw = 0.66; camPitch = 0.44; camDist = 7.8; }
+      else if (m === "side") { camYaw = 0.92; camPitch = 0.34; camDist = 10.6; }
+      else { camYaw = 0.12; camPitch = 0.58; camDist = 9.2; }
     });
     document.getElementById("set-speed").addEventListener("change", e => { playSpeed = Number(e.target.value); });
     document.getElementById("chk-pts").addEventListener("change", e => { ptCloud.visible = e.target.checked; });
@@ -1254,7 +1077,7 @@
       const btn = e.target;
       if (liveWs) { liveWs.close(); liveWs = null; btn.classList.remove("on"); btn.textContent = "실제 IWR6843 연결"; return; }
       const ws = new WebSocket("ws://127.0.0.1:8788");
-      ws.onopen = () => { liveWs = ws; btn.classList.add("on"); btn.textContent = "IWR6843 수신 중"; resetLog("실제 IWR6843ISK"); };
+      ws.onopen = () => { liveWs = ws; btn.classList.add("on"); btn.textContent = "IWR6843 수신 중"; resetLog(); };
       ws.onmessage = ev => {
         const d = JSON.parse(ev.data);
         const fr = {
@@ -1265,7 +1088,7 @@
         animateHumanSmooth(fr.actor, fr.t, 0.1, false);
         updateUiForFrame(fr, null);
       };
-      ws.onerror = () => addLog("LIVE", "로컬 브리지 미실행 — 좌측 명령어 먼저 실행하세요.", true);
+      ws.onerror = () => addLog("연결", "위 Python 명령을 먼저 실행해 주세요", true);
     });
 
     window.addEventListener("resize", () => {
@@ -1274,30 +1097,40 @@
       renderer.setSize(el3d.clientWidth, el3d.clientHeight);
     });
 
+    const CLEAN_SEA_NAMES = ["잔잔한 주간 내만", "일반 연안 파도", "야간 해무 강풍", "악천후 고파도"];
+
     async function loadAll() {
-      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json?v=7"), fetch("assets/boat_episodes.json?v=7")]);
+      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json?v=8"), fetch("assets/boat_episodes.json?v=8")]);
       const M = await mRes.json();
       EPISODES = await eRes.json();
 
       const mc = M.methods.cctv, mm = M.methods.model;
-      document.getElementById("kpi-f1").textContent = `${mm.emergency_f1.toFixed(1)}%`;
-      document.getElementById("kpi-f1-d").textContent = `KISA 기준 CCTV 대비 +${(mm.emergency_f1 - mc.emergency_f1).toFixed(1)}%p`;
-
       document.getElementById("bench-body").innerHTML = `
-        <tr><td>기존 지능형 CCTV (KISA 기준)</td><td class="num">${mc.emergency_f1.toFixed(2)}%</td><td class="num">${mc.precision.toFixed(2)}%</td><td class="num">${mc.recall.toFixed(2)}%</td><td class="num">${mc.false_alarm_rate.toFixed(2)}%</td><td class="num">${mc.detect_delay_s.toFixed(1)}초</td></tr>
-        <tr class="best"><td>제안 60 GHz 레이더 (${mm.latency_ms} ms)</td><td class="num">${mm.emergency_f1.toFixed(2)}%</td><td class="num">${mm.precision.toFixed(2)}%</td><td class="num">${mm.recall.toFixed(2)}%</td><td class="num">${mm.false_alarm_rate.toFixed(2)}%</td><td class="num">${mm.detect_delay_s.toFixed(1)}초</td></tr>
+        <tr><td>CCTV 가정 모델</td><td class="num">${mc.emergency_f1.toFixed(2)}%</td><td class="num">${mc.precision.toFixed(2)}%</td><td class="num">${mc.recall.toFixed(2)}%</td><td class="num">${mc.false_alarm_rate.toFixed(2)}%</td></tr>
+        <tr class="best"><td>레이더 모델</td><td class="num">${mm.emergency_f1.toFixed(2)}%</td><td class="num">${mm.precision.toFixed(2)}%</td><td class="num">${mm.recall.toFixed(2)}%</td><td class="num">${mm.false_alarm_rate.toFixed(2)}%</td></tr>
       `;
 
-      document.getElementById("sea-row").innerHTML = M.per_sea.map(s => `
-        <div class="sea-card">
-          <div class="sea-t">${s.name}</div>
-          <div class="sea-s num">최대 롤링 ±${s.roll_max}°</div>
-          <div class="br"><div class="bh"><span>기존 CCTV</span><span class="num">${s.cctv.emergency_f1.toFixed(1)}%</span></div><div class="bt"><div class="bf" style="width:${s.cctv.emergency_f1}%;background:#64748b;"></div></div></div>
-          <div class="br" style="margin-bottom:0;"><div class="bh"><strong>제안 레이더</strong><strong class="num">${s.model.emergency_f1.toFixed(1)}%</strong></div><div class="bt"><div class="bf" style="width:${s.model.emergency_f1}%;background:#22d3ee;"></div></div></div>
+      document.getElementById("unified-chart").innerHTML = M.per_sea.map((s, idx) => `
+        <div class="chart-row">
+          <div>
+            <div class="c-label">${CLEAN_SEA_NAMES[idx] || s.name}</div>
+            <div class="c-sub num">최대 롤링 ±${s.roll_max}°</div>
+          </div>
+          <div class="c-bars">
+            <div class="c-bar-line">
+              <div class="c-track"><div class="c-fill" style="width:${s.cctv.emergency_f1}%;background:#94a3b8;"></div></div>
+              <div class="c-val num">${s.cctv.emergency_f1.toFixed(1)}%</div>
+            </div>
+            <div class="c-bar-line">
+              <div class="c-track"><div class="c-fill" style="width:${s.model.emergency_f1}%;background:#0284c7;"></div></div>
+              <div class="c-val num">${s.model.emergency_f1.toFixed(1)}%</div>
+            </div>
+          </div>
         </div>
       `).join("");
 
-      if (EPISODES.length) selectEp(0);
+      // Start on Episode 2 ("어구에 걸렸다가 다시 일어남") right away!
+      if (EPISODES.length > 2) selectEp(2);
     }
     loadAll();
   </script>
