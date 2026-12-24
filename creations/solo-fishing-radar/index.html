@@ -284,7 +284,7 @@
 
         <div class="mode-toggle" id="method-bar">
           <button class="active" data-m="model">레이더 모델</button>
-          <button data-m="cctv">CCTV 가정 모델</button>
+          <button data-m="cctv">기존 지능형 CCTV</button>
         </div>
       </div>
 
@@ -436,7 +436,7 @@
         <div class="chart-top">
           <div class="chart-title">바다 조건이 거칠어질 때 두 방식의 사고 탐지 F1 변화</div>
           <div class="legend">
-            <span><span class="leg-dot" style="background:#94a3b8;"></span>CCTV 가정 모델</span>
+            <span><span class="leg-dot" style="background:#94a3b8;"></span>기존 지능형 CCTV</span>
             <span><span class="leg-dot" style="background:#0284c7;"></span>레이더 모델</span>
           </div>
         </div>
@@ -936,7 +936,7 @@
 
       const emPr = pred >= 2;
       document.getElementById("reality-txt").textContent = REALITY_LABELS[fr.actor.action] || "사람은 갑판에서 작업 중";
-      document.getElementById("judge-k").textContent = curMethod === "model" ? "레이더 모델 판단" : "CCTV 가정 모델 판단";
+      document.getElementById("judge-k").textContent = curMethod === "model" ? "레이더 모델 판단" : "기존 지능형 CCTV 판단";
       document.getElementById("judge-txt").textContent = curMethod === "model" ? JUDGE_RADAR[pred] : JUDGE_CCTV[pred];
       document.getElementById("judge-row").className = "pair-row" + (emPr ? " alert" : "");
 
@@ -1106,7 +1106,7 @@
 
       const mc = M.methods.cctv, mm = M.methods.model;
       document.getElementById("bench-body").innerHTML = `
-        <tr><td>CCTV 가정 모델</td><td class="num">${mc.emergency_f1.toFixed(2)}%</td><td class="num">${mc.precision.toFixed(2)}%</td><td class="num">${mc.recall.toFixed(2)}%</td><td class="num">${mc.false_alarm_rate.toFixed(2)}%</td></tr>
+        <tr><td>기존 지능형 CCTV</td><td class="num">${mc.emergency_f1.toFixed(2)}%</td><td class="num">${mc.precision.toFixed(2)}%</td><td class="num">${mc.recall.toFixed(2)}%</td><td class="num">${mc.false_alarm_rate.toFixed(2)}%</td></tr>
         <tr class="best"><td>레이더 모델</td><td class="num">${mm.emergency_f1.toFixed(2)}%</td><td class="num">${mm.precision.toFixed(2)}%</td><td class="num">${mm.recall.toFixed(2)}%</td><td class="num">${mm.false_alarm_rate.toFixed(2)}%</td></tr>
       `;
 
