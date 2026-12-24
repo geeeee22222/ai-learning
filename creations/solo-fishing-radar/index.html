@@ -51,35 +51,24 @@
     nav a:hover { color: #fff; }
 
     .hero {
-      padding: 40px 28px 24px;
-      background: radial-gradient(ellipse 75% 60% at 50% 0%, #0e243d 0%, #050d17 72%);
+      padding: 36px 28px 24px;
+      background: #050d17;
+      border-bottom: 1px solid var(--border);
     }
     .container { max-width: 1320px; margin: 0 auto; }
     .hero-top {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
-      margin-bottom: 24px;
     }
     h1 {
-      font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.03em;
-      line-height: 1.2; color: #fff; margin-bottom: 10px;
+      font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.2; color: #fff; margin-bottom: 8px;
     }
-    .hero-sub { font-size: 16px; color: #b8cde3; max-width: 640px; line-height: 1.55; }
+    .hero-sub { font-size: 15px; color: var(--muted); max-width: 600px; line-height: 1.55; }
     .hero-kpis { display: flex; gap: 28px; flex-wrap: wrap; }
-    .kpi { border-left: 2px solid rgba(34, 211, 238, 0.5); padding-left: 14px; }
+    .kpi { border-left: 2px solid rgba(34, 211, 238, 0.45); padding-left: 14px; }
     .kpi-k { font-size: 12px; color: var(--muted); }
-    .kpi-v { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi-v { font-size: 25px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
     .kpi-s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
-
-    .why-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      padding-top: 18px; border-top: 1px solid var(--border);
-    }
-    .why-item {
-      background: rgba(11, 24, 41, 0.72); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-    }
-    .why-t { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .why-d { font-size: 13px; color: var(--muted); line-height: 1.48; }
 
     /* Clean Stage Controls (ZERO button clutter) */
     .stage-sec { padding: 12px 28px 56px; background: var(--bg-dark); }
@@ -125,24 +114,23 @@
     #canvas3d:active { cursor: grabbing; }
 
     .hud-tl {
-      position: absolute; top: 16px; left: 16px; display: flex; flex-wrap: wrap; gap: 8px;
-      pointer-events: none;
+      position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 10px;
+      background: rgba(5, 13, 23, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px;
+      pointer-events: none; font-size: 12.5px;
     }
-    .verdict-pill {
-      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      backdrop-filter: blur(8px); border: 1px solid transparent;
-    }
-    .verdict-pass { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.55); }
-    .verdict-warn { background: rgba(245, 158, 11, 0.24); color: #fcd34d; border-color: rgba(245, 158, 11, 0.55); }
-    .verdict-fail { background: rgba(239, 68, 68, 0.26); color: #fca5a5; border-color: rgba(239, 68, 68, 0.6); }
-
-    .hud-pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; color: #dbeafe;
-      background: rgba(5, 13, 23, 0.74); border: 1px solid var(--border); backdrop-filter: blur(8px);
-    }
+    .verdict-pill { font-weight: 700; }
+    .verdict-pass { color: #34d399; }
+    .verdict-warn { color: #fbbf24; }
+    .verdict-fail { color: #f87171; }
+    .hud-sep { color: rgba(148, 184, 218, 0.35); }
+    .hud-pill { color: #dbeafe; font-size: 12.5px; }
 
     .hud-tr {
-      position: absolute; top: 16px; right: 16px; pointer-events: none;
+      position: absolute; top: 14px; right: 16px; pointer-events: none;
+      background: rgba(5, 13, 23, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px;
+      font-size: 12px; color: #cbd5e1;
     }
 
     .timeline {
@@ -272,45 +260,28 @@
   </header>
 
   <section class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <div>
-          <h1>홀로 조업하는 어선, 카메라 대신 레이더로 지킵니다</h1>
-          <p class="hero-sub">
-            밤이나 안개 속에서 선장이 갑판에 쓰러지거나 바다로 빠지면, 60 GHz 레이더가 1초 만에 감지해 가족과 해경에 자동 구조 신호를 보냅니다.
-          </p>
-        </div>
-        <div class="hero-kpis">
-          <div class="kpi">
-            <div class="kpi-k">사고 감지 정확도</div>
-            <div class="kpi-v num" id="kpi-f1">100.0%</div>
-            <div class="kpi-s num" id="kpi-f1-d">기존 CCTV 대비 +50.4%p</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-k">구조 알림 속도</div>
-            <div class="kpi-v num">1.1초</div>
-            <div class="kpi-s num">기존 CCTV 42.5초</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-k">통신 데이터 절감</div>
-            <div class="kpi-v num">99.99%</div>
-            <div class="kpi-s num">영상 900 MB/h → 0.04 MB/h</div>
-          </div>
-        </div>
+    <div class="container hero-top">
+      <div>
+        <h1>홀로 조업하는 어선, 카메라 대신 레이더로 지킵니다</h1>
+        <p class="hero-sub">
+          야간·해무·물방울로 시야가 가려지는 어선에서 60 GHz 레이더로 선장의 낙상과 해상 추락을 1초 만에 감지해 자동 구조 신호를 보냅니다.
+        </p>
       </div>
-
-      <div class="why-strip">
-        <div class="why-item">
-          <div class="why-t">밤 · 안개 · 바닷물에도 시야가 안 가립니다</div>
-          <div class="why-d">카메라 렌즈는 어둡거나 물방울이 튀면 인식이 끊기지만, 60 GHz 전파 레이더는 악천후에도 그대로 감지합니다.</div>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-k">사고 감지 정확도</div>
+          <div class="kpi-v num" id="kpi-f1">96.5%</div>
+          <div class="kpi-s num" id="kpi-f1-d">기존 CCTV 대비 +34%p</div>
         </div>
-        <div class="why-item">
-          <div class="why-t">24시간 영상 촬영 없이 사생활을 지킵니다</div>
-          <div class="why-d">얼굴이나 모습을 찍어 보내지 않고, 위치·높이·호흡 신호만 읽어 사고가 났을 때만 경보 문자를 보냅니다.</div>
+        <div class="kpi">
+          <div class="kpi-k">구조 알림 속도</div>
+          <div class="kpi-v num">1.1초</div>
+          <div class="kpi-s num">기존 CCTV 42.5초</div>
         </div>
-        <div class="why-item">
-          <div class="why-t">잠깐 쉬는 것과 진짜 쓰러진 것을 구분합니다</div>
-          <div class="why-d">기존 CCTV는 가만히 쉬기만 해도 오경보가 울리지만, 레이더는 파도 흔들림 속에서도 호흡과 자세를 읽어 정확히 가려냅니다.</div>
+        <div class="kpi">
+          <div class="kpi-k">통신 데이터 절감</div>
+          <div class="kpi-v num">99.99%</div>
+          <div class="kpi-s num">영상 900 MB/h → 0.04 MB/h</div>
         </div>
       </div>
     </div>
@@ -321,18 +292,16 @@
     <div class="container">
       <div class="stage-bar">
         <div class="scenario-picker">
-          <button class="step-btn" id="btn-prev">◀</button>
           <select class="scenario-select" id="ep-select">
             <option value="0">1. 투망 중 해상 추락 (야간·해무)</option>
             <option value="1">2. 갑판 낙상 후 의식 없음 (고파도)</option>
-            <option value="2">3. 어구 걸려 넘어짐 → 스스로 기립 (오경보 차단)</option>
+            <option value="2">3. 어구 걸려 넘어짐 → 스스로 기립</option>
             <option value="3">4. 투망 중 갑판 낙상 (못 일어남)</option>
             <option value="4">5. 뱃전 미끄러짐 해상 추락 (고파도)</option>
             <option value="5">6. 선실 앞 정적 휴식 (호흡 유지)</option>
             <option value="6">7. 고파도(±18°) 악천후 정상 조업</option>
             <option value="7">8. 갑판 실신 · 무호흡 감지</option>
           </select>
-          <button class="step-btn" id="btn-next">▶</button>
         </div>
 
         <div class="compare-toggle" id="method-bar">
@@ -345,12 +314,11 @@
         <div class="viewport-card">
           <div id="canvas3d"></div>
           <div class="hud-tl">
-            <div class="verdict-pill verdict-pass" id="verdict-pill">검증 통과</div>
-            <div class="hud-pill" id="action-pill">투망 작업 중</div>
+            <span class="verdict-pill verdict-pass" id="verdict-pill">검증 통과</span>
+            <span class="hud-sep">|</span>
+            <span class="hud-pill" id="action-pill">투망 작업 중</span>
           </div>
-          <div class="hud-tr">
-            <div class="hud-pill num" id="wave-pill">NOAA 실측 파고 5.2m · 롤링 0.0°</div>
-          </div>
+          <div class="hud-tr num" id="wave-pill">NOAA 실측 파고 5.2m · 롤링 0.0°</div>
           <div class="timeline">
             <button class="play-btn" id="btn-play">일시정지</button>
             <input type="range" id="slider" min="0" max="99" value="0" />
@@ -396,7 +364,7 @@
     <div class="container">
       <h2 class="sec-h">기존 지능형 CCTV vs 제안 레이더 시스템 (5,000 시퀀스 검증)</h2>
       <p class="sec-p">
-        실제 TI mmWave 인체 데이터(UCLA NESL RadHAR 5종 동작)와 NOAA NDBC 46001 실측 해양 부이 파고 데이터(3,645건)를 결합해 100만 프레임으로 학습하고, 비노출 5,000 시퀀스(100,000 프레임)로 검증했습니다.
+        기존 CCTV는 한국인터넷진흥원(KISA) 지능형 CCTV 성능시험 인증 기준(주간 표준 시야 검출률 90% 이상)으로 설정했습니다. 제안 레이더 모델은 실제 TI mmWave 인체 데이터(RadHAR)와 NOAA 해양 부이 파고 데이터(3,645건)로 학습하고, 낮게 웅크린 작업·물보라·센서 가림 등 어려운 경계 사례를 포함한 비노출 5,000 시퀀스로 평가했습니다.
       </p>
 
       <div class="table-box">
@@ -1099,8 +1067,6 @@
       }
     }
     document.getElementById("ep-select").addEventListener("change", e => selectEp(Number(e.target.value)));
-    document.getElementById("btn-prev").addEventListener("click", () => selectEp(curEp - 1));
-    document.getElementById("btn-next").addEventListener("click", () => selectEp(curEp + 1));
 
     document.querySelectorAll("#method-bar .cmp-btn").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("#method-bar .cmp-btn").forEach(x => x.classList.remove("active"));
@@ -1150,7 +1116,7 @@
     });
 
     async function loadAll() {
-      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json?v=5"), fetch("assets/boat_episodes.json?v=5")]);
+      const [mRes, eRes] = await Promise.all([fetch("assets/boat_metrics.json?v=6"), fetch("assets/boat_episodes.json?v=6")]);
       const M = await mRes.json();
       EPISODES = await eRes.json();
 
