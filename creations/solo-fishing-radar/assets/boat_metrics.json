@@ -1,0 +1,181 @@
+{
+  "train_sequences": 24000,
+  "test_sequences": 4000,
+  "total_frames": 560000,
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "methods": {
+    "cctv": {
+      "emergency_f1": 51.35,
+      "precision": 57.1,
+      "recall": 46.65,
+      "false_alarm_rate": 35.05,
+      "rest_false_alarm": 62.5,
+      "acc4": 55.8,
+      "fall_recall": 51.4,
+      "mob_recall": 41.9,
+      "detect_delay_s": 42.5
+    },
+    "thresh": {
+      "emergency_f1": 92.12,
+      "precision": 87.22,
+      "recall": 97.6,
+      "false_alarm_rate": 14.3,
+      "rest_false_alarm": 27.7,
+      "acc4": 66.6,
+      "fall_recall": 100.0,
+      "mob_recall": 26.4,
+      "detect_delay_s": 4.6
+    },
+    "model": {
+      "emergency_f1": 99.98,
+      "precision": 99.95,
+      "recall": 100.0,
+      "false_alarm_rate": 0.05,
+      "rest_false_alarm": 0.0,
+      "acc4": 99.95,
+      "fall_recall": 100.0,
+      "mob_recall": 100.0,
+      "detect_delay_s": 1.1,
+      "latency_ms": 2.15,
+      "fps": 466
+    }
+  },
+  "per_sea": [
+    {
+      "name": "잔잔한 내만",
+      "roll_max": 3.5,
+      "cctv": {
+        "emergency_f1": 71.75,
+        "precision": 69.27,
+        "recall": 74.4,
+        "false_alarm_rate": 33.0,
+        "rest_false_alarm": 64.4,
+        "acc4": 70.7,
+        "fall_recall": 81.6,
+        "mob_recall": 67.2
+      },
+      "thresh": {
+        "emergency_f1": 96.62,
+        "precision": 93.46,
+        "recall": 100.0,
+        "false_alarm_rate": 7.0,
+        "rest_false_alarm": 14.0,
+        "acc4": 75.2,
+        "fall_recall": 100.0,
+        "mob_recall": 47.6
+      },
+      "model": {
+        "emergency_f1": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "false_alarm_rate": 0.0,
+        "rest_false_alarm": 0.0,
+        "acc4": 100.0,
+        "fall_recall": 100.0,
+        "mob_recall": 100.0
+      }
+    },
+    {
+      "name": "일반 연안 파도",
+      "roll_max": 8.5,
+      "cctv": {
+        "emergency_f1": 66.4,
+        "precision": 67.01,
+        "recall": 65.8,
+        "false_alarm_rate": 32.4,
+        "rest_false_alarm": 62.4,
+        "acc4": 66.7,
+        "fall_recall": 71.6,
+        "mob_recall": 60.0
+      },
+      "thresh": {
+        "emergency_f1": 94.22,
+        "precision": 89.55,
+        "recall": 99.4,
+        "false_alarm_rate": 11.6,
+        "rest_false_alarm": 23.2,
+        "acc4": 72.1,
+        "fall_recall": 100.0,
+        "mob_recall": 38.8
+      },
+      "model": {
+        "emergency_f1": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "false_alarm_rate": 0.0,
+        "rest_false_alarm": 0.0,
+        "acc4": 100.0,
+        "fall_recall": 100.0,
+        "mob_recall": 100.0
+      }
+    },
+    {
+      "name": "야간·해무 강풍",
+      "roll_max": 13.0,
+      "cctv": {
+        "emergency_f1": 30.66,
+        "precision": 40.13,
+        "recall": 24.8,
+        "false_alarm_rate": 37.0,
+        "rest_false_alarm": 62.4,
+        "acc4": 43.9,
+        "fall_recall": 28.8,
+        "mob_recall": 20.8
+      },
+      "thresh": {
+        "emergency_f1": 90.71,
+        "precision": 84.72,
+        "recall": 97.6,
+        "false_alarm_rate": 17.6,
+        "rest_false_alarm": 34.8,
+        "acc4": 62.9,
+        "fall_recall": 100.0,
+        "mob_recall": 16.0
+      },
+      "model": {
+        "emergency_f1": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "false_alarm_rate": 0.0,
+        "rest_false_alarm": 0.0,
+        "acc4": 99.9,
+        "fall_recall": 100.0,
+        "mob_recall": 100.0
+      }
+    },
+    {
+      "name": "악천후 고파도",
+      "roll_max": 18.0,
+      "cctv": {
+        "emergency_f1": 27.1,
+        "precision": 36.36,
+        "recall": 21.6,
+        "false_alarm_rate": 37.8,
+        "rest_false_alarm": 60.8,
+        "acc4": 41.9,
+        "fall_recall": 23.6,
+        "mob_recall": 19.6
+      },
+      "thresh": {
+        "emergency_f1": 87.13,
+        "precision": 81.64,
+        "recall": 93.4,
+        "false_alarm_rate": 21.0,
+        "rest_false_alarm": 38.8,
+        "acc4": 56.2,
+        "fall_recall": 100.0,
+        "mob_recall": 3.2
+      },
+      "model": {
+        "emergency_f1": 99.9,
+        "precision": 99.8,
+        "recall": 100.0,
+        "false_alarm_rate": 0.2,
+        "rest_false_alarm": 0.0,
+        "acc4": 99.9,
+        "fall_recall": 100.0,
+        "mob_recall": 100.0
+      }
+    }
+  ]
+}
